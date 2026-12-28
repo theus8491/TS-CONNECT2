@@ -617,7 +617,7 @@
 
   function avatarHTML(c, size) {
     size = size || "w-24 h-24 text-3xl";
-    if (c.foto_url) return '<img src="' + esc(c.foto_url) + '" alt="' + esc(c.nome) + '" class="' + size.split(" ")[0] + ' ' + size.split(" ")[1] + ' rounded-full object-cover ring-4 ring-white shadow-xl" />';
+    if (c.foto_url) return '<img src="' + esc(c.foto_url) + '" alt="' + esc(c.nome) + '" referrerpolicy="no-referrer" onerror="this.onerror=null;this.outerHTML=\'<span class=&quot;avatar-fallback ' + size + ' rounded-full bg-gradient-to-br ' + colorFor(c.nome) + ' flex items-center justify-center text-white font-extrabold ring-4 ring-white shadow-xl&quot;>' + esc(initials(c.nome)) + '</span>\';" class="' + size.split(" ")[0] + ' ' + size.split(" ")[1] + ' rounded-full object-cover ring-4 ring-white shadow-xl" />';
     return '<span class="avatar-fallback ' + size + ' rounded-full bg-gradient-to-br ' + colorFor(c.nome) + ' flex items-center justify-center text-white font-extrabold ring-4 ring-white shadow-xl">' + esc(initials(c.nome)) + '</span>';
   }
   function cardHTML(c, opts) {
@@ -1489,11 +1489,5 @@
 })();
 </script>
 
-// ===== PWA: instalar + offline básico =====
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () {
-    navigator.serviceWorker.register("sw.js").catch(function (e) { console.warn("SW:", e); });
-  });
-}
 </body>
 </html>
