@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#25d366" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="TS Connect" />
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<title>TS Connect — Divulgue contatos e grupos</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{ --tema:#25d366; --tema2:#1ebe57; --tema-claro:#dcfce7; }
+  * { font-family: 'Inter', system-ui, sans-serif; }
+  body { background: linear-gradient(180deg,var(--tema-claro) 0%,#ffffff 45%); min-height:100vh; transition:background .5s ease; }
+  body.tema-escuro{ background:linear-gradient(180deg,#000000 0%,#1a0505 45%,#450a0a 100%); color:#f9fafb; }
+  body.tema-escuro .glass, body.tema-escuro .glass-card{ background:#171717; border-color:#7f1d1d; color:#f9fafb; }
+  body.tema-escuro header, body.tema-escuro nav{ background:rgba(0,0,0,.94) !important; border-color:#7f1d1d !important; color:#f9fafb; }
+  body.tema-escuro input, body.tema-escuro select, body.tema-escuro textarea{ background:#0a0a0a !important; border-color:#991b1b !important; color:#f9fafb !important; }
+  body.tema-escuro .text-gray-900{ color:#f9fafb !important; }
+  body.tema-escuro .text-gray-500, body.tema-escuro .text-gray-400{ color:#9ca3af !important; }
+  body.tema-escuro .text-gray-700, body.tema-escuro .text-gray-800{ color:#e5e7eb !important; }
+  body.tema-escuro .bg-white{ background-color:#1f2937 !important; }
+  body.tema-escuro .bg-gray-50{ background-color:#111827 !important; }
+  body.tema-escuro .border-gray-200, body.tema-escuro .border-gray-300{ border-color:#7f1d1d !important; }
+  .glass { background:#ffffff; border:1px solid #e5e7eb; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+  .glass-card { background:#ffffff; border:1px solid #e5e7eb; box-shadow:0 1px 3px rgba(0,0,0,.05); transition:all .3s ease; }
+  .glass-card:hover { border-color:var(--tema); transform:translateY(-4px); box-shadow:0 16px 32px rgba(0,0,0,.10); }
+  .btn-wa { background:var(--tema); transition:all .25s ease; }
+  .btn-wa:hover { background:var(--tema2); transform:scale(1.02); box-shadow:0 8px 30px rgba(220,38,38,.45); }
+  .btn-auth-login { background:#fff; border:1px solid #d1d5db; color:#374151; padding:10px 22px; border-radius:60px; font-weight:600; font-size:.95rem; transition:all .3s ease; }
+  .btn-auth-login:hover { background:#f3f4f6; border-color:#9ca3af; color:#111827; transform:translateY(-2px); }
+  .btn-auth-register { background:linear-gradient(135deg,var(--tema),var(--tema2)); color:#fff; border:none; padding:10px 26px; border-radius:60px; font-weight:700; font-size:.95rem; transition:all .3s ease; box-shadow:0 4px 20px rgba(37,211,102,.3); }
+  .btn-auth-register:hover { transform:translateY(-3px) scale(1.02); box-shadow:0 10px 35px rgba(37,211,102,.45); background:linear-gradient(135deg,var(--tema),var(--tema2)); }
+  .photo-dropzone { border:2px dashed #d1d5db; transition:all .3s ease; cursor:pointer; min-height:180px; }
+  .photo-dropzone:hover, .photo-dropzone.dragover { border-color:var(--tema); background:rgba(37,211,102,.06); }
+  .modal-backdrop { background:rgba(0,0,0,.45); backdrop-filter:blur(6px); }
+  .toast-animate { animation:slideUp .32s ease forwards; }
+  .fade-in { animation:fadeIn .5s ease forwards; }
+  @keyframes slideUp { from{opacity:0;transform:translateY(20px) scale(.96)} to{opacity:1;transform:translateY(0) scale(1)} }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+  .avatar-btn img, .avatar-btn span.avatar-fallback { transition:all .25s ease; }
+  .avatar-btn:hover img, .avatar-btn:hover span.avatar-fallback { transform:scale(1.06); box-shadow:0 0 0 4px #fde68a, 0 12px 24px rgba(0,0,0,.18); }
+  .avatar-btn .hint { opacity:0; transition:opacity .2s; }
+  .avatar-btn:hover .hint { opacity:1; }
+  ::-webkit-scrollbar{width:5px} ::-webkit-scrollbar-track{background:transparent} ::-webkit-scrollbar-thumb{background:var(--tema);border-radius:10px}
+</style>
+</head>
+<body class="text-gray-900">
+
+<div id="app" class="min-h-screen flex flex-col">
+
+  <div id="landingPage" class="flex-1 flex flex-col">
+    <header class="flex items-center justify-between px-5 py-4 md:px-12 md:py-6">
+      <div class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-2xl bg-[#25d366] flex items-center justify-center shadow-lg shadow-[#25d366]/40"><i class="fab fa-whatsapp text-white text-xl"></i></span>
+        <span class="text-xl md:text-2xl font-extrabold tracking-tight">TS <span class="text-[#25d366]">CONNECT</span></span>
+      </div>
+      <div class="flex flex-wrap justify-end gap-2 md:gap-3">
+        <button id="btnAbrirLoginCliente" class="btn-auth-login"><i class="fas fa-user mr-2 text-[#25d366]"></i>Cliente</button>
+        <button id="btnAbrirCadastro" class="btn-auth-register"><i class="fas fa-user-plus mr-2"></i>Cadastrar</button>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col items-center px-5 py-10 md:py-14">
+      <div class="max-w-3xl mx-auto text-center fade-in">
+        <span class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full bg-[#25d366]/10 border border-[#25d366]/25 text-[#1a9e52] mb-5"><i class="fas fa-bolt"></i> Plataforma independente • Sem intermediários</span>
+        <h1 class="text-5xl md:text-7xl font-black tracking-tight leading-[1.02]">
+          Divulgue <span class="bg-gradient-to-r from-[#25d366] to-sky-400 bg-clip-text text-transparent">contatos</span><br />e grupos em um só lugar
+        </h1>
+        <p class="mt-5 text-lg md:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">Crie sua conta gratuita, cadastre seus números e links de grupo e compartilhe tudo com um clique — direto para o WhatsApp.</p>
+        <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+          <button id="btnHeroCadastro" class="px-8 py-4 text-base font-bold btn-wa rounded-full text-white shadow-xl shadow-[#25d366]/30 flex items-center justify-center gap-2"><i class="fas fa-user-plus"></i> Criar conta grátis</button>
+          <button id="btnHeroGrupo" class="px-8 py-4 text-base font-bold rounded-full bg-gray-900 text-white shadow-xl flex items-center justify-center gap-2 hover:bg-gray-800 transition"><i class="fas fa-users"></i> Divulgue seu grupo</button>
+          <a href="#previa" class="px-8 py-4 text-base font-semibold rounded-full bg-white border border-gray-300 hover:bg-gray-50 transition flex items-center justify-center gap-2 shadow-sm"><i class="fas fa-eye text-[#25d366]"></i> Ver contatos e grupos</a>
+        </div>
+        <div class="mt-10 grid grid-cols-3 gap-3 max-w-lg mx-auto">
+          <div class="glass rounded-2xl px-3 py-4"><div class="text-xl md:text-2xl font-extrabold text-[#25d366]">100%</div><div class="text-[11px] md:text-xs text-gray-500 mt-0.5">Gratuito</div></div>
+          <div class="glass rounded-2xl px-3 py-4"><div class="text-xl md:text-2xl font-extrabold text-[#25d366]">1 clique</div><div class="text-[11px] md:text-xs text-gray-500 mt-0.5">Direto pro WhatsApp</div></div>
+          <div class="glass rounded-2xl px-3 py-4"><div class="text-xl md:text-2xl font-extrabold text-[#25d366]">0</div><div class="text-[11px] md:text-xs text-gray-500 mt-0.5">Intermediários</div></div>
+        </div>
+      </div>
+
+      <div id="previa" class="w-full max-w-5xl mt-14 fade-in">
+        <p class="text-center text-xs font-semibold uppercase tracking-widest text-gray-500 mb-4">Divulgação real — clique na foto pra ver os detalhes 👆</p>
+        <div class="flex justify-center gap-2 mb-6">
+          <button id="prevTabContatos" class="flex items-center justify-center gap-2 px-6 sm:px-8 py-3 rounded-full text-sm sm:text-base font-extrabold transition bg-[#25d366] text-white shadow-lg shadow-[#25d366]/25"><i class="fab fa-whatsapp"></i> Contatos <span id="prevCountContatos" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-white text-[#128c4a]">0</span></button>
+          <button id="prevTabGrupos" class="flex items-center justify-center gap-2 px-6 sm:px-8 py-3 rounded-full text-sm sm:text-base font-extrabold transition bg-white border border-gray-300 text-gray-600 hover:bg-gray-50"><i class="fas fa-users"></i> Grupos <span id="prevCountGrupos" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-gray-100 text-gray-500 border border-gray-200">0</span></button>
+        </div>
+        <div class="relative max-w-xl mx-auto mb-4">
+          <i class="fas fa-search text-gray-400 absolute left-5 top-1/2 -translate-y-1/2"></i>
+          <input id="prevBusca" type="text" placeholder="Buscar por nome, número, idade, descrição ou categoria..." class="w-full pl-12 pr-12 py-3.5 bg-white border border-gray-300 rounded-full text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-[#25d366] focus:ring-4 focus:ring-[#25d366]/20 transition shadow-sm" />
+          <button type="button" id="btnLimparPrevBusca" class="hidden absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-900"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="glass rounded-2xl px-4 py-3 mb-4 flex flex-col sm:flex-row sm:items-center gap-3 max-w-3xl mx-auto">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-gray-500 shrink-0"><i class="fas fa-filter mr-1 text-[#25d366]"></i> Filtrar perfil</span>
+          <select id="prevPerfilFiltro" class="flex-1 px-4 py-2.5 bg-gray-50 border border-gray-300 rounded-full text-sm font-semibold focus:outline-none focus:border-[#25d366]">
+            <option value="Todas">Todas as categorias</option>
+            <option value="Namoro">💘 Namoro</option>
+            <option value="Amizade">🤝 Amizade</option>
+            <option value="Conteúdo +18">🔞 Conteúdo +18</option>
+            <option value="Geral">Geral</option>
+            <option value="Negócios">Negócios</option>
+            <option value="Comunidade">Comunidade</option>
+            <option value="Eventos">Eventos</option>
+            <option value="Estudos">Estudos</option>
+            <option value="Games">Games</option>
+            <option value="Outros">Outros</option>
+          </select>
+          <label class="flex items-center gap-2 text-sm font-bold text-gray-700 cursor-pointer shrink-0">
+            <input type="checkbox" id="prevFiltroSoMais18" class="w-4 h-4 accent-gray-900" /> Só +18 🔞
+          </label>
+          <button type="button" id="btnLimparPrevFiltros" class="px-4 py-2.5 rounded-full bg-gray-100 hover:bg-gray-200 text-sm font-bold text-gray-700 shrink-0">Limpar</button>
+        </div>
+        <div id="prevCatFilters" class="flex flex-wrap justify-center items-center gap-2 mb-6"></div>
+        <p id="prevResultCount" class="hidden text-center text-xs text-gray-500 mb-3"></p>
+        <div id="previewGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+        <div id="previewEmpty" class="hidden glass rounded-3xl p-10 text-center">
+          <span class="w-14 h-14 mx-auto rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center text-gray-400 mb-3"><i class="fas fa-address-book text-xl"></i></span>
+          <p id="previewEmptyText" class="text-sm text-gray-500">Nenhum contato divulgado ainda. Cadastre o primeiro!</p>
+        </div>
+      </div>
+
+      <div class="w-full max-w-5xl mt-16">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-center">Como funciona</h2>
+        <div class="grid md:grid-cols-3 gap-4 mt-6">
+          <div class="glass rounded-3xl p-6"><span class="w-11 h-11 rounded-2xl bg-[#25d366]/15 border border-[#25d366]/25 flex items-center justify-center text-[#25d366] mb-3"><i class="fas fa-user-plus"></i></span><h3 class="font-bold text-lg">1. Crie sua conta</h3><p class="text-sm text-gray-500 mt-1 leading-relaxed">Cadastro rápido com e-mail e senha no Supabase. Sem burocracia.</p></div>
+          <div class="glass rounded-3xl p-6"><span class="w-11 h-11 rounded-2xl bg-[#25d366]/15 border border-[#25d366]/25 flex items-center justify-center text-[#25d366] mb-3"><i class="fas fa-plus"></i></span><h3 class="font-bold text-lg">2. Cadastre e organize</h3><p class="text-sm text-gray-500 mt-1 leading-relaxed">Adicione contatos e grupos com foto redonda, idade, categoria e descrição.</p></div>
+          <div class="glass rounded-3xl p-6"><span class="w-11 h-11 rounded-2xl bg-[#25d366]/15 border border-[#25d366]/25 flex items-center justify-center text-[#25d366] mb-3"><i class="fas fa-bolt"></i></span><h3 class="font-bold text-lg">3. Compartilhe</h3><p class="text-sm text-gray-500 mt-1 leading-relaxed">Um clique abre o WhatsApp ou copia o link para divulgar.</p></div>
+        </div>
+      </div>
+
+      <div class="w-full max-w-3xl mt-12 glass rounded-3xl p-6 md:p-8 flex flex-col md:flex-row items-center gap-5 text-center md:text-left">
+        <i class="fas fa-cloud text-4xl text-[#25d366] shrink-0"></i>
+        <div class="flex-1">
+          <h3 class="font-bold text-lg">Seus dados salvos na nuvem ☁️</h3>
+          <p class="text-sm text-gray-500 mt-1">Contas, contatos e fotos ficam no <strong>Supabase</strong> — acesse de qualquer aparelho. Clientes veem só os próprios contatos e grupos; o Admin vê tudo.</p>
+        </div>
+        <button id="btnCtaFinal" class="px-6 py-3 btn-wa rounded-full font-bold text-white shrink-0">Começar agora</button>
+      </div>
+    </main>
+
+    <footer class="px-6 py-6 border-t border-gray-200 text-center text-sm text-gray-500">
+      <div class="flex flex-wrap justify-center gap-6 mb-3"><a href="#" class="hover:text-gray-900 transition">Suporte</a><a href="#" class="hover:text-gray-900 transition">Termos de Uso</a><a href="#" class="hover:text-gray-900 transition">Privacidade</a></div>
+      <p>© 2026 TS CONNECT. TODOS OS DIREITOS RESERVADOS. <button id="btnAbrirLoginAdmin" title="Área restrita" class="text-gray-300 hover:text-gray-500 transition align-middle"><i class="fas fa-lock text-[9px]"></i></button></p>
+    </footer>
+  </div>
+
+  <div id="dashboardPage" class="flex-1 hidden flex-col">
+    <header class="flex items-center justify-between px-5 py-4 md:px-10 border-b border-gray-200 sticky top-0 backdrop-blur-xl bg-white/90 z-30">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-[#25d366] flex items-center justify-center shadow-lg shadow-[#25d366]/40"><i class="fab fa-whatsapp text-white"></i></span>
+        <span class="text-lg font-extrabold">TS <span class="text-[#25d366]">CONNECT</span></span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button type="button" id="btnMeuPerfil" title="Meu perfil" class="hidden md:flex items-center gap-2 text-sm text-gray-700 hover:bg-gray-50 border border-transparent hover:border-gray-200 rounded-full px-3 py-1.5 transition"><span id="userAvatar" class="w-8 h-8 rounded-full bg-[#25d366] flex items-center justify-center text-xs font-bold text-white overflow-hidden shrink-0">U</span><span id="userEmail">usuario@email.com</span><span id="userRoleBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200">CLIENTE</span><i class="fas fa-chevron-down text-[10px] text-gray-400"></i></button>
+        <button type="button" id="btnPainelAdmin" class="hidden px-4 py-2 text-sm font-extrabold bg-gray-900 hover:bg-gray-800 rounded-full text-white transition"><i class="fas fa-shield-alt mr-2"></i>Painel do Admin <span id="adminPendentesBadge" class="hidden ml-1 text-[11px] px-2 py-0.5 rounded-full bg-amber-400 text-gray-900">0</span></button>
+        <button type="button" id="btnMeuPerfilMobile" title="Meu perfil" class="md:hidden w-9 h-9 rounded-full bg-[#25d366] text-white flex items-center justify-center text-xs font-bold shadow overflow-hidden shrink-0"><span id="userAvatarMobile">U</span></button>
+        <button type="button" id="btnPainelCliente" class="px-4 py-2 text-sm font-extrabold bg-white border border-gray-300 hover:bg-gray-50 rounded-full text-gray-800 transition"><i class="fas fa-user-circle mr-2 text-[#25d366]"></i>Meu painel</button>
+        <button id="btnLogout" class="px-4 py-2 text-sm font-semibold bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-full text-gray-700 hover:text-gray-900 transition"><i class="fas fa-sign-out-alt mr-2"></i>Sair</button>
+      </div>
+    </header>
+
+    <nav class="sticky top-[65px] z-20 bg-white/90 backdrop-blur-xl border-b border-gray-200">
+      <div class="max-w-7xl mx-auto px-4 md:px-8 flex gap-2 pt-3">
+        <button id="tabContatos" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 sm:px-8 py-3 rounded-t-2xl text-sm sm:text-base font-extrabold transition bg-[#25d366] text-white shadow-lg shadow-[#25d366]/25"><i class="fab fa-whatsapp"></i> Contatos <span id="countContatos" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-white text-[#128c4a]">0</span></button>
+        <button id="tabGrupos" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 sm:px-8 py-3 rounded-t-2xl text-sm sm:text-base font-extrabold transition bg-gray-100 text-gray-600 hover:bg-gray-200"><i class="fas fa-users"></i> Grupos <span id="countGrupos" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-white text-gray-500 border border-gray-200">0</span></button>
+        <button id="tabCadastros" class="hidden flex-1 sm:flex-none items-center justify-center gap-2 px-5 sm:px-8 py-3 rounded-t-2xl text-sm sm:text-base font-extrabold transition bg-gray-100 text-gray-600 hover:bg-gray-200"><i class="fas fa-clipboard-check"></i> Cadastros <span id="countCadastros" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400 text-gray-900">0</span></button>
+      </div>
+    </nav>
+
+    <main class="flex-1 p-4 md:p-8 max-w-7xl w-full mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-6">
+        <div>
+          <h1 id="dashTitle" class="text-2xl md:text-3xl font-extrabold">Olá 👋</h1>
+          <p class="text-sm text-gray-500 mt-1">Gerencie e divulgue seus contatos e grupos.</p>
+        </div>
+        <button id="btnNovoContato" class="px-6 py-3 btn-wa rounded-full text-white font-bold flex items-center gap-2 shadow-lg shadow-[#25d366]/25 self-start md:self-auto"><i class="fas fa-plus"></i> <span id="btnNovoLabel">Adicionar contato</span></button>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-6">
+        <div class="glass rounded-2xl px-5 py-4 flex items-center gap-4"><span class="w-11 h-11 rounded-2xl bg-[#25d366]/15 border border-[#25d366]/20 flex items-center justify-center text-[#25d366]"><i class="fas fa-th-large"></i></span><div><span class="text-gray-500 text-[11px] uppercase tracking-wider font-semibold">Total</span><strong id="statTotal" class="block text-2xl leading-none mt-0.5">0</strong></div></div>
+        <div class="glass rounded-2xl px-5 py-4 flex items-center gap-4"><span class="w-11 h-11 rounded-2xl bg-[#25d366]/15 border border-[#25d366]/20 flex items-center justify-center text-[#25d366]"><i class="fab fa-whatsapp text-lg"></i></span><div><span class="text-gray-500 text-[11px] uppercase tracking-wider font-semibold">WhatsApp</span><strong id="statWA" class="block text-2xl leading-none mt-0.5">0</strong></div></div>
+        <div class="glass rounded-2xl px-5 py-4 flex items-center gap-4"><span class="w-11 h-11 rounded-2xl bg-[#25d366]/15 border border-[#25d366]/20 flex items-center justify-center text-[#25d366]"><i class="fas fa-users"></i></span><div><span class="text-gray-500 text-[11px] uppercase tracking-wider font-semibold">Grupos</span><strong id="statGrupos" class="block text-2xl leading-none mt-0.5">0</strong></div></div>
+        <div class="glass rounded-2xl px-5 py-4 flex items-center gap-4"><span class="w-11 h-11 rounded-2xl bg-[#25d366]/15 border border-[#25d366]/20 flex items-center justify-center text-[#25d366]"><i class="fas fa-heart"></i></span><div><span class="text-gray-500 text-[11px] uppercase tracking-wider font-semibold">Categorias</span><strong id="statCats" class="block text-2xl leading-none mt-0.5">0</strong></div></div>
+      </div>
+
+      <div class="relative mb-4">
+        <i class="fas fa-search text-gray-400 absolute left-5 top-1/2 -translate-y-1/2"></i>
+        <input id="inputBusca" placeholder="Buscar por nome, número, idade, descrição ou categoria..." class="w-full pl-12 pr-5 py-4 bg-white border border-gray-300 rounded-full text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-[#25d366] focus:ring-4 focus:ring-[#25d366]/20 transition shadow-sm" />
+        <button id="btnLimparBusca" class="hidden absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-900"><i class="fas fa-times"></i></button>
+      </div>
+
+      <div class="glass rounded-2xl px-4 py-3 mb-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-gray-500 shrink-0"><i class="fas fa-filter mr-1 text-[#25d366]"></i> Filtrar perfil</span>
+        <select id="perfilFiltro" class="flex-1 px-4 py-2.5 bg-gray-50 border border-gray-300 rounded-full text-sm font-semibold focus:outline-none focus:border-[#25d366]">
+          <option value="Todas">Todas as categorias</option>
+          <option value="Namoro">💘 Namoro</option>
+          <option value="Amizade">🤝 Amizade</option>
+          <option value="Conteúdo +18">🔞 Conteúdo +18</option>
+          <option value="Geral">Geral</option>
+          <option value="Negócios">Negócios</option>
+          <option value="Comunidade">Comunidade</option>
+          <option value="Eventos">Eventos</option>
+          <option value="Estudos">Estudos</option>
+          <option value="Games">Games</option>
+          <option value="Outros">Outros</option>
+        </select>
+        <label class="flex items-center gap-2 text-sm font-bold text-gray-700 cursor-pointer shrink-0">
+          <input type="checkbox" id="filtroSoMais18" class="w-4 h-4 accent-gray-900" /> Só +18 🔞
+        </label>
+        <button type="button" id="btnLimparFiltros" class="px-4 py-2.5 rounded-full bg-gray-100 hover:bg-gray-200 text-sm font-bold text-gray-700 shrink-0">Limpar</button>
+      </div>
+      <div id="catFilters" class="flex flex-wrap items-center gap-2 mb-6"></div>
+
+      <div id="loadingBox" class="hidden glass rounded-3xl p-12 text-center shadow-xl"><p class="text-gray-500 font-semibold">Carregando seus contatos do Supabase... ☁️</p></div>
+      <div id="emptyBox" class="hidden glass rounded-3xl p-12 text-center shadow-xl">
+        <span class="w-16 h-16 mx-auto rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center text-gray-400 mb-4"><i class="fas fa-address-book text-2xl"></i></span>
+        <h3 id="emptyTitle" class="text-xl font-semibold text-gray-800">Nenhum contato cadastrado</h3>
+        <p id="emptyText" class="text-gray-500 text-sm mt-1">Clique em "Adicionar contato" para começar a divulgar.</p>
+        <button id="btnEmptyAdd" class="mt-5 px-6 py-3 btn-wa rounded-full text-white font-bold inline-flex items-center gap-2"><i class="fas fa-plus"></i> Adicionar contato</button>
+      </div>
+
+      <p id="resultCount" class="hidden text-xs text-gray-500 mb-3"></p>
+      <div id="contactGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-5"></div>
+
+      <div id="adminSection" class="hidden mt-10">
+        <div class="glass rounded-3xl p-5 md:p-6 shadow-xl">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-xl md:text-2xl font-extrabold"><i class="fas fa-clipboard-check text-[#25d366] mr-2"></i>Painel de Cadastros — Análise</h2>
+              <p class="text-sm text-gray-500 mt-1">Todo cadastro novo entra aqui como <strong>pendente</strong>. Aprove ou rejeite — o aprovado aparece na tela inicial.</p>
+            </div>
+            <button type="button" id="btnAprovarTodos" class="px-5 py-3 btn-wa rounded-full text-white font-bold text-sm flex items-center justify-center gap-2 shrink-0"><i class="fas fa-check-double"></i> Aprovar todos pendentes</button>
+          </div>
+          <div class="grid grid-cols-3 gap-3 mb-4">
+            <div class="rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3 text-center"><strong id="statPendentes" class="block text-2xl text-amber-600">0</strong><span class="text-[11px] uppercase tracking-wider font-semibold text-amber-600">Pendentes</span></div>
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-center"><strong id="statAprovados" class="block text-2xl text-emerald-600">0</strong><span class="text-[11px] uppercase tracking-wider font-semibold text-emerald-600">Aprovados</span></div>
+            <div class="rounded-2xl bg-red-50 border border-red-200 px-4 py-3 text-center"><strong id="statRejeitados" class="block text-2xl text-red-500">0</strong><span class="text-[11px] uppercase tracking-wider font-semibold text-red-500">Rejeitados</span></div>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <button type="button" data-cadfilter="pendente" class="cad-filter px-4 py-2 rounded-full text-sm font-bold bg-amber-400 text-gray-900 shadow">⏳ Pendentes</button>
+            <button type="button" data-cadfilter="aprovado" class="cad-filter px-4 py-2 rounded-full text-sm font-bold bg-white border border-gray-300 text-gray-600 hover:bg-gray-50">Aprovados</button>
+            <button type="button" data-cadfilter="rejeitado" class="cad-filter px-4 py-2 rounded-full text-sm font-bold bg-white border border-gray-300 text-gray-600 hover:bg-gray-50">Rejeitados</button>
+            <button type="button" data-cadfilter="todos" class="cad-filter px-4 py-2 rounded-full text-sm font-bold bg-white border border-gray-300 text-gray-600 hover:bg-gray-50">Todos</button>
+          </div>
+          <div id="adminEmpty" class="hidden text-center py-10 text-gray-500 text-sm">Nenhum cadastro neste filtro. 🎉</div>
+          <div id="adminGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="authModal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4">
+  <div class="glass rounded-3xl w-full max-w-md p-6 md:p-8 shadow-2xl toast-animate">
+    <div class="flex justify-between items-center mb-1">
+      <h2 id="authModalTitle" class="text-2xl font-extrabold">Entrar</h2>
+      <button id="authModalClose" class="text-gray-400 hover:text-gray-900 transition text-2xl leading-none">&times;</button>
+    </div>
+    <p id="authModalSub" class="text-sm text-gray-500 mb-6">Acesse para gerenciar seus contatos.</p>
+    <form id="authForm">
+      <div id="authError" class="bg-red-50 border border-red-200 text-red-600 text-sm rounded-xl px-4 py-3 mb-4 hidden"></div>
+      <div id="fieldNome" class="mb-4 hidden">
+        <label class="block text-gray-500 text-xs font-bold uppercase tracking-wider mb-1.5">Nome</label>
+        <input type="text" id="authNome" placeholder="Seu nome" class="w-full px-5 py-3.5 bg-gray-50 border border-gray-300 rounded-full focus:outline-none focus:border-[#25d366] focus:ring-4 focus:ring-[#25d366]/20 transition" />
+      </div>
+      <div class="mb-4">
+        <label class="block text-gray-500 text-xs font-bold uppercase tracking-wider mb-1.5">E-mail</label>
+        <input type="email" id="authEmail" placeholder="seu@email.com" required class="w-full px-5 py-3.5 bg-gray-50 border border-gray-300 rounded-full focus:outline-none focus:border-[#25d366] focus:ring-4 focus:ring-[#25d366]/20 transition" />
+      </div>
+      <div class="mb-6">
+        <label class="block text-gray-500 text-xs font-bold uppercase tracking-wider mb-1.5">Senha</label>
+        <input type="password" id="authPassword" placeholder="••••••••" required minlength="6" class="w-full px-5 py-3.5 bg-gray-50 border border-gray-300 rounded-full focus:outline-none focus:border-[#25d366] focus:ring-4 focus:ring-[#25d366]/20 transition" />
+      </div>
+      <button type="submit" id="authSubmitBtn" class="w-full py-3.5 btn-wa rounded-full text-white font-bold shadow-lg shadow-[#25d366]/30 flex items-center justify-center gap-2 disabled:opacity-60"><i class="fas fa-sign-in-alt"></i> Entrar</button>
+      <div id="authToggleRow" class="mt-4 text-center text-sm text-gray-500"><span id="authToggleText">Não tem conta?</span><button type="button" id="authToggleMode" class="text-[#1a9e52] hover:underline font-semibold ml-1.5">Cadastre-se</button></div>
+    </form>
+  </div>
+</div>
+
+<div id="contatoModal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4">
+  <div class="glass rounded-3xl w-full max-w-lg p-6 md:p-8 shadow-2xl toast-animate max-h-[92vh] overflow-y-auto">
+    <div class="flex justify-between items-center mb-6">
+      <h2 id="contatoModalTitle" class="text-2xl font-extrabold">Novo contato</h2>
+      <button id="contatoModalClose" class="text-gray-400 hover:text-gray-900 transition text-2xl leading-none">&times;</button>
+    </div>
+    <form id="contatoForm">
+      <input type="hidden" id="editId" value="" />
+      <div class="mb-4">
+        <label class="block text-gray-500 text-xs font-bold uppercase tracking-wider mb-1.5">Foto</label>
+        <div id="photoDropzone" class="photo-dropzone rounded-2xl p-4 text-center flex flex-col items-center justify-center bg-gray-50 relative">
+          <div id="previewCircle" class="w-24 h-24 rounded-full bg-white border-2 border-gray-200 flex items-center justify-center overflow-hidden mb-3 text-gray-400 text-4xl"><i class="fas fa-user"></i></div>
+          <p class="text-sm text-gray-500"><i class="fas fa-cloud-upload-alt mr-2 text-[#25d366]"></i>Clique ou arraste uma imagem</p>
+          <p class="text-xs text-gray-400 mt-1">PNG, JPG até 5MB • salva no Supabase Storage</p>
+          <input type="file" id="inputFoto" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer" />
+        </div>
+        <div class="flex justify-end mt-2"><button type="button" id="btnRemoverFoto" class="text-sm text-red-500 hover:text-red-600 transition"><i class="fas fa-trash-alt mr-1.5"></i>Remover foto</button></div>
+      </div>
+      <div class="mb-4">
+        <label class="block text-gray-500 text-xs font-bold uppercase tracking-wider mb-1.5">Nome</label>
+        <input type="text" id="inputNome" placeholder="Ex: Ana Silva" required class="w-full px-5 py-3.5 bg-gray-50 border border-gray-300 rounded-full focus:outline-none focus:border-[#25d366] focus:ring-4 focus:ring-[#25d366]/20 transition" />
+      </div>
+      <div class="mb-4">
+        <label id="labelTelefone" class="block text-gray-500 text-xs font-bold uppercase tracking-wider mb-1.5">Número com WhatsApp</label>
+        <input type="tel" id="inputTelefone" placeholder="(11) 99999-9999" required class="w-full px-5 py-3.5 bg-gray-50 border border-gray-300 rounded-full focus:outline-none focus:border-[#25d366] focus:ring-4 focus:ring-[#25d366]/20 transition" />
+        <p id="hintTelefone" class="text-[11px] text-gray-400 mt-1.5"><i class="fas fa-phone mr-1"></i>Use DDD + número. O link wa.me é gerado automaticamente.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 mb-4">
+        <div>
+          <label class="block text-gray-500 text-xs font-bold uppercase tracking-wider mb-1.5">Idade</label>
+          <input type="text" id="inputIdade" placeholder="Ex: 28 anos" class="w-full px-5 py-3.5 bg-gray-50 border border-gray-300 rounded-full focus:outline-none focus:border-[#25d366] focus:ring-4 focus:ring-[#25d366]/20 transition" />
+        </div>
+        <div>
+          <label class="block text-gray-500 text-xs font-bold uppercase tracking-wider mb-1.5">Categoria</label>
+          <select id="inputCategoria" class="w-full px-4 py-3.5 bg-gray-50 border border-gray-300 rounded-full focus:outline-none focus:border-[#25d366]"></select>
+        </div>
+      </div>
+      <div class="mb-4">
+        <label class="block text-gray-500 text-xs font-bold uppercase tracking-wider mb-1.5">Tags <span class="normal-case font-semibold text-gray-400">(opcional — digite e aperte Enter ou vírgula)</span></label>
+        <div class="w-full px-4 py-2.5 bg-gray-50 border border-gray-300 rounded-3xl focus-within:border-[#25d366] focus-within:ring-4 focus-within:ring-[#25d366]/20 transition">
+          <div id="tagChips" class="flex flex-wrap gap-1.5"></div>
+          <input type="text" id="inputTag" placeholder="Ex: solteira, curte games, SP..." autocomplete="off" class="w-full bg-transparent border-none focus:outline-none py-1.5 text-sm" />
+        </div>
+        <p id="tagHint" class="text-[11px] text-gray-400 mt-1.5">As tags aparecem no perfil e dá pra filtrar por elas.</p>
+      </div>
+      <div class="mb-6">
+        <label class="block text-gray-500 text-xs font-bold uppercase tracking-wider mb-1.5">Descrição</label>
+        <textarea id="inputDescricao" rows="3" placeholder="Descreva o contato ou grupo..." class="w-full px-5 py-3.5 bg-gray-50 border border-gray-300 rounded-3xl focus:outline-none focus:border-[#25d366] focus:ring-4 focus:ring-[#25d366]/20 transition resize-none"></textarea>
+      </div>
+      <div class="mb-6">
+        <label class="block text-gray-500 text-xs font-bold uppercase tracking-wider mb-1.5">Tipo</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="tipoContatoBtn" class="py-3 rounded-full font-semibold text-sm flex items-center justify-center gap-2 transition bg-[#25d366] text-white shadow-lg shadow-[#25d366]/25"><i class="fas fa-user"></i> Contato</button>
+          <button type="button" id="tipoGrupoBtn" class="py-3 rounded-full font-semibold text-sm flex items-center justify-center gap-2 transition bg-gray-50 border border-gray-200 text-gray-700 hover:bg-gray-100"><i class="fas fa-users"></i> Grupo</button>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button type="button" id="contatoCancel" class="flex-1 py-3.5 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-full font-semibold transition">Cancelar</button>
+        <button type="submit" id="contatoSubmit" class="flex-1 py-3.5 btn-wa rounded-full text-white font-bold shadow-lg shadow-[#25d366]/30 flex items-center justify-center gap-2 disabled:opacity-60"><i class="fas fa-check"></i> Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+
+<div id="adminModal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4">
+  <div class="glass rounded-3xl w-full max-w-2xl p-6 md:p-8 shadow-2xl toast-animate max-h-[92vh] overflow-y-auto">
+    <div class="flex justify-between items-start mb-1">
+      <div>
+        <h2 class="text-2xl font-extrabold"><i class="fas fa-shield-alt text-gray-900 mr-2"></i>Painel do Admin</h2>
+        <p class="text-sm text-gray-500 mt-1">Clientes cadastrados e visão geral do sistema.</p>
+      </div>
+      <button id="adminModalClose" class="text-gray-400 hover:text-gray-900 transition text-2xl leading-none">&times;</button>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 my-5">
+      <div class="glass rounded-2xl px-4 py-3 text-center"><strong id="admStatClientes" class="block text-2xl">0</strong><span class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Clientes</span></div>
+      <div class="glass rounded-2xl px-4 py-3 text-center"><strong id="admStatPendentes" class="block text-2xl text-amber-600">0</strong><span class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Pendentes</span></div>
+      <div class="glass rounded-2xl px-4 py-3 text-center"><strong id="admStatAprovados" class="block text-2xl text-emerald-600">0</strong><span class="text-[11px] uppercase tracking-wider font-semibold">Aprovados</span></div>
+      <div class="glass rounded-2xl px-4 py-3 text-center"><strong id="admStatGrupos" class="block text-2xl">0</strong><span class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Grupos</span></div>
+    </div>
+    <h3 class="font-extrabold mb-3">Clientes cadastrados</h3>
+    <div id="adminClientes" class="space-y-2"></div>
+    <p id="adminClientesEmpty" class="hidden text-sm text-gray-500 text-center py-6">Nenhum cliente com perfil ainda. Quando um cliente se cadastrar, ele aparece aqui.</p>
+    <div class="flex flex-col sm:flex-row gap-2 mt-6">
+      <button type="button" id="btnAdminIrCadastros" class="flex-1 py-3 bg-gray-900 hover:bg-gray-800 rounded-full text-white font-bold text-sm flex items-center justify-center gap-2 transition"><i class="fas fa-clipboard-check"></i> Ir para o Painel de Cadastros</button>
+      <button type="button" id="btnAdminAtualizar" class="flex-1 py-3 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-full font-bold text-sm flex items-center justify-center gap-2 transition"><i class="fas fa-sync-alt"></i> Atualizar dados</button>
+    </div>
+  </div>
+</div>
+
+<div id="perfilModal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4">
+  <div class="glass rounded-3xl w-full max-w-lg p-6 md:p-8 shadow-2xl toast-animate max-h-[92vh] overflow-y-auto">
+    <div class="flex justify-between items-start mb-5">
+      <div class="flex items-center gap-4">
+        <div class="relative shrink-0">
+          <label for="perfilFotoInput" id="perfilAvatarWrap" class="w-20 h-20 rounded-full bg-[#25d366] flex items-center justify-center text-white text-2xl font-extrabold overflow-hidden cursor-pointer ring-4 ring-white shadow-lg" title="Clique para trocar a foto">
+            <span id="perfilAvatar">U</span>
+          </label>
+          <span class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-gray-900 border-2 border-white flex items-center justify-center text-white shadow"><i class="fas fa-camera text-[11px]"></i></span>
+          <input type="file" id="perfilFotoInput" accept="image/*" class="hidden" />
+        </div>
+        <div>
+          <h2 id="perfilNome" class="text-xl font-extrabold leading-tight">Meu painel</h2>
+          <p id="perfilEmail" class="text-sm text-gray-500"></p>
+          <span id="perfilBadge" class="inline-block mt-1 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200">CLIENTE</span>
+          <p class="text-[11px] text-gray-400 mt-1">Toque na foto para trocar 📸</p>
+        </div>
+      </div>
+      <button id="perfilClose" class="text-gray-400 hover:text-gray-900 transition text-2xl leading-none">&times;</button>
+    </div>
+    <form id="perfilForm" class="mb-5">
+      <div class="mb-3">
+        <label class="block text-gray-500 text-xs font-bold uppercase tracking-wider mb-1.5">Nome</label>
+        <input type="text" id="perfilNomeInput" placeholder="Seu nome" class="w-full px-5 py-3.5 bg-gray-50 border border-gray-300 rounded-full focus:outline-none focus:border-[#25d366] focus:ring-4 focus:ring-[#25d366]/20 transition" />
+      </div>
+      <div class="mb-3">
+        <label class="block text-gray-500 text-xs font-bold uppercase tracking-wider mb-1.5">Telefone / WhatsApp</label>
+        <input type="tel" id="perfilTelInput" placeholder="(11) 99999-9999" class="w-full px-5 py-3.5 bg-gray-50 border border-gray-300 rounded-full focus:outline-none focus:border-[#25d366] focus:ring-4 focus:ring-[#25d366]/20 transition" />
+      </div>
+      <div class="flex gap-2">
+        <button type="submit" id="perfilSalvarBtn" class="flex-1 py-3 btn-wa rounded-full text-white font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-60"><i class="fas fa-check"></i> Salvar perfil</button>
+        <button type="button" id="btnRemoverFotoPerfil" class="px-4 py-3 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-full text-sm font-semibold text-red-500 transition">Remover foto</button>
+      </div>
+    </form>
+    <div class="grid grid-cols-2 gap-3 mb-5">
+      <div class="glass rounded-2xl px-4 py-3 text-center"><strong id="perfilStatContatos" class="block text-2xl">0</strong><span class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Meus contatos</span></div>
+      <div class="glass rounded-2xl px-4 py-3 text-center"><strong id="perfilStatGrupos" class="block text-2xl">0</strong><span class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Meus grupos</span></div>
+    </div>
+    <div class="flex gap-2 mb-4">
+      <button type="button" id="btnPerfilAddContato" class="flex-1 py-3 btn-wa rounded-full text-white font-bold text-sm flex items-center justify-center gap-2"><i class="fas fa-plus"></i> Divulgar contato</button>
+      <button type="button" id="btnPerfilAddGrupo" class="flex-1 py-3 bg-gray-900 hover:bg-gray-800 rounded-full text-white font-bold text-sm flex items-center justify-center gap-2 transition"><i class="fas fa-users"></i> Divulgar grupo <span class="text-[10px] font-semibold text-gray-300">(opcional)</span></button>
+    </div>
+    <div class="flex gap-2 mb-4">
+      <button type="button" id="perfilTabContatos" class="flex-1 py-2.5 rounded-full text-sm font-extrabold transition bg-[#25d366] text-white">Meus contatos</button>
+      <button type="button" id="perfilTabGrupos" class="flex-1 py-2.5 rounded-full text-sm font-extrabold transition bg-gray-100 text-gray-600">Meus grupos</button>
+    </div>
+    <div id="perfilLista" class="space-y-2"></div>
+    <p id="perfilListaEmpty" class="hidden text-sm text-gray-500 text-center py-6">Nada aqui ainda.</p>
+  </div>
+</div>
+
+<div id="donoModal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4">
+  <div class="glass rounded-3xl w-full max-w-lg p-6 md:p-8 shadow-2xl toast-animate max-h-[92vh] overflow-y-auto">
+    <div class="flex justify-between items-start mb-5">
+      <div class="flex items-center gap-4">
+        <span id="donoAvatar" class="w-16 h-16 rounded-full bg-gray-900 flex items-center justify-center text-white text-xl font-extrabold shrink-0">U</span>
+        <div>
+          <h2 id="donoNome" class="text-xl font-extrabold leading-tight">Perfil</h2>
+          <p id="donoSub" class="text-sm text-gray-500"></p>
+        </div>
+      </div>
+      <button id="donoClose" class="text-gray-400 hover:text-gray-900 transition text-2xl leading-none">&times;</button>
+    </div>
+    <div class="flex gap-2 mb-4">
+      <button type="button" id="donoTabContatos" class="flex-1 py-2.5 rounded-full text-sm font-extrabold transition bg-[#25d366] text-white">Contatos</button>
+      <button type="button" id="donoTabGrupos" class="flex-1 py-2.5 rounded-full text-sm font-extrabold transition bg-gray-100 text-gray-600">Grupos <span id="donoCountGrupos" class="text-[11px] px-2 py-0.5 rounded-full bg-white text-gray-600 border border-gray-200">0</span></button>
+    </div>
+    <div id="donoLista" class="space-y-2"></div>
+    <p id="donoListaEmpty" class="hidden text-sm text-gray-500 text-center py-6">Esta pessoa não divulgou um grupo ainda.</p>
+  </div>
+</div>
+
+<div id="detailModal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4">
+  <div class="glass rounded-3xl w-full max-w-sm overflow-hidden shadow-2xl toast-animate">
+    <div id="detailStrip" class="h-3 w-full bg-[#25d366]"></div>
+    <div class="p-6 flex flex-col items-center text-center relative">
+      <button id="detailClose" class="absolute right-4 top-4 text-gray-400 hover:text-gray-900 transition text-2xl leading-none">&times;</button>
+      <div id="detailAvatar" class="mb-1"></div>
+      <h3 id="detailNome" class="text-2xl font-extrabold mt-3 leading-tight"></h3>
+      <p id="detailTelefone" class="text-sm text-gray-500 mt-1"></p>
+      <div id="detailBadges" class="flex flex-wrap justify-center gap-1.5 mt-3"></div>
+      <p id="detailDescricao" class="text-sm text-gray-600 mt-4 leading-relaxed bg-gray-50 border border-gray-200 rounded-2xl px-4 py-3 w-full"></p>
+      <p id="detailData" class="text-[11px] text-gray-400 mt-3"></p>
+      <button type="button" id="detailDono" class="hidden mt-3 text-sm font-bold text-emerald-700 hover:text-emerald-800 hover:underline items-center gap-2"><i class="fas fa-user-circle"></i> <span id="detailDonoLabel">Ver perfil desta pessoa</span></button>
+      <div id="detailAdminReview" class="hidden w-full mt-4 grid grid-cols-2 gap-2">
+        <button id="detailApprove" class="py-3 bg-[#25d366] hover:bg-[#1ebe57] rounded-full text-white font-bold flex items-center justify-center gap-2 transition disabled:opacity-60"><i class="fas fa-check"></i> Aprovar</button>
+        <button id="detailReject" class="py-3 bg-red-500 hover:bg-red-600 rounded-full text-white font-bold flex items-center justify-center gap-2 transition disabled:opacity-60"><i class="fas fa-times"></i> Rejeitar</button>
+      </div>
+      <div class="flex gap-2 w-full mt-5">
+        <button id="detailWhats" class="flex-1 py-3 btn-wa rounded-full text-white font-bold flex items-center justify-center gap-2 shadow-lg shadow-[#25d366]/30"><i class="fab fa-whatsapp"></i> <span id="detailWhatsLabel">Chamar no WhatsApp</span></button>
+        <button id="detailCopy" title="Copiar" class="px-3.5 py-3 bg-gray-50 hover:bg-gray-100 border border-gray-200 text-gray-700 rounded-full transition"><i class="fas fa-copy"></i></button>
+        <button id="detailEdit" title="Editar" class="px-3.5 py-3 bg-blue-500/10 hover:bg-blue-500/20 text-blue-600 rounded-full transition"><i class="fas fa-pen"></i></button>
+        <button id="detailDelete" title="Excluir" class="px-3.5 py-3 bg-red-500/10 hover:bg-red-500/20 text-red-500 rounded-full transition"><i class="fas fa-trash-alt"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="deleteModal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4">
+  <div class="glass rounded-3xl w-full max-w-sm p-6 shadow-2xl toast-animate text-center">
+    <span class="w-14 h-14 mx-auto rounded-full bg-red-50 border border-red-200 flex items-center justify-center text-red-500 mb-4"><i class="fas fa-trash-alt text-xl"></i></span>
+    <h3 id="deleteTitle" class="font-extrabold text-lg">Excluir contato?</h3>
+    <p class="text-sm text-gray-500 mt-1">Essa ação não pode ser desfeita.</p>
+    <div class="flex gap-3 mt-6">
+      <button id="deleteCancel" class="flex-1 py-3 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-full font-semibold transition">Cancelar</button>
+      <button id="deleteConfirm" class="flex-1 py-3 bg-red-500 hover:bg-red-600 rounded-full font-bold text-white transition disabled:opacity-60">Excluir</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-opacity duration-300">
+  <div class="glass rounded-full px-6 py-3.5 shadow-2xl flex items-center gap-3"><i id="toastIcon" class="fas fa-check-circle text-[#25d366] text-xl"></i><span id="toastMessage" class="font-medium">Salvo!</span></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var SUPABASE_URL = "https://hkecvzqaqyxrzfeavdar.supabase.co";
+  var SUPABASE_ANON_KEY = "sb_publishable_d0Id3jykThTyPW-dvg000Q_XKCmW3-w";
+  var ADMIN_EMAILS = []; // admin vem do campo role=admin em profiles (Supabase)
+
+  var supabaseConfigured = SUPABASE_URL.indexOf("SEU-PROJETO") === -1 && SUPABASE_ANON_KEY.indexOf("COLE_SUA") === -1;
+  var supabaseClient = null;
+  try { if (supabaseConfigured && window.supabase) supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch (e) { console.warn(e); }
+
+  var CATEGORIAS = ["Geral", "Negócios", "Comunidade", "Eventos", "Estudos", "Games", "Namoro", "Amizade", "Conteúdo +18", "Outros"];
+  var CAT_HEX = { "Geral": "#0ea5e9", "Negócios": "#10b981", "Comunidade": "#8b5cf6", "Eventos": "#ec4899", "Estudos": "#f59e0b", "Games": "#06b6d4", "Namoro": "#f43f5e", "Amizade": "#22c55e", "Conteúdo +18": "#dc2626", "Outros": "#64748b" };
+  var AVATAR_COLORS = ["from-emerald-500 to-teal-600", "from-violet-500 to-purple-600", "from-amber-500 to-orange-600", "from-sky-500 to-blue-600", "from-pink-500 to-rose-600", "from-lime-500 to-green-600", "from-fuchsia-500 to-pink-600", "from-cyan-500 to-sky-600"];
+
+  var currentUser = null;
+  var contatos = [];
+  var menuTab = "contatos";
+  var catFilter = "Todas";
+  var filtroSoMais18 = false;
+  var tagFilter = "";
+  var search = "";
+  var selectedId = null;
+  var deleteId = null;
+  var formTipo = "contato";
+  var fotoFile = null;
+  var fotoPreviewURL = null;
+  var fotoAtualURL = null;
+  var authMode = "login";
+  var authRole = "cliente";
+  var portalEsperado = null;
+  var editOwnerId = null;
+  var donosMap = {};
+
+  var $ = function (id) { return document.getElementById(id); };
+  var landingPage = $("landingPage"), dashboardPage = $("dashboardPage");
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function catHex(cat) { return CAT_HEX[cat] || "#f43f5e"; }
+  function normalizarTag(t) { return String(t || "").trim().replace(/^#+/, "").toLowerCase(); }
+  function tagsDoContato(c) {
+    var bruto = (c && c.tags) || [];
+    if (typeof bruto === "string") { try { bruto = JSON.parse(bruto); } catch (e) { bruto = bruto.split(","); } }
+    if (!Array.isArray(bruto)) bruto = [bruto];
+    var vistos = {}, out = [];
+    bruto.forEach(function (t) {
+      var limpa = String(t || "").trim().replace(/^#+/, "").slice(0, 30);
+      var chave = limpa.toLowerCase();
+      if (limpa && !vistos[chave]) { vistos[chave] = 1; out.push(limpa); }
+    });
+    return out.slice(0, 12);
+  }
+  function tagsHTML(c) {
+    var tags = tagsDoContato(c);
+    if (!tags.length) return "";
+    return '<div class="flex flex-wrap justify-center gap-1.5 mt-2.5">' + tags.map(function (t) {
+      return '<button type="button" data-action="tag" data-tag="' + esc(t) + '" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-gray-100 border border-gray-200 text-gray-600 hover:bg-gray-900 hover:text-white hover:border-gray-900 transition">#' + esc(t) + '</button>';
+    }).join("") + '</div>';
+  }
+  function textoBusca(c) {
+    return (c.nome + " " + (c.descricao || "") + " " + c.telefone + " " + c.categoria + " " + (c.idade || "") + " " + tagsDoContato(c).join(" ")).toLowerCase();
+  }
+  function temTag(c, tag) {
+    var alvo = normalizarTag(tag);
+    if (!alvo) return true;
+    return tagsDoContato(c).some(function (t) { return normalizarTag(t) === alvo; });
+  }
+  var formTags = [];
+  function renderTagChips() {
+    $("tagChips").innerHTML = formTags.map(function (t, i) {
+      return '<span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-gray-900 text-white">#' + esc(t) + '<button type="button" data-removetag="' + i + '" class="hover:text-red-300 leading-none" title="Remover tag">&times;</button></span>';
+    }).join("");
+    $("tagChips").querySelectorAll("[data-removetag]").forEach(function (b) {
+      b.addEventListener("click", function () { formTags.splice(Number(b.getAttribute("data-removetag")), 1); renderTagChips(); $("inputTag").focus(); });
+    });
+  }
+  function adicionarTag(txt) {
+    String(txt || "").split(/[,;]+/).forEach(function (parte) {
+      var limpa = parte.trim().replace(/^#+/, "").slice(0, 30);
+      if (!limpa) return;
+      if (formTags.some(function (t) { return t.toLowerCase() === limpa.toLowerCase(); })) return;
+      if (formTags.length >= 12) { showToast("Máximo de 12 tags.", true); return; }
+      formTags.push(limpa);
+    });
+    renderTagChips();
+  }
+  function limparTagsForm() { formTags = []; $("inputTag").value = ""; renderTagChips(); }
+  function initials(name) { return (String(name || "?").trim().split(/\s+/).slice(0, 2).map(function (w) { return w[0] ? w[0].toUpperCase() : ""; }).join("")) || "?"; }
+  function colorFor(name) { var h = 0, s = String(name || ""); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return AVATAR_COLORS[h % AVATAR_COLORS.length]; }
+  function formatPhone(raw) {
+    raw = String(raw || "");
+    if (/^https?:\/\//i.test(raw)) return "Link do grupo";
+    var d = raw.replace(/\D/g, "");
+    if (d.length <= 2) return d;
+    if (d.length <= 6) return "(" + d.slice(0, 2) + ") " + d.slice(2);
+    if (d.length <= 10) return "(" + d.slice(0, 2) + ") " + d.slice(2, 6) + "-" + d.slice(6);
+    return "(" + d.slice(0, 2) + ") " + d.slice(2, 7) + "-" + d.slice(7, 11);
+  }
+  function waHref(telefone) {
+    telefone = String(telefone || "").trim();
+    if (/^https?:\/\//i.test(telefone)) return telefone;
+    var d = telefone.replace(/\D/g, "");
+    return "https://wa.me/" + (d.indexOf("55") === 0 ? d : "55" + d);
+  }
+  function showToast(msg, isError) {
+    var toast = $("toast");
+    $("toastMessage").textContent = msg;
+    $("toastIcon").className = isError ? "fas fa-exclamation-circle text-red-500 text-xl" : "fas fa-check-circle text-[#25d366] text-xl";
+    toast.classList.remove("opacity-0", "pointer-events-none");
+    toast.classList.add("opacity-100", "pointer-events-auto");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { toast.classList.add("opacity-0", "pointer-events-none"); toast.classList.remove("opacity-100", "pointer-events-auto"); }, 3500);
+  }
+  function openModal(el) { el.classList.remove("hidden"); el.classList.add("flex"); }
+  function closeModal(el) { el.classList.add("hidden"); el.classList.remove("flex"); }
+
+  function avatarHTML(c, size) {
+    size = size || "w-24 h-24 text-3xl";
+    if (c.foto_url) return '<img src="' + esc(c.foto_url) + '" alt="' + esc(c.nome) + '" class="' + size.split(" ")[0] + ' ' + size.split(" ")[1] + ' rounded-full object-cover ring-4 ring-white shadow-xl" />';
+    return '<span class="avatar-fallback ' + size + ' rounded-full bg-gradient-to-br ' + colorFor(c.nome) + ' flex items-center justify-center text-white font-extrabold ring-4 ring-white shadow-xl">' + esc(initials(c.nome)) + '</span>';
+  }
+  function cardHTML(c, opts) {
+    opts = opts || {};
+    var hex = catHex(c.categoria);
+    var canManage = !opts.preview;
+    return '' +
+    '<div class="glass-card rounded-3xl overflow-hidden flex flex-col items-center text-center fade-in shadow-xl">' +
+      '<div class="w-full h-2.5 shrink-0" style="background:' + hex + '"></div>' +
+      '<div class="p-5 flex flex-col items-center w-full">' +
+        '<button type="button" class="avatar-btn relative mb-5 cursor-pointer focus:outline-none" data-action="detail" data-id="' + esc(c.id) + '" title="Clique para ver detalhes">' +
+          avatarHTML(c) +
+          '<span class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-[#25d366] border-2 border-white flex items-center justify-center text-white shadow"><i class="fas ' + (c.tipo === "grupo" ? "fa-users" : "fab fa-whatsapp") + ' text-xs"></i></span>' +
+          '<span class="hint absolute inset-x-0 -bottom-5 text-[10px] font-bold text-emerald-600 whitespace-nowrap">👆 ver detalhes</span>' +
+        '</button>' +
+        '<button type="button" data-action="detail" data-id="' + esc(c.id) + '" class="text-lg font-bold leading-tight hover:text-emerald-600 transition">' + esc(c.nome) + '</button>' +
+        (c.idade ? '<div class="text-xs font-semibold text-gray-500 mt-0.5">🎂 ' + esc(c.idade) + '</div>' : '') +
+        '<div class="text-sm text-gray-500 mt-0.5">' + esc(formatPhone(c.telefone)) + '</div>' +
+        ((currentUser && currentUser.isAdmin && c.user_id && donosMap[c.user_id]) ? '<div class="text-[11px] text-gray-400 mt-1"><i class="fas fa-user-shield mr-1"></i>' + esc(donosMap[c.user_id]) + '</div>' : '') +
+        (c.descricao ? '<p class="text-xs text-gray-500 mt-2 line-clamp-2">' + esc(c.descricao) + '</p>' : '') +
+        (!opts.preview && c.status === 'pendente' ? '<div class="mt-3"><span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-700">⏳ Pendente — aguardando análise</span></div>' : '') +
+        (!opts.preview && c.status === 'rejeitado' ? '<div class="mt-3"><span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-red-100 border border-red-300 text-red-600">Rejeitado</span></div>' : '') +
+        '<div class="flex gap-1.5 mt-3">' +
+          '<span class="text-[11px] font-bold px-2.5 py-1 rounded-full border" style="background:' + hex + '1f;color:' + hex + ';border-color:' + hex + '66">' + esc(c.categoria || "Geral") + '</span>' +
+          '<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#25d366] text-white shadow">' + (c.tipo === "grupo" ? "👥 Grupo" : "💬 Contato") + '</span>' +
+        (c.categoria === "Conteúdo +18" ? '<span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-red-600 text-white shadow">🔞 +18</span>' : '') +
+        '</div>' +
+        tagsHTML(c) +
+        '<div class="flex gap-2 w-full mt-4">' +
+          '<button data-action="whats" data-id="' + esc(c.id) + '" class="flex-1 py-2.5 btn-wa rounded-full text-white text-sm font-semibold flex items-center justify-center gap-1.5"><i class="fab fa-whatsapp"></i> ' + (c.tipo === "grupo" ? "Entrar" : "WhatsApp") + '</button>' +
+          '<button data-action="copy" data-id="' + esc(c.id) + '" title="Copiar número/link" class="px-3 py-2.5 bg-gray-50 hover:bg-gray-100 border border-gray-200 text-gray-700 rounded-full transition"><i class="fas fa-copy text-sm"></i></button>' +
+          (canManage ? '<button data-action="edit" data-id="' + esc(c.id) + '" title="Editar" class="px-3 py-2.5 bg-blue-500/10 hover:bg-blue-500/20 text-blue-600 rounded-full transition"><i class="fas fa-pen text-sm"></i></button>' : '') +
+          (canManage ? '<button data-action="delete" data-id="' + esc(c.id) + '" title="Excluir" class="px-3 py-2.5 bg-red-500/10 hover:bg-red-500/20 text-red-500 rounded-full transition"><i class="fas fa-trash-alt text-sm"></i></button>' : '') +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  var previewTab = "contatos";
+  var previewContatos = [];
+  var prevCatFilter = "Todas";
+  var prevSoMais18 = false;
+  var prevSearch = "";
+  var prevTagFilter = "";
+  function renderPreviewTabs() {
+    var isGrupos = previewTab === "grupos";
+    $("prevTabContatos").className = "flex items-center justify-center gap-2 px-6 sm:px-8 py-3 rounded-full text-sm sm:text-base font-extrabold transition " + (!isGrupos ? "bg-[#25d366] text-white shadow-lg shadow-[#25d366]/25" : "bg-white border border-gray-300 text-gray-600 hover:bg-gray-50");
+    $("prevTabGrupos").className = "flex items-center justify-center gap-2 px-6 sm:px-8 py-3 rounded-full text-sm sm:text-base font-extrabold transition " + (isGrupos ? "bg-violet-600 text-white shadow-lg shadow-violet-500/30" : "bg-white border border-gray-300 text-gray-600 hover:bg-gray-50");
+    $("prevCountContatos").textContent = previewContatos.filter(function (c) { return c.tipo !== "grupo"; }).length;
+    $("prevCountGrupos").textContent = previewContatos.filter(function (c) { return c.tipo === "grupo"; }).length;
+  }
+  function renderPrevCats() {
+    var wrap = $("prevCatFilters");
+    if (!wrap) return;
+    var all = ["Todas"].concat(CATEGORIAS);
+    wrap.innerHTML = all.map(function (cat) {
+      var active = prevCatFilter === cat;
+      var style = active && cat !== "Todas" ? ' style="background:' + catHex(cat) + ';color:#fff;border-color:' + catHex(cat) + '" class="px-3.5 py-2 rounded-full text-sm font-bold transition shadow"' : '';
+      var cls = active && cat === "Todas" ? ' class="px-3.5 py-2 rounded-full text-sm font-bold transition bg-gray-900 text-white shadow"' : (active ? '' : ' class="px-3.5 py-2 rounded-full text-sm font-medium transition bg-white border border-gray-200 text-gray-600 hover:text-gray-900 hover:bg-gray-50 shadow-sm"');
+      return '<button data-prevcat="' + esc(cat) + '"' + style + cls + '>' + esc(cat) + '</button>';
+    }).join("");
+    wrap.querySelectorAll("[data-prevcat]").forEach(function (b) { b.addEventListener("click", function () { prevCatFilter = b.getAttribute("data-prevcat"); prevSoMais18 = false; sincronizarPrevFiltro(); renderPreview(); }); });
+  }
+  function sincronizarPrevFiltro() {
+    aplicarTemaCategoria(prevSoMais18 ? "Conteúdo +18" : prevCatFilter);
+    var sel = $("prevPerfilFiltro"); if (sel) sel.value = prevCatFilter;
+    var chk = $("prevFiltroSoMais18"); if (chk) chk.checked = prevSoMais18;
+    var clr = $("btnLimparPrevBusca"); if (clr) clr.classList.toggle("hidden", !prevSearch);
+  }
+  function renderPreview() {
+    renderPreviewTabs();
+    renderPrevCats();
+    var q = prevSearch.trim().toLowerCase();
+    var list = previewContatos.filter(function (c) {
+      if (!isGruposTab(c)) return false;
+      if (prevSoMais18 && c.categoria !== "Conteúdo +18") return false;
+      if (prevCatFilter !== "Todas" && c.categoria !== prevCatFilter) return false;
+      if (prevTagFilter && !temTag(c, prevTagFilter)) return false;
+      if (q && textoBusca(c).indexOf(q) === -1) return false;
+      return true;
+    });
+    function isGruposTab(c) { return previewTab === "grupos" ? c.tipo === "grupo" : c.tipo !== "grupo"; }
+    $("previewGrid").innerHTML = list.map(function (c) { return cardHTML(c, { preview: true }); }).join("");
+    var rc = $("prevResultCount");
+    if (rc) {
+      if (list.length > 0) { rc.textContent = list.length + (list.length === 1 ? " resultado" : " resultados"); rc.classList.remove("hidden"); }
+      else rc.classList.add("hidden");
+    }
+    var empty = $("previewEmpty");
+    if (list.length === 0) {
+      empty.classList.remove("hidden");
+      var temFiltro = prevCatFilter !== "Todas" || prevSoMais18 || !!q;
+      $("previewEmptyText").textContent = temFiltro ? "Nenhum perfil encontrado com esse filtro. Tente limpar a busca." : (previewTab === "grupos" ? "Nenhum grupo divulgado ainda. Cadastre o primeiro!" : "Nenhum contato divulgado ainda. Cadastre o primeiro!");
+    } else empty.classList.add("hidden");
+  }
+  async function carregarPreview() {
+    if (!supabaseClient) { previewContatos = []; renderPreview(); return; }
+    var res = await supabaseClient.from("contatos").select("*").eq("status", "aprovado").order("created_at", { ascending: false });
+    if (res.error) { previewContatos = []; renderPreview(); return; }
+    previewContatos = res.data || [];
+    renderPreview();
+  }
+  $("prevTabContatos").addEventListener("click", function () { previewTab = "contatos"; renderPreview(); });
+  $("prevTabGrupos").addEventListener("click", function () { previewTab = "grupos"; renderPreview(); });
+  $("prevBusca").addEventListener("input", function () { prevSearch = this.value; sincronizarPrevFiltro(); renderPreview(); });
+  $("btnLimparPrevBusca").addEventListener("click", function () { prevSearch = ""; $("prevBusca").value = ""; sincronizarPrevFiltro(); renderPreview(); });
+  $("prevPerfilFiltro").addEventListener("change", function () { prevCatFilter = this.value; prevSoMais18 = false; sincronizarPrevFiltro(); renderPreview(); });
+  $("prevFiltroSoMais18").addEventListener("change", function () { prevSoMais18 = this.checked; if (prevSoMais18) prevCatFilter = "Todas"; sincronizarPrevFiltro(); renderPreview(); });
+  $("btnLimparPrevFiltros").addEventListener("click", function () { prevCatFilter = "Todas"; prevSoMais18 = false; prevSearch = ""; prevTagFilter = ""; $("prevBusca").value = ""; sincronizarPrevFiltro(); renderPreview(); });
+
+  function filteredContacts() {
+    var q = search.trim().toLowerCase();
+    return contatos.filter(function (c) {
+      if (currentUser && !currentUser.isAdmin && c.status !== 'aprovado' && c.user_id !== currentUser.id) return false;
+      if (menuTab === "grupos" && c.tipo !== "grupo") return false;
+      if (menuTab === "contatos" && c.tipo === "grupo") return false;
+      if (filtroSoMais18 && c.categoria !== "Conteúdo +18") return false;
+      if (catFilter !== "Todas" && c.categoria !== catFilter) return false;
+      if (tagFilter && !temTag(c, tagFilter)) return false;
+      if (q && textoBusca(c).indexOf(q) === -1) return false;
+      return true;
+    });
+  }
+  function renderCats() {
+    var wrap = $("catFilters");
+    var all = ["Todas"].concat(CATEGORIAS);
+    wrap.innerHTML = all.map(function (cat) {
+      var active = catFilter === cat;
+      var style = active && cat !== "Todas" ? ' style="background:' + catHex(cat) + ';color:#fff;border-color:' + catHex(cat) + '" class="px-3.5 py-2 rounded-full text-sm font-bold transition shadow"' : '';
+      var cls = active && cat === "Todas" ? ' class="px-3.5 py-2 rounded-full text-sm font-bold transition bg-gray-900 text-white shadow"' : (active ? '' : ' class="px-3.5 py-2 rounded-full text-sm font-medium transition bg-white border border-gray-200 text-gray-600 hover:text-gray-900 hover:bg-gray-50 shadow-sm"');
+      return '<button data-cat="' + esc(cat) + '"' + style + cls + '>' + esc(cat) + '</button>';
+    }).join("");
+    wrap.querySelectorAll("[data-cat]").forEach(function (b) { b.addEventListener("click", function () { catFilter = b.getAttribute("data-cat"); filtroSoMais18 = false; sincronizarFiltroPerfil(); renderAll(); }); });
+  }
+  var TEMA_CATEGORIA = {
+    "Namoro":      { tema:"#ec4899", tema2:"#db2777", claro:"#fce7f3", escuro:false },
+    "Amizade":     { tema:"#eab308", tema2:"#ca8a04", claro:"#fef9c3", escuro:false },
+    "Conteúdo +18":{ tema:"#dc2626", tema2:"#991b1b", claro:"#111111", escuro:true },
+    "Negócios":    { tema:"#10b981", tema2:"#059669", claro:"#d1fae5", escuro:false },
+    "Comunidade":  { tema:"#8b5cf6", tema2:"#7c3aed", claro:"#ede9fe", escuro:false },
+    "Eventos":     { tema:"#f97316", tema2:"#ea580c", claro:"#ffedd5", escuro:false },
+    "Estudos":     { tema:"#f59e0b", tema2:"#d97706", claro:"#fef3c7", escuro:false },
+    "Games":       { tema:"#06b6d4", tema2:"#0891b2", claro:"#cffafe", escuro:false },
+    "Geral":       { tema:"#25d366", tema2:"#1aa851", claro:"#dcfce7", escuro:false },
+    "Outros":      { tema:"#64748b", tema2:"#475569", claro:"#f1f5f9", escuro:false }
+  };
+  var TEMA_PADRAO = TEMA_CATEGORIA["Geral"];
+  function aplicarTemaCategoria(cat) {
+    var t = TEMA_CATEGORIA[cat] || TEMA_PADRAO;
+    var root = document.documentElement;
+    root.style.setProperty("--tema", t.tema);
+    root.style.setProperty("--tema2", t.tema2);
+    root.style.setProperty("--tema-claro", t.claro);
+    document.body.classList.toggle("tema-escuro", !!t.escuro);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", t.tema);
+  }
+  function sincronizarFiltroPerfil() {
+    aplicarTemaCategoria(filtroSoMais18 ? "Conteúdo +18" : catFilter);
+    var sel = $("perfilFiltro");
+    if (sel) sel.value = catFilter;
+    var chk = $("filtroSoMais18");
+    if (chk) chk.checked = filtroSoMais18;
+  }
+  $("perfilFiltro").addEventListener("change", function () { catFilter = this.value; filtroSoMais18 = false; sincronizarFiltroPerfil(); renderAll(); });
+  $("filtroSoMais18").addEventListener("change", function () { filtroSoMais18 = this.checked; if (filtroSoMais18) catFilter = "Todas"; sincronizarFiltroPerfil(); renderAll(); });
+  $("btnLimparFiltros").addEventListener("click", function () { catFilter = "Todas"; filtroSoMais18 = false; tagFilter = ""; sincronizarFiltroPerfil(); renderAll(); });
+  function renderTabs() {
+    var isGrupos = menuTab === "grupos";
+    var isCad = menuTab === "cadastros";
+    $("tabContatos").className = "flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 sm:px-8 py-3 rounded-t-2xl text-sm sm:text-base font-extrabold transition " + (!isGrupos && !isCad ? "bg-[#25d366] text-white shadow-lg shadow-[#25d366]/25" : "bg-gray-100 text-gray-600 hover:bg-gray-200");
+    $("tabGrupos").className = "flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 sm:px-8 py-3 rounded-t-2xl text-sm sm:text-base font-extrabold transition " + (isGrupos ? "bg-violet-600 text-white shadow-lg shadow-violet-500/30" : "bg-gray-100 text-gray-600 hover:bg-gray-200");
+    $("tabCadastros").className = (isAdminAtual() ? "flex " : "hidden ") + "flex-1 sm:flex-none items-center justify-center gap-2 px-5 sm:px-8 py-3 rounded-t-2xl text-sm sm:text-base font-extrabold transition " + (isCad ? "bg-gray-900 text-white shadow-lg" : "bg-gray-100 text-gray-600 hover:bg-gray-200");
+    $("countContatos").textContent = contatos.filter(function (c) { return c.tipo !== "grupo"; }).length;
+    $("countGrupos").textContent = contatos.filter(function (c) { return c.tipo === "grupo"; }).length;
+    $("countCadastros").textContent = contatos.filter(function (c) { return (c.status || "pendente") === "pendente"; }).length;
+    $("btnNovoLabel").textContent = isGrupos ? "Adicionar grupo" : "Adicionar contato";
+    $("btnNovoContato").style.display = isCad ? "none" : "";
+  }
+  function adminCardHTML(c) {
+    var st = c.status || "pendente";
+    var stBadge = st === "pendente" ? '<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-700">⏳ Pendente</span>' : (st === "aprovado" ? '<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-700">Aprovado</span>' : '<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-red-100 border border-red-300 text-red-600">Rejeitado</span>');
+    var dono = c.user_id && donosMap[c.user_id] ? '<div class="text-[11px] text-gray-400 mt-1"><i class="fas fa-user-shield mr-1"></i>' + esc(donosMap[c.user_id]) + '</div>' : '';
+    var acoes = st === "aprovado"
+      ? '<button data-action="reject" data-id="' + esc(c.id) + '" class="flex-1 py-2.5 bg-red-500 hover:bg-red-600 rounded-full text-white text-sm font-bold flex items-center justify-center gap-1.5 transition"><i class="fas fa-times"></i> Rejeitar</button>'
+      : '<button data-action="approve" data-id="' + esc(c.id) + '" class="flex-1 py-2.5 btn-wa rounded-full text-white text-sm font-bold flex items-center justify-center gap-1.5"><i class="fas fa-check"></i> Aprovar</button>';
+    var acoes2 = st === "rejeitado" ? '' : '<button data-action="reject" data-id="' + esc(c.id) + '" class="flex-1 py-2.5 bg-red-500/10 hover:bg-red-500/20 text-red-600 rounded-full text-sm font-bold flex items-center justify-center gap-1.5 transition"><i class="fas fa-times"></i> Rejeitar</button>';
+    return '<div class="bg-gray-50 border border-gray-200 rounded-3xl p-4 flex flex-col items-center text-center">' +
+      '<button type="button" data-action="detail" data-id="' + esc(c.id) + '" class="avatar-btn relative mb-3 cursor-pointer">' + avatarHTML(c, "w-20 h-20 text-2xl") + '</button>' +
+      '<button type="button" data-action="detail" data-id="' + esc(c.id) + '" class="font-bold leading-tight hover:text-emerald-600 transition">' + esc(c.nome) + '</button>' +
+      dono +
+      '<div class="text-sm text-gray-500 mt-0.5">' + esc(formatPhone(c.telefone)) + '</div>' +
+      (c.idade ? '<div class="text-xs font-semibold text-gray-500">🎂 ' + esc(c.idade) + '</div>' : '') +
+      (c.descricao ? '<p class="text-xs text-gray-500 mt-1 line-clamp-2">' + esc(c.descricao) + '</p>' : '') +
+      '<div class="flex flex-wrap justify-center gap-1.5 mt-3">' + stBadge +
+        '<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#25d366] text-white">' + (c.tipo === "grupo" ? "👥 Grupo" : "💬 Contato") + '</span>' +
+        '<span class="text-[11px] font-bold px-2.5 py-1 rounded-full border border-gray-300 text-gray-600 bg-white">' + esc(c.categoria || "Geral") + '</span></div>' +
+      tagsHTML(c) +
+      '<div class="flex gap-2 w-full mt-4">' + acoes + acoes2 +
+        '<button data-action="edit" data-id="' + esc(c.id) + '" title="Editar" class="px-3 py-2.5 bg-blue-500/10 hover:bg-blue-500/20 text-blue-600 rounded-full transition"><i class="fas fa-pen text-sm"></i></button>' +
+        '<button data-action="delete" data-id="' + esc(c.id) + '" title="Excluir" class="px-3 py-2.5 bg-red-500/10 hover:bg-red-500/20 text-red-500 rounded-full transition"><i class="fas fa-trash-alt text-sm"></i></button></div></div>';
+  }
+  function renderAdminSection() {
+    var adm = isAdminAtual();
+    $("adminSection").classList.toggle("hidden", !adm);
+    if (!adm) return;
+    var pend = contatos.filter(function (c) { return (c.status || "pendente") === "pendente"; });
+    $("statPendentes").textContent = pend.length;
+    $("statAprovados").textContent = contatos.filter(function (c) { return c.status === "aprovado"; }).length;
+    $("statRejeitados").textContent = contatos.filter(function (c) { return c.status === "rejeitado"; }).length;
+    document.querySelectorAll(".cad-filter").forEach(function (b) {
+      var ativo = b.getAttribute("data-cadfilter") === cadFilter;
+      b.className = "cad-filter px-4 py-2 rounded-full text-sm font-bold transition " + (ativo ? "bg-gray-900 text-white shadow" : "bg-white border border-gray-300 text-gray-600 hover:bg-gray-50");
+    });
+    var lista = contatos.filter(function (c) {
+      if (cadFilter === "todos") return true;
+      return (c.status || "pendente") === cadFilter;
+    });
+    var q = search.trim().toLowerCase();
+    if (q) lista = lista.filter(function (c) { return (c.nome + " " + c.telefone + " " + (c.descricao || "") + " " + (donosMap[c.user_id] || "")).toLowerCase().indexOf(q) > -1; });
+    $("adminGrid").innerHTML = lista.map(adminCardHTML).join("");
+    $("adminEmpty").classList.toggle("hidden", lista.length > 0);
+  }
+  function renderAll() {
+    atualizarAdminUI();
+    renderTabs(); renderCats(); renderAdminSection();
+    var emCadastros = isAdminAtual() && menuTab === "cadastros";
+    $("contactGrid").style.display = emCadastros ? "none" : "";
+    $("emptyBox").style.display = emCadastros ? "none" : "";
+    $("resultCount").style.display = emCadastros ? "none" : "";
+    if (isAdminAtual()) { var bs = $("btnNovoContato"); if (bs) bs.style.display = emCadastros ? "none" : ""; }
+    $("statTotal").textContent = contatos.length;
+    $("statWA").textContent = contatos.filter(function (c) { return c.telefone.replace(/\D/g, "").length >= 10 || /^https?:\/\//i.test(c.telefone); }).length;
+    $("statGrupos").textContent = contatos.filter(function (c) { return c.tipo === "grupo"; }).length;
+    $("statCats").textContent = new Set(contatos.map(function (c) { return c.categoria; })).size;
+
+    var list = filteredContacts();
+    var grid = $("contactGrid");
+    grid.innerHTML = list.map(function (c) { return cardHTML(c); }).join("");
+
+    var empty = $("emptyBox"), count = $("resultCount");
+    if (list.length === 0) {
+      empty.classList.remove("hidden"); count.classList.add("hidden");
+      if (contatos.length === 0) {
+        $("emptyTitle").textContent = menuTab === "grupos" ? "Nenhum grupo cadastrado" : "Nenhum contato cadastrado";
+        $("emptyText").textContent = menuTab === "grupos" ? 'Clique em "Adicionar grupo" para divulgar um grupo.' : 'Clique em "Adicionar contato" para começar a divulgar.';
+        $("btnEmptyAdd").innerHTML = '<i class="fas fa-plus"></i> ' + (menuTab === "grupos" ? "Adicionar grupo" : "Adicionar contato");
+      } else {
+        $("emptyTitle").textContent = "Nada encontrado";
+        $("emptyText").textContent = "Tente outra busca ou limpe os filtros.";
+        $("btnEmptyAdd").innerHTML = '<i class="fas fa-eraser"></i> Limpar filtros';
+      }
+    } else {
+      empty.classList.add("hidden"); count.classList.remove("hidden");
+      count.innerHTML = list.length + (list.length === 1 ? " item" : " itens") + ' encontrado' + (list.length !== 1 ? "s" : "") + ' em <strong class="text-gray-700">' + (menuTab === "grupos" ? "Grupos" : "Contatos") + '</strong>';
+    }
+  }
+  function setTab(tab) { menuTab = tab; catFilter = "Todas"; renderAll(); }
+
+  function showLanding() { landingPage.classList.remove("hidden"); landingPage.classList.add("flex"); dashboardPage.classList.add("hidden"); dashboardPage.classList.remove("flex"); }
+  var cadFilter = "pendente";
+  function isAdminAtual() { return !!(currentUser && currentUser.isAdmin); }
+  function atualizarAdminUI() {
+    var adm = isAdminAtual();
+    $("btnPainelAdmin").classList.toggle("hidden", !adm);
+    var tab = $("tabCadastros");
+    tab.classList.toggle("hidden", !adm);
+    tab.classList.toggle("flex", adm);
+    var pend = contatos.filter(function (c) { return (c.status || "pendente") === "pendente"; }).length;
+    var badge = $("adminPendentesBadge");
+    badge.textContent = pend;
+    badge.classList.toggle("hidden", !(adm && pend > 0));
+    $("countCadastros").textContent = pend;
+    if (!adm && menuTab === "cadastros") menuTab = "contatos";
+  }
+
+  function pintarAvatar(el, usr) {
+    if (!el || !usr) return;
+    if (usr.avatarUrl) el.innerHTML = '<img src="' + esc(usr.avatarUrl) + '" class="w-full h-full object-cover" alt="" />';
+    else el.textContent = initials(usr.name || usr.email);
+  }
+  function pintarAvatarPorId(el, userId, fallbackNome) {
+    if (!el) return;
+    var av = null;
+    if (currentUser && userId === currentUser.id) av = currentUser.avatarUrl;
+    if (av) el.innerHTML = '<img src="' + esc(av) + '" class="w-full h-full object-cover" alt="" />';
+    else el.textContent = initials(fallbackNome || (donosMap[userId] || "?"));
+  }
+
+  function showDashboard() {
+    landingPage.classList.add("hidden"); landingPage.classList.remove("flex");
+    dashboardPage.classList.remove("hidden"); dashboardPage.classList.add("flex");
+    if (currentUser) {
+      $("userEmail").textContent = currentUser.email;
+      pintarAvatar($("userAvatar"), currentUser);
+      var avm = $("userAvatarMobile"); if (avm) pintarAvatar(avm, currentUser);
+      var badge = $("userRoleBadge");
+      if (currentUser.isAdmin) { badge.textContent = "\u{1F6E1} ADMIN"; badge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-gray-900 text-white"; $("dashTitle").textContent = "Painel do Admin \u{1F6E1}"; }
+      else { badge.textContent = "CLIENTE"; badge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200"; $("dashTitle").textContent = "Olá, " + String(currentUser.name || "").split(" ")[0] + " 👋"; }
+    }
+    atualizarAdminUI();
+    carregarContatos();
+  }
+
+  async function carregarContatos() {
+    if (!supabaseClient || !currentUser) { renderAll(); return; }
+    $("loadingBox").classList.remove("hidden"); $("emptyBox").classList.add("hidden");
+    var query = supabaseClient.from("contatos").select("*");
+    if (!currentUser.isAdmin) query = query.eq("user_id", currentUser.id);
+    var res = await query.order("created_at", { ascending: false });
+    if (currentUser.isAdmin && !res.error) {
+      try { var pf = await supabaseClient.from("profiles").select("id,email"); if (!pf.error && pf.data) { donosMap = {}; pf.data.forEach(function (pr) { donosMap[pr.id] = pr.email; }); } } catch (e) {}
+    }
+    $("loadingBox").classList.add("hidden");
+    if (res.error) { showToast("Erro ao carregar: " + res.error.message, true); renderAll(); return; }
+    contatos = res.data || [];
+    renderAll();
+  }
+  async function uploadFoto(file) {
+    var ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+    var path = currentUser.id + "/" + Date.now() + "." + ext;
+    var up = await supabaseClient.storage.from("fotos").upload(path, file, { cacheControl: "3600", upsert: false });
+    if (up.error) throw up.error;
+    return supabaseClient.storage.from("fotos").getPublicUrl(path).data.publicUrl;
+  }
+
+  function isAdminEmail(email) { return ADMIN_EMAILS.indexOf(String(email || "").toLowerCase()) > -1; }
+  async function resolverUsuario(u) {
+    var email = (u.email || "").toLowerCase();
+    var isAdmin = isAdminEmail(email) || (u.user_metadata && u.user_metadata.role === "admin");
+    var perfilExtra = {};
+    if (supabaseClient) {
+      try { var r = await supabaseClient.from("profiles").select("*").eq("id", u.id).maybeSingle(); if (r.data) { if (r.data.role === "admin") isAdmin = true; perfilExtra = r.data; } } catch (e) {}
+    }
+    return { id: u.id, email: email, name: (u.user_metadata && u.user_metadata.name) || perfilExtra.nome || email.split("@")[0], isAdmin: isAdmin, role: isAdmin ? "admin" : "cliente", avatarUrl: perfilExtra.avatar_url || (u.user_metadata && u.user_metadata.avatar_url) || null, telefone: perfilExtra.telefone || null };
+  }
+  async function aplicarSessao(u) {
+    if (!u) { currentUser = null; return; }
+    var usr = await resolverUsuario(u);
+    if (portalEsperado && usr.role !== portalEsperado) {
+      var esperado = portalEsperado; portalEsperado = null;
+      if (supabaseClient) await supabaseClient.auth.signOut();
+      currentUser = null;
+      openModal($("authModal"));
+      showAuthError(esperado === "admin" ? "Esta conta não é de admin. Use o login de Cliente." : "Esta é uma conta Admin. Use a Área do Admin.");
+      showLanding();
+      return;
+    }
+    portalEsperado = null;
+    var mudou = !currentUser || currentUser.id !== usr.id || currentUser.role !== usr.role;
+    currentUser = usr;
+    if (mudou) {
+      if (usr.isAdmin) { menuTab = "cadastros"; cadFilter = "pendente"; }
+      else menuTab = "contatos";
+      showDashboard();
+      if (usr.isAdmin) setTimeout(function () { window.scrollTo({ top: 0 }); var a = $("adminSection"); if (a) a.scrollIntoView({ behavior: "smooth", block: "start" }); }, 120);
+    }
+  }
+
+  function showAuthError(msg) { var e = $("authError"); e.textContent = msg; e.classList.remove("hidden"); }
+  function clearAuthError() { var e = $("authError"); e.classList.add("hidden"); e.textContent = ""; }
+  function abrirAuth(mode, role) {
+    authRole = role || "cliente";
+    authMode = authRole === "admin" ? "login" : (mode || "login"); clearAuthError();
+    var login = authMode === "login";
+    var admin = authRole === "admin";
+    $("authModalTitle").textContent = admin ? "Área do Admin" : (login ? "Entrar — Cliente" : "Criar conta — Cliente");
+    $("authModalSub").textContent = admin ? "Acesso restrito da administração." : (login ? "Acesse para gerenciar seus contatos." : "Leva menos de 1 minuto.");
+    $("authSubmitBtn").innerHTML = admin ? '<i class="fas fa-shield-alt"></i> Entrar como Admin' : (login ? '<i class="fas fa-sign-in-alt"></i> Entrar' : '<i class="fas fa-user-plus"></i> Cadastrar');
+    $("authToggleRow").classList.toggle("hidden", admin);
+    $("authToggleText").textContent = login ? "Não tem conta?" : "Já tem conta?";
+    $("authToggleMode").textContent = login ? "Cadastre-se" : "Faça login";
+    $("fieldNome").classList.toggle("hidden", login);
+    openModal($("authModal"));
+    setTimeout(function () { (login ? $("authEmail") : $("authNome")).focus(); }, 80);
+  }
+  $("btnAbrirLoginCliente").addEventListener("click", function () { abrirAuth("login", "cliente"); });
+  $("btnAbrirLoginAdmin").addEventListener("click", function () { abrirAuth("login", "admin"); });
+  $("btnAbrirCadastro").addEventListener("click", function () { abrirAuth("register", "cliente"); });
+  $("btnHeroCadastro").addEventListener("click", function () { abrirAuth("register", "cliente"); });
+  $("btnCtaFinal").addEventListener("click", function () { abrirAuth("register", "cliente"); });
+  $("authModalClose").addEventListener("click", function () { closeModal($("authModal")); });
+  $("authModal").addEventListener("click", function (e) { if (e.target === $("authModal")) closeModal($("authModal")); });
+  $("authToggleMode").addEventListener("click", function () { abrirAuth(authMode === "login" ? "register" : "login", "cliente"); });
+
+  $("authForm").addEventListener("submit", async function (e) {
+    e.preventDefault(); clearAuthError();
+    var email = $("authEmail").value.trim().toLowerCase();
+    var password = $("authPassword").value;
+    if (!email || !password) return showAuthError("Preencha todos os campos.");
+    if (password.length < 6) return showAuthError("A senha deve ter pelo menos 6 caracteres.");
+    if (!supabaseClient) return showAuthError("Supabase não configurado.");
+    var btn = $("authSubmitBtn"); btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Aguarde...';
+    try {
+      if (authMode === "register") {
+        var nome = $("authNome").value.trim() || email.split("@")[0];
+        var su = await supabaseClient.auth.signUp({ email: email, password: password, options: { data: { name: nome } } });
+        if (su.error) throw su.error;
+        if (su.data && su.data.user) { try { await supabaseClient.from("profiles").insert([{ id: su.data.user.id, email: email, role: "cliente", nome: nome }]); } catch (e) {} }
+        if (su.data.session) { closeModal($("authModal")); showToast("Conta criada! Bem-vindo ao TS Connect 🎉"); }
+        else { abrirAuth("login"); showToast("Conta criada! Confira seu e-mail para confirmar e depois faça login."); }
+      } else {
+        portalEsperado = authRole;
+        var si = await supabaseClient.auth.signInWithPassword({ email: email, password: password });
+        if (si.error) { portalEsperado = null; throw si.error; }
+        var usrLogin = await resolverUsuario(si.data.user);
+        if (usrLogin.role !== authRole) {
+          portalEsperado = null;
+          await supabaseClient.auth.signOut();
+          currentUser = null;
+          return showAuthError(authRole === "admin" ? "Esta conta não é de admin. Use o login de Cliente." : "Esta é uma conta Admin. Use a Área do Admin.");
+        }
+        portalEsperado = null;
+        closeModal($("authModal")); showToast(authRole === "admin" ? "Bem-vindo, Admin \u{1F6E1}" : "Bem-vindo de volta! 🎉");
+      }
+    } catch (err) {
+      showAuthError(err && err.message ? err.message : "Algo deu errado. Tente novamente.");
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = authRole === "admin" ? '<i class="fas fa-shield-alt"></i> Entrar como Admin' : (authMode === "login" ? '<i class="fas fa-sign-in-alt"></i> Entrar' : '<i class="fas fa-user-plus"></i> Cadastrar');
+    }
+  });
+
+  $("btnLogout").addEventListener("click", async function () {
+    if (supabaseClient) await supabaseClient.auth.signOut();
+    currentUser = null; portalEsperado = null; donosMap = {}; contatos = []; menuTab = "contatos"; cadFilter = "pendente"; catFilter = "Todas"; search = ""; $("inputBusca").value = "";
+    showLanding(); showToast("Desconectado.");
+  });
+
+  $("tabCadastros").addEventListener("click", function () { if (isAdminAtual()) setTab("cadastros"); });
+  document.querySelectorAll(".cad-filter").forEach(function (b) {
+    b.addEventListener("click", function () { cadFilter = b.getAttribute("data-cadfilter"); renderAdminSection(); });
+  });
+  $("btnAprovarTodos").addEventListener("click", async function () {
+    if (!isAdminAtual() || !supabaseClient) return;
+    var btn = $("btnAprovarTodos"); btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Aprovando...';
+    var res = await supabaseClient.from("contatos").update({ status: "aprovado" }).eq("status", "pendente");
+    btn.disabled = false; btn.innerHTML = '<i class="fas fa-check-double"></i> Aprovar todos pendentes';
+    if (res.error) return showToast("Erro ao aprovar: " + res.error.message, true);
+    showToast("Pendentes aprovados! 🎉");
+    await carregarContatos(); carregarPreview();
+  });
+  function renderAdminModal() {
+    if (!isAdminAtual()) return;
+    $("admStatClientes").textContent = Object.keys(donosMap).length;
+    $("admStatPendentes").textContent = contatos.filter(function (c) { return (c.status || "pendente") === "pendente"; }).length;
+    $("admStatAprovados").textContent = contatos.filter(function (c) { return c.status === "aprovado"; }).length;
+    $("admStatGrupos").textContent = contatos.filter(function (c) { return c.tipo === "grupo"; }).length;
+    var emails = Object.keys(donosMap).map(function (id) { return donosMap[id]; }).filter(Boolean).sort();
+    $("adminClientes").innerHTML = emails.map(function (em) {
+      return '<div class="flex items-center gap-3 bg-gray-50 border border-gray-200 rounded-2xl px-4 py-3"><span class="w-9 h-9 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-bold shrink-0">' + esc(initials(em)) + '</span><span class="flex-1 font-semibold truncate">' + esc(em) + '</span><span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200">CLIENTE</span></div>';
+    }).join("");
+    $("adminClientesEmpty").classList.toggle("hidden", emails.length > 0);
+  }
+  $("btnPainelAdmin").addEventListener("click", function () { renderAdminModal(); openModal($("adminModal")); });
+  $("adminModalClose").addEventListener("click", function () { closeModal($("adminModal")); });
+  $("adminModal").addEventListener("click", function (e) { if (e.target === $("adminModal")) closeModal($("adminModal")); });
+  $("btnAdminIrCadastros").addEventListener("click", function () { closeModal($("adminModal")); setTab("cadastros"); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  $("btnAdminAtualizar").addEventListener("click", async function () { await carregarContatos(); renderAdminModal(); showToast("Dados atualizados."); });
+  $("tabContatos").addEventListener("click", function () { setTab("contatos"); });
+  $("tabGrupos").addEventListener("click", function () { setTab("grupos"); });
+  $("inputBusca").addEventListener("input", function (e) {
+    search = e.target.value;
+    $("btnLimparBusca").classList.toggle("hidden", !search);
+    renderAll();
+  });
+  $("btnLimparBusca").addEventListener("click", function () { search = ""; $("inputBusca").value = ""; $("btnLimparBusca").classList.add("hidden"); renderAll(); });
+
+  function setFormTipo(tipo) {
+    formTipo = tipo;
+    var on = "py-3 rounded-full font-semibold text-sm flex items-center justify-center gap-2 transition bg-[#25d366] text-white shadow-lg shadow-[#25d366]/25";
+    var off = "py-3 rounded-full font-semibold text-sm flex items-center justify-center gap-2 transition bg-gray-50 border border-gray-200 text-gray-700 hover:bg-gray-100";
+    $("tipoContatoBtn").className = tipo === "contato" ? on : off;
+    $("tipoGrupoBtn").className = tipo === "grupo" ? on : off;
+    $("labelTelefone").textContent = tipo === "grupo" ? "Link do grupo" : "Número com WhatsApp";
+    $("inputTelefone").placeholder = tipo === "grupo" ? "https://chat.whatsapp.com/..." : "(11) 99999-9999";
+    $("hintTelefone").innerHTML = tipo === "grupo" ? '<i class="fas fa-link mr-1"></i>Cole o link de convite do grupo.' : '<i class="fas fa-phone mr-1"></i>Use DDD + número. O link wa.me é gerado automaticamente.';
+    $("inputNome").placeholder = tipo === "grupo" ? "Ex: Grupo dos Corredores" : "Ex: Ana Silva";
+  }
+  $("tipoContatoBtn").addEventListener("click", function () { setFormTipo("contato"); });
+  $("tipoGrupoBtn").addEventListener("click", function () { setFormTipo("grupo"); });
+
+  function atualizarPreview() {
+    var box = $("previewCircle");
+    if (fotoPreviewURL) box.innerHTML = '<img src="' + fotoPreviewURL + '" class="w-full h-full object-cover" />';
+    else box.innerHTML = '<i class="fas fa-user"></i>';
+  }
+  function limparFotoTemp() {
+    if (fotoPreviewURL && fotoPreviewURL.indexOf("blob:") === 0) URL.revokeObjectURL(fotoPreviewURL);
+    fotoFile = null; fotoPreviewURL = null; fotoAtualURL = null; $("inputFoto").value = "";
+  }
+  $("inputCategoria").addEventListener("change", function () { aplicarTemaCategoria(this.value); });
+  function abrirModalNovo(tipoPadrao) {
+    $("editId").value = ""; editOwnerId = currentUser ? currentUser.id : null; $("contatoModalTitle").textContent = tipoPadrao === "grupo" ? "Novo grupo" : "Novo contato";
+    $("inputNome").value = ""; $("inputTelefone").value = ""; $("inputIdade").value = ""; $("inputDescricao").value = "";
+    $("inputCategoria").value = "Geral";
+    limparTagsForm();
+    limparFotoTemp(); atualizarPreview();
+    setFormTipo(tipoPadrao || "contato");
+    openModal($("contatoModal"));
+    setTimeout(function () { $("inputNome").focus(); }, 80);
+  }
+  function abrirModalEditar(c) {
+    $("editId").value = c.id; editOwnerId = c.user_id || (currentUser ? currentUser.id : null); $("contatoModalTitle").textContent = "Editar contato";
+    $("inputNome").value = c.nome || ""; $("inputTelefone").value = c.telefone || "";
+    $("inputIdade").value = c.idade || ""; $("inputDescricao").value = c.descricao || "";
+    $("inputCategoria").value = c.categoria || "Geral";
+    formTags = tagsDoContato(c); $("inputTag").value = ""; renderTagChips();
+    limparFotoTemp(); fotoAtualURL = c.foto_url || null; fotoPreviewURL = fotoAtualURL; atualizarPreview();
+    setFormTipo(c.tipo === "grupo" ? "grupo" : "contato");
+    openModal($("contatoModal"));
+    setTimeout(function () { $("inputNome").focus(); }, 80);
+  }
+  function fecharModalContato() { closeModal($("contatoModal")); limparFotoTemp(); limparTagsForm(); sincronizarFiltroPerfil(); }
+  $("inputTag").addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === ",") { e.preventDefault(); adicionarTag(this.value); this.value = ""; }
+    else if (e.key === "Backspace" && !this.value && formTags.length) { formTags.pop(); renderTagChips(); }
+  });
+  $("inputTag").addEventListener("blur", function () { if (this.value.trim()) { adicionarTag(this.value); this.value = ""; } });
+
+  $("btnNovoContato").addEventListener("click", function () { abrirModalNovo(menuTab === "grupos" ? "grupo" : "contato"); });
+  $("btnEmptyAdd").addEventListener("click", function () {
+    if (contatos.length > 0) { search = ""; $("inputBusca").value = ""; catFilter = "Todas"; renderAll(); }
+    else abrirModalNovo(menuTab === "grupos" ? "grupo" : "contato");
+  });
+  $("contatoModalClose").addEventListener("click", fecharModalContato);
+  $("contatoCancel").addEventListener("click", fecharModalContato);
+  $("contatoModal").addEventListener("click", function (e) { if (e.target === $("contatoModal")) fecharModalContato(); });
+
+  $("inputFoto").addEventListener("change", function (e) { handleFile(e.target.files[0]); });
+  var dz = $("photoDropzone");
+  dz.addEventListener("dragover", function (e) { e.preventDefault(); dz.classList.add("dragover"); });
+  dz.addEventListener("dragleave", function () { dz.classList.remove("dragover"); });
+  dz.addEventListener("drop", function (e) { e.preventDefault(); dz.classList.remove("dragover"); handleFile(e.dataTransfer.files[0]); });
+  function handleFile(file) {
+    if (!file) return;
+    if (!file.type.startsWith("image/")) { showToast("Selecione uma imagem válida.", true); return; }
+    if (file.size > 5 * 1024 * 1024) { showToast("Imagem muito grande (máx. 5MB).", true); return; }
+    fotoFile = file;
+    if (fotoPreviewURL && fotoPreviewURL.indexOf("blob:") === 0) URL.revokeObjectURL(fotoPreviewURL);
+    fotoPreviewURL = URL.createObjectURL(file);
+    atualizarPreview();
+  }
+  $("btnRemoverFoto").addEventListener("click", function () { limparFotoTemp(); atualizarPreview(); });
+
+  $("contatoForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    if (!currentUser) return showToast("Faça login primeiro.", true);
+    if (!supabaseClient) return showToast("Supabase não configurado.", true);
+    var nome = $("inputNome").value.trim(), telefone = $("inputTelefone").value.trim();
+    if (!nome || !telefone) return showToast("Preencha nome e telefone/link.", true);
+    if (formTipo === "contato" && telefone.replace(/\D/g, "").length < 10) return showToast("Informe um número válido com DDD.", true);
+    var btn = $("contatoSubmit"); btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Salvando...';
+    try {
+      var fotoUrl = fotoAtualURL;
+      if (fotoFile) fotoUrl = await uploadFoto(fotoFile);
+      else if (!fotoPreviewURL) fotoUrl = null;
+      if ($("inputTag").value.trim()) { adicionarTag($("inputTag").value); $("inputTag").value = ""; }
+      var payload = {
+        user_id: editOwnerId || currentUser.id, nome: nome, telefone: telefone, tipo: formTipo, tags: formTags.slice(),
+        status: currentUser.isAdmin ? (contatos.filter(function (x) { return x.id === $("editId").value; })[0] || {}).status || 'pendente' : 'pendente',
+        categoria: $("inputCategoria").value, descricao: $("inputDescricao").value.trim() || null,
+        idade: $("inputIdade").value.trim() || null, foto_url: fotoUrl
+      };
+      var editId = $("editId").value;
+      if (editId) {
+        var upQ = supabaseClient.from("contatos").update(payload).eq("id", editId);
+        if (!currentUser.isAdmin) upQ = upQ.eq("user_id", currentUser.id);
+        var up = await upQ;
+        if (up.error) throw up.error;
+        showToast('"' + nome + '" atualizado!');
+      } else {
+        var ins = await supabaseClient.from("contatos").insert([payload]);
+        if (ins.error) throw ins.error;
+        showToast('"' + nome + '" adicionado!');
+      }
+      fecharModalContato();
+      menuTab = formTipo === "grupo" ? "grupos" : "contatos";
+      search = ""; $("inputBusca").value = ""; $("btnLimparBusca").classList.add("hidden");
+      catFilter = "Todas";
+      await carregarContatos();
+      carregarPreview();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (err) {
+      showToast("Erro ao salvar: " + (err && err.message ? err.message : err), true);
+    } finally {
+      btn.disabled = false; btn.innerHTML = '<i class="fas fa-check"></i> Salvar';
+    }
+  });
+
+  function findContact(id) {
+    var c = contatos.filter(function (x) { return x.id === id; })[0];
+    if (c) return c;
+    return previewContatos.filter(function (x) { return x.id === id; })[0] || null;
+  }
+  var perfilTab = "contatos";
+  var donoAtualId = null;
+  var donoTab = "grupos";
+  function fonteDoDono(userId) {
+    if (currentUser && (currentUser.isAdmin || userId === currentUser.id)) return contatos;
+    return previewContatos;
+  }
+  function itensDoDono(userId, tipo) {
+    return fonteDoDono(userId).filter(function (c) {
+      if (c.user_id !== userId) return false;
+      if (tipo === "grupo" && c.tipo !== "grupo") return false;
+      if (tipo === "contato" && c.tipo === "grupo") return false;
+      var ehMeu = currentUser && (currentUser.isAdmin || userId === currentUser.id);
+      return ehMeu || c.status === "aprovado" || !c.status;
+    });
+  }
+  function itemRowHTML(c) {
+    return '<button type="button" data-action="detail" data-id="' + esc(c.id) + '" class="w-full flex items-center gap-3 text-left bg-gray-50 hover:bg-emerald-50 border border-gray-200 hover:border-emerald-200 rounded-2xl px-3 py-2.5 transition">' +
+      avatarHTML(c, "w-12 h-12 text-lg shrink-0") +
+      '<span class="flex-1 min-w-0"><span class="block font-bold truncate">' + esc(c.nome) + '</span><span class="block text-xs text-gray-500 truncate">' + esc(formatPhone(c.telefone)) + (c.idade ? ' · ' + esc(c.idade) : '') + '</span></span>' +
+      '<span class="text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0 ' + (c.tipo === "grupo" ? 'bg-violet-600 text-white' : 'bg-[#25d366] text-white') + '">' + (c.tipo === "grupo" ? "Grupo" : "Contato") + '</span></button>';
+  }
+  function pintarAbas(prefixo, tab) {
+    var on = "flex-1 py-2.5 rounded-full text-sm font-extrabold transition bg-[#25d366] text-white";
+    var off = "flex-1 py-2.5 rounded-full text-sm font-extrabold transition bg-gray-100 text-gray-600 hover:bg-gray-200";
+    $(prefixo + "TabContatos").className = tab === "contatos" ? on : off;
+    $(prefixo + "TabGrupos").className = tab === "grupos" ? "flex-1 py-2.5 rounded-full text-sm font-extrabold transition bg-violet-600 text-white" : off;
+  }
+  function renderMeuPerfil() {
+    if (!currentUser) return;
+    pintarAbas("perfil", perfilTab);
+    var lista = itensDoDono(currentUser.id, perfilTab === "grupos" ? "grupo" : "contato");
+    $("perfilLista").innerHTML = lista.map(itemRowHTML).join("");
+    var empty = $("perfilListaEmpty");
+    if (lista.length === 0) {
+      empty.classList.remove("hidden");
+      empty.textContent = perfilTab === "grupos" ? "Você ainda não divulgou um grupo. O grupo é opcional — divulgue se quiser!" : "Nenhum contato cadastrado ainda.";
+    } else empty.classList.add("hidden");
+  }
+  function atualizarCabecalhoPerfil() {
+    $("perfilNome").textContent = currentUser.name || currentUser.email;
+    $("perfilEmail").textContent = currentUser.email;
+    $("perfilBadge").textContent = currentUser.isAdmin ? "ADMIN" : "CLIENTE";
+    pintarAvatar($("perfilAvatar"), currentUser);
+    pintarAvatar($("userAvatar"), currentUser);
+    var avm = $("userAvatarMobile"); if (avm) pintarAvatar(avm, currentUser);
+    $("dashTitle").textContent = currentUser.isAdmin ? "Painel do Admin \u{1F6E1}" : "Olá, " + String(currentUser.name || "").split(" ")[0] + " 👋";
+  }
+  function abrirMeuPerfil() {
+    if (!currentUser) return abrirAuth("login", "cliente");
+    atualizarCabecalhoPerfil();
+    $("perfilNomeInput").value = currentUser.name || "";
+    $("perfilTelInput").value = currentUser.telefone || "";
+    $("perfilStatContatos").textContent = itensDoDono(currentUser.id, "contato").length;
+    $("perfilStatGrupos").textContent = itensDoDono(currentUser.id, "grupo").length;
+    perfilTab = "contatos";
+    renderMeuPerfil();
+    openModal($("perfilModal"));
+  }
+  $("btnPainelCliente").addEventListener("click", abrirMeuPerfil);
+  $("perfilFotoInput").addEventListener("change", async function (e) {
+    var file = e.target.files[0];
+    if (!file || !currentUser || !supabaseClient) return;
+    if (!file.type.startsWith("image/")) return showToast("Selecione uma imagem válida.", true);
+    if (file.size > 5 * 1024 * 1024) return showToast("Imagem muito grande (máx. 5MB).", true);
+    try {
+      var url = await uploadFoto(file);
+      var up = await supabaseClient.from("profiles").upsert([{ id: currentUser.id, email: currentUser.email, role: currentUser.role, nome: currentUser.name, telefone: currentUser.telefone, avatar_url: url }], { onConflict: "id" });
+      if (up.error) throw up.error;
+      currentUser.avatarUrl = url;
+      atualizarCabecalhoPerfil();
+      showToast("Foto de perfil atualizada! 📸");
+    } catch (err) {
+      showToast("Erro ao salvar a foto: " + (err && err.message ? err.message : err), true);
+    }
+    e.target.value = "";
+  });
+  $("btnRemoverFotoPerfil").addEventListener("click", async function () {
+    if (!currentUser || !supabaseClient) return;
+    var up = await supabaseClient.from("profiles").upsert([{ id: currentUser.id, email: currentUser.email, role: currentUser.role, nome: currentUser.name, telefone: currentUser.telefone, avatar_url: null }], { onConflict: "id" });
+    if (up.error) return showToast("Erro: " + up.error.message, true);
+    currentUser.avatarUrl = null;
+    atualizarCabecalhoPerfil();
+    showToast("Foto removida.");
+  });
+  $("perfilForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    if (!currentUser || !supabaseClient) return;
+    var nome = $("perfilNomeInput").value.trim();
+    var tel = $("perfilTelInput").value.trim();
+    if (!nome) return showToast("Digite seu nome.", true);
+    var btn = $("perfilSalvarBtn"); btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Salvando...';
+    try {
+      var meta = await supabaseClient.auth.updateUser({ data: { name: nome } });
+      if (meta.error) throw meta.error;
+      var up = await supabaseClient.from("profiles").upsert([{ id: currentUser.id, email: currentUser.email, role: currentUser.role, nome: nome, telefone: tel || null, avatar_url: currentUser.avatarUrl }], { onConflict: "id" });
+      if (up.error) throw up.error;
+      currentUser.name = nome; currentUser.telefone = tel || null;
+      atualizarCabecalhoPerfil();
+      showToast("Perfil salvo! ✅");
+    } catch (err) {
+      showToast("Erro ao salvar: " + (err && err.message ? err.message : err), true);
+    } finally {
+      btn.disabled = false; btn.innerHTML = '<i class="fas fa-check"></i> Salvar perfil';
+    }
+  });
+  function renderDono() {
+    if (!donoAtualId) return;
+    pintarAbas("dono", donoTab);
+    var grupos = itensDoDono(donoAtualId, "grupo");
+    var contatosDono = itensDoDono(donoAtualId, "contato");
+    $("donoCountGrupos").textContent = grupos.length;
+    var lista = donoTab === "grupos" ? grupos : contatosDono;
+    $("donoLista").innerHTML = lista.map(itemRowHTML).join("");
+    var empty = $("donoListaEmpty");
+    if (lista.length === 0) {
+      empty.classList.remove("hidden");
+      empty.textContent = donoTab === "grupos" ? "Esta pessoa não divulgou um grupo ainda. O grupo é opcional." : "Esta pessoa não tem contatos divulgados.";
+    } else empty.classList.add("hidden");
+  }
+  function abrirDono(userId) {
+    if (!userId) return;
+    donoAtualId = userId;
+    var fonte = fonteDoDono(userId);
+    var primeiro = fonte.filter(function (c) { return c.user_id === userId; })[0] || null;
+    var nomeDono = (currentUser && userId === currentUser.id) ? (currentUser.name || currentUser.email) : (donosMap[userId] || (primeiro ? primeiro.nome : "Pessoa"));
+    pintarAvatarPorId($("donoAvatar"), userId, nomeDono);
+    $("donoNome").textContent = nomeDono;
+    $("donoSub").textContent = donosMap[userId] && donosMap[userId] !== nomeDono ? donosMap[userId] : "Toque em um item para ver os detalhes";
+    donoTab = itensDoDono(userId, "grupo").length > 0 ? "grupos" : "contatos";
+    renderDono();
+    openModal($("donoModal"));
+  }
+  $("btnMeuPerfil").addEventListener("click", abrirMeuPerfil);
+  $("btnMeuPerfilMobile").addEventListener("click", abrirMeuPerfil);
+  $("perfilClose").addEventListener("click", function () { closeModal($("perfilModal")); });
+  $("perfilModal").addEventListener("click", function (e) { if (e.target === $("perfilModal")) closeModal($("perfilModal")); });
+  $("perfilTabContatos").addEventListener("click", function () { perfilTab = "contatos"; renderMeuPerfil(); });
+  $("perfilTabGrupos").addEventListener("click", function () { perfilTab = "grupos"; renderMeuPerfil(); });
+  $("btnPerfilAddContato").addEventListener("click", function () { closeModal($("perfilModal")); abrirModalNovo("contato"); });
+  $("btnPerfilAddGrupo").addEventListener("click", function () { closeModal($("perfilModal")); abrirModalNovo("grupo"); });
+  $("donoClose").addEventListener("click", function () { closeModal($("donoModal")); });
+  $("donoModal").addEventListener("click", function (e) { if (e.target === $("donoModal")) closeModal($("donoModal")); });
+  $("donoTabContatos").addEventListener("click", function () { donoTab = "contatos"; renderDono(); });
+  $("donoTabGrupos").addEventListener("click", function () { donoTab = "grupos"; renderDono(); });
+  $("btnHeroGrupo").addEventListener("click", function () {
+    if (currentUser) { abrirModalNovo("grupo"); }
+    else { abrirAuth("register", "cliente"); showToast("Crie sua conta para divulgar seu grupo 👥"); }
+  });
+
+  function abrirDetalhe(c) {
+    selectedId = c.id;
+    $("detailStrip").style.background = catHex(c.categoria);
+    $("detailAvatar").innerHTML = c.foto_url
+      ? '<img src="' + esc(c.foto_url) + '" class="w-36 h-36 rounded-full object-cover ring-4 ring-white shadow-2xl" />'
+      : '<div class="w-36 h-36 rounded-full bg-gradient-to-br ' + colorFor(c.nome) + ' flex items-center justify-center text-white text-5xl font-extrabold ring-4 ring-white shadow-2xl">' + esc(initials(c.nome)) + '</div>';
+    $("detailNome").textContent = c.nome;
+    $("detailTelefone").innerHTML = '<i class="fas fa-phone text-emerald-500 mr-1.5"></i>' + esc(formatPhone(c.telefone));
+    var hex = catHex(c.categoria);
+    $("detailBadges").innerHTML =
+      '<span class="text-[11px] font-bold px-2.5 py-1 rounded-full border" style="background:' + hex + '1f;color:' + hex + ';border-color:' + hex + '66">' + esc(c.categoria || "Geral") + '</span>' +
+      '<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#25d366] text-white shadow">' + (c.tipo === "grupo" ? "👥 Grupo" : "💬 Contato") + '</span>' +
+      (c.idade ? '<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-700">🎂 ' + esc(c.idade) + '</span>' : '') +
+      (c.status === 'pendente' ? '<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-700">⏳ Pendente</span>' : '') +
+      (c.status === 'rejeitado' ? '<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-red-100 border border-red-300 text-red-600">Rejeitado</span>' : '') +
+      (c.status === 'aprovado' ? '<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-700">Aprovado</span>' : '');
+    var desc = $("detailDescricao");
+    if (c.descricao) { desc.textContent = c.descricao; desc.className = "text-sm text-gray-600 mt-4 leading-relaxed bg-gray-50 border border-gray-200 rounded-2xl px-4 py-3 w-full"; }
+    else { desc.textContent = "Sem descrição cadastrada."; desc.className = "text-sm text-gray-400 mt-4 italic"; }
+    var data = c.created_at ? new Date(c.created_at).toLocaleDateString("pt-BR") : "";
+    $("detailData").textContent = data ? "Cadastrado em " + data : "";
+    $("detailWhatsLabel").textContent = c.tipo === "grupo" ? "Entrar no grupo" : "Chamar no WhatsApp";
+    var isPreview = contatos.some(function (x) { return x.id === c.id; }) === false;
+    var podeGerenciar = !isPreview && !!currentUser && (currentUser.isAdmin || c.user_id === currentUser.id);
+    $("detailEdit").style.display = podeGerenciar ? "" : "none";
+    $("detailDelete").style.display = podeGerenciar ? "" : "none";
+    var donoBtn = $("detailDono");
+    if (c.user_id) {
+      var qtdGruposDono = itensDoDono(c.user_id, "grupo").length;
+      $("detailDonoLabel").textContent = qtdGruposDono > 0 ? "Ver grupos desta pessoa (" + qtdGruposDono + ")" : "Ver perfil desta pessoa";
+      donoBtn.classList.remove("hidden"); donoBtn.classList.add("inline-flex");
+    } else { donoBtn.classList.add("hidden"); donoBtn.classList.remove("inline-flex"); }
+    var showReview = !!(currentUser && currentUser.isAdmin && !isPreview);
+    $("detailAdminReview").classList.toggle("hidden", !showReview);
+    $("detailAdminReview").classList.toggle("grid", showReview);
+    openModal($("detailModal"));
+  }
+  $("detailClose").addEventListener("click", function () { closeModal($("detailModal")); });
+  $("detailModal").addEventListener("click", function (e) { if (e.target === $("detailModal")) closeModal($("detailModal")); });
+  $("detailDono").addEventListener("click", function () { var c = findContact(selectedId); if (c && c.user_id) { closeModal($("detailModal")); abrirDono(c.user_id); } });
+  $("detailWhats").addEventListener("click", function () { var c = findContact(selectedId); if (c) abrirWhats(c); });
+  $("detailCopy").addEventListener("click", function () { var c = findContact(selectedId); if (c) copiar(c); });
+  async function mudarStatus(novoStatus, alvoId) {
+    var c = alvoId ? findContact(alvoId) : findContact(selectedId);
+    if (!c || !supabaseClient || !currentUser || !currentUser.isAdmin) return;
+    var btns = [$("detailApprove"), $("detailReject")];
+    btns.forEach(function (b) { b.disabled = true; });
+    var res = await supabaseClient.from("contatos").update({ status: novoStatus }).eq("id", c.id);
+    btns.forEach(function (b) { b.disabled = false; });
+    if (res.error) return showToast("Erro ao " + (novoStatus === 'aprovado' ? 'aprovar' : 'rejeitar') + ": " + res.error.message, true);
+    c.status = novoStatus;
+    if (!alvoId) closeModal($("detailModal"));
+    showToast(novoStatus === 'aprovado' ? '"' + c.nome + '" aprovado!' : '"' + c.nome + '" rejeitado.');
+    renderAll(); carregarPreview();
+  }
+  $("detailApprove").addEventListener("click", function () { mudarStatus('aprovado'); });
+  $("detailReject").addEventListener("click", function () { mudarStatus('rejeitado'); });
+  $("detailEdit").addEventListener("click", function () { var c = findContact(selectedId); closeModal($("detailModal")); if (c) abrirModalEditar(c); });
+  $("detailDelete").addEventListener("click", function () { var c = findContact(selectedId); closeModal($("detailModal")); if (c) abrirExcluir(c); });
+
+  function abrirWhats(c) {
+    if (c.tipo !== "grupo" && c.telefone.replace(/\D/g, "").length < 10) return showToast("Número inválido.", true);
+    window.open(waHref(c.telefone), "_blank");
+  }
+  async function copiar(c) {
+    try { await navigator.clipboard.writeText(c.telefone); showToast("Copiado!"); }
+    catch (e) { showToast("Não foi possível copiar.", true); }
+  }
+  function abrirExcluir(c) { deleteId = c.id; $("deleteTitle").textContent = 'Excluir "' + c.nome + '"?'; openModal($("deleteModal")); }
+  $("deleteCancel").addEventListener("click", function () { closeModal($("deleteModal")); });
+  $("deleteModal").addEventListener("click", function (e) { if (e.target === $("deleteModal")) closeModal($("deleteModal")); });
+  $("deleteConfirm").addEventListener("click", async function () {
+    if (!deleteId || !supabaseClient || !currentUser) return;
+    var btn = $("deleteConfirm"); btn.disabled = true; btn.textContent = "Excluindo...";
+    var delQ = supabaseClient.from("contatos").delete().eq("id", deleteId);
+    if (!currentUser.isAdmin) delQ = delQ.eq("user_id", currentUser.id);
+    var res = await delQ;
+    btn.disabled = false; btn.textContent = "Excluir";
+    if (res.error) return showToast("Erro ao excluir: " + res.error.message, true);
+    contatos = contatos.filter(function (c) { return c.id !== deleteId; });
+    closeModal($("deleteModal")); showToast("Contato removido."); renderAll();
+  });
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-action]");
+    if (!btn) return;
+    var c = findContact(btn.getAttribute("data-id"));
+    if (!c) return;
+    var action = btn.getAttribute("data-action");
+    if (action === "tag") {
+      var tagClicada = btn.getAttribute("data-tag") || "";
+      if (currentUser) { tagFilter = tagClicada; sincronizarFiltroPerfil(); renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+      else { prevTagFilter = tagClicada; sincronizarPrevFiltro(); renderPreview(); }
+      showToast("Filtro: #" + tagClicada);
+      return;
+    }
+    if (action === "detail") { closeModal($("perfilModal")); closeModal($("donoModal")); abrirDetalhe(c); }
+    else if (action === "whats") abrirWhats(c);
+    else if (action === "copy") copiar(c);
+    else if (action === "edit") abrirModalEditar(c);
+    else if (action === "delete") abrirExcluir(c);
+    else if (action === "approve") mudarStatus('aprovado', c.id);
+    else if (action === "reject") mudarStatus('rejeitado', c.id);
+  });
+
+  $("inputCategoria").innerHTML = CATEGORIAS.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join("");
+  carregarPreview();
+
+  if (supabaseClient) {
+    supabaseClient.auth.getSession().then(function (res) {
+      var u = res.data && res.data.session ? res.data.session.user : null;
+      if (u) aplicarSessao(u); else showLanding();
+    });
+    supabaseClient.auth.onAuthStateChange(function (_event, session) {
+      var u = session ? session.user : null;
+      if (u) aplicarSessao(u);
+      else currentUser = null;
+    });
+  } else {
+    showLanding();
+  }
+})();
+</script>
+
+</body>
+</html>
