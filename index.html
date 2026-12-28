@@ -466,6 +466,7 @@
         <button id="detailApprove" class="py-3 bg-[#25d366] hover:bg-[#1ebe57] rounded-full text-white font-bold flex items-center justify-center gap-2 transition disabled:opacity-60"><i class="fas fa-check"></i> Aprovar</button>
         <button id="detailReject" class="py-3 bg-red-500 hover:bg-red-600 rounded-full text-white font-bold flex items-center justify-center gap-2 transition disabled:opacity-60"><i class="fas fa-times"></i> Rejeitar</button>
       </div>
+      <p id="detailVimPelaTS" class="hidden text-[11px] font-semibold text-gray-400 mt-3"></p>
       <div class="flex gap-2 w-full mt-5">
         <button id="detailWhats" class="flex-1 py-3 btn-wa rounded-full text-white font-bold flex items-center justify-center gap-2 shadow-lg shadow-[#25d366]/30"><i class="fab fa-whatsapp"></i> <span id="detailWhatsLabel">Chamar no WhatsApp</span></button>
         <button id="detailCopy" title="Copiar" class="px-3.5 py-3 bg-gray-50 hover:bg-gray-100 border border-gray-200 text-gray-700 rounded-full transition"><i class="fas fa-copy"></i></button>
@@ -597,11 +598,21 @@
     if (d.length <= 10) return "(" + d.slice(0, 2) + ") " + d.slice(2, 6) + "-" + d.slice(6);
     return "(" + d.slice(0, 2) + ") " + d.slice(2, 7) + "-" + d.slice(7, 11);
   }
-  function waHref(telefone) {
+  function waHref(telefone, nome) {
     telefone = String(telefone || "").trim();
     if (/^https?:\/\//i.test(telefone)) return telefone;
     var d = telefone.replace(/\D/g, "");
-    return "https://wa.me/" + (d.indexOf("55") === 0 ? d : "55" + d);
+    var base = "https://wa.me/" + (d.indexOf("55") === 0 ? d : "55" + d);
+    var msg = textoVimPelaTS(nome);
+    return msg ? base + "?text=" + encodeURIComponent(msg) : base;
+  }
+  function nomeDaPessoa(c) {
+    if (!c) return "";
+    return String(c.nome || "").trim();
+  }
+  function textoVimPelaTS(nome) {
+    var n = String(nome || "").trim();
+    return n ? "Olá, " + n + "! Vim pela TS Connect." : "Olá! Vim pela TS Connect.";
   }
   function showToast(msg, isError) {
     var toast = $("toast");
@@ -1386,6 +1397,8 @@
     else { desc.textContent = "Sem descrição cadastrada."; desc.className = "text-sm text-gray-400 mt-4 italic"; }
     var data = c.created_at ? new Date(c.created_at).toLocaleDateString("pt-BR") : "";
     $("detailData").textContent = data ? "Cadastrado em " + data : "";
+    var vimEl = $("detailVimPelaTS");
+    if (vimEl) { vimEl.textContent = textoVimPelaTS(nomeDaPessoa(c)); vimEl.classList.remove("hidden"); }
     $("detailWhatsLabel").textContent = c.tipo === "grupo" ? "Entrar no grupo" : "Chamar no WhatsApp";
     var isPreview = contatos.some(function (x) { return x.id === c.id; }) === false;
     var podeGerenciar = !isPreview && !!currentUser && (currentUser.isAdmin || c.user_id === currentUser.id);
@@ -1427,10 +1440,12 @@
 
   function abrirWhats(c) {
     if (c.tipo !== "grupo" && c.telefone.replace(/\D/g, "").length < 10) return showToast("Número inválido.", true);
-    window.open(waHref(c.telefone), "_blank");
+    window.open(waHref(c.telefone, nomeDaPessoa(c)), "_blank");
   }
   async function copiar(c) {
-    try { await navigator.clipboard.writeText(c.telefone); showToast("Copiado!"); }
+    var ehLink = /^https?:\/\//i.test(String(c.telefone || "").trim());
+    var texto = ehLink ? String(c.telefone).trim() : textoVimPelaTS(nomeDaPessoa(c));
+    try { await navigator.clipboard.writeText(texto); showToast(ehLink ? "Link copiado!" : "Mensagem copiada!"); }
     catch (e) { showToast("Não foi possível copiar.", true); }
   }
   function abrirExcluir(c) { deleteId = c.id; $("deleteTitle").textContent = 'Excluir "' + c.nome + '"?'; openModal($("deleteModal")); }
