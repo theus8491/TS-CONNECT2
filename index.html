@@ -531,6 +531,12 @@
   var landingPage = $("landingPage"), dashboardPage = $("dashboardPage");
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  // Privacidade: e-mail do dono do cadastro NUNCA aparece na pagina inicial/publico.
+  // So o admin logado ve (no painel interno), via donosMap carregado apenas para admin.
+  function emailDoDono(userId) {
+    if (!currentUser || !currentUser.isAdmin || !userId) return "";
+    return donosMap[userId] || "";
+  }
   function catHex(cat) { return CAT_HEX[cat] || "#f43f5e"; }
   function normalizarTag(t) { return String(t || "").trim().replace(/^#+/, "").toLowerCase(); }
   function tagsDoContato(c) {
@@ -630,7 +636,7 @@
         '<button type="button" data-action="detail" data-id="' + esc(c.id) + '" class="text-lg font-bold leading-tight hover:text-emerald-600 transition">' + esc(c.nome) + '</button>' +
         (c.idade ? '<div class="text-xs font-semibold text-gray-500 mt-0.5">🎂 ' + esc(c.idade) + '</div>' : '') +
         '<div class="text-sm text-gray-500 mt-0.5">' + esc(formatPhone(c.telefone)) + '</div>' +
-        ((currentUser && currentUser.isAdmin && c.user_id && donosMap[c.user_id]) ? '<div class="text-[11px] text-gray-400 mt-1"><i class="fas fa-user-shield mr-1"></i>' + esc(donosMap[c.user_id]) + '</div>' : '') +
+        ((!opts.preview && emailDoDono(c.user_id)) ? '<div class="text-[11px] text-gray-400 mt-1"><i class="fas fa-user-shield mr-1"></i>' + esc(emailDoDono(c.user_id)) + '</div>' : '') +
         (c.descricao ? '<p class="text-xs text-gray-500 mt-2 line-clamp-2">' + esc(c.descricao) + '</p>' : '') +
         (!opts.preview && c.status === 'pendente' ? '<div class="mt-3"><span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-700">⏳ Pendente — aguardando análise</span></div>' : '') +
         (!opts.preview && c.status === 'rejeitado' ? '<div class="mt-3"><span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-red-100 border border-red-300 text-red-600">Rejeitado</span></div>' : '') +
@@ -711,7 +717,8 @@
     if (!supabaseClient) { previewContatos = []; renderPreview(); return; }
     var res = await supabaseClient.from("contatos").select("*").eq("status", "aprovado").order("created_at", { ascending: false });
     if (res.error) { previewContatos = []; renderPreview(); return; }
-    previewContatos = res.data || [];
+    // Pagina inicial: nunca carrega e-mails dos donos (profiles) para visitante/cliente
+    previewContatos = (res.data || []).map(function (c) { var copia = Object.assign({}, c); delete copia.email; return copia; });
     renderPreview();
   }
   $("prevTabContatos").addEventListener("click", function () { previewTab = "contatos"; renderPreview(); });
@@ -794,7 +801,7 @@
   function adminCardHTML(c) {
     var st = c.status || "pendente";
     var stBadge = st === "pendente" ? '<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-700">⏳ Pendente</span>' : (st === "aprovado" ? '<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-700">Aprovado</span>' : '<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-red-100 border border-red-300 text-red-600">Rejeitado</span>');
-    var dono = c.user_id && donosMap[c.user_id] ? '<div class="text-[11px] text-gray-400 mt-1"><i class="fas fa-user-shield mr-1"></i>' + esc(donosMap[c.user_id]) + '</div>' : '';
+    var dono = emailDoDono(c.user_id) ? '<div class="text-[11px] text-gray-400 mt-1"><i class="fas fa-user-shield mr-1"></i>' + esc(emailDoDono(c.user_id)) + '</div>' : '';
     var acoes = st === "aprovado"
       ? '<button data-action="reject" data-id="' + esc(c.id) + '" class="flex-1 py-2.5 bg-red-500 hover:bg-red-600 rounded-full text-white text-sm font-bold flex items-center justify-center gap-1.5 transition"><i class="fas fa-times"></i> Rejeitar</button>'
       : '<button data-action="approve" data-id="' + esc(c.id) + '" class="flex-1 py-2.5 btn-wa rounded-full text-white text-sm font-bold flex items-center justify-center gap-1.5"><i class="fas fa-check"></i> Aprovar</button>';
@@ -898,7 +905,7 @@
     var av = null;
     if (currentUser && userId === currentUser.id) av = currentUser.avatarUrl;
     if (av) el.innerHTML = '<img src="' + esc(av) + '" class="w-full h-full object-cover" alt="" />';
-    else el.textContent = initials(fallbackNome || (donosMap[userId] || "?"));
+    else el.textContent = initials(fallbackNome || emailDoDono(userId) || "?");
   }
 
   function showDashboard() {
@@ -1333,10 +1340,10 @@
     donoAtualId = userId;
     var fonte = fonteDoDono(userId);
     var primeiro = fonte.filter(function (c) { return c.user_id === userId; })[0] || null;
-    var nomeDono = (currentUser && userId === currentUser.id) ? (currentUser.name || currentUser.email) : (donosMap[userId] || (primeiro ? primeiro.nome : "Pessoa"));
+    var nomeDono = (currentUser && userId === currentUser.id) ? (currentUser.name || "Você") : (primeiro ? primeiro.nome : "Pessoa");
     pintarAvatarPorId($("donoAvatar"), userId, nomeDono);
     $("donoNome").textContent = nomeDono;
-    $("donoSub").textContent = donosMap[userId] && donosMap[userId] !== nomeDono ? donosMap[userId] : "Toque em um item para ver os detalhes";
+    $("donoSub").textContent = emailDoDono(userId) || "Toque em um item para ver os detalhes";
     donoTab = itensDoDono(userId, "grupo").length > 0 ? "grupos" : "contatos";
     renderDono();
     openModal($("donoModal"));
@@ -1482,5 +1489,11 @@
 })();
 </script>
 
+// ===== PWA: instalar + offline básico =====
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function (e) { console.warn("SW:", e); });
+  });
+}
 </body>
 </html>
