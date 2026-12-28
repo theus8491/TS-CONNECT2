@@ -1,5 +1,5 @@
-var CACHE = "ts-connect-v1";
-var ARQUIVOS = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
+var CACHE = "ts-connect-v2";
+var ARQUIVOS = ["./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(
@@ -19,20 +19,16 @@ self.addEventListener("fetch", function (e) {
   var req = e.request;
   if (req.method !== "GET") return;
   var url = new URL(req.url);
-  // Supabase/API: sempre rede, nunca cache
+  // Supabase (dados + fotos do Storage): sempre rede, nunca cache do SW
   if (url.hostname.indexOf("supabase.co") > -1) return;
-  // Navegação: rede primeiro, cai pro cache se offline
+  // Pagina (index.html): sempre rede primeiro para nao travar versao velha
   if (req.mode === "navigate") {
     e.respondWith(
-      fetch(req).then(function (res) {
-        var copia = res.clone();
-        caches.open(CACHE).then(function (c) { c.put("./index.html", copia); });
-        return res;
-      }).catch(function () { return caches.match("./index.html"); })
+      fetch(req, { cache: "no-cache" }).catch(function () { return caches.match("./index.html"); })
     );
     return;
   }
-  // Demais arquivos: cache primeiro, busca na rede se não tiver
+  // Icones/manifest: cache primeiro
   e.respondWith(
     caches.match(req).then(function (hit) {
       if (hit) return hit;
