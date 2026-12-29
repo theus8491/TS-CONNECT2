@@ -287,6 +287,25 @@
   </div>
 </div>
 
+<div id="approvalModal" class="fixed inset-0 z-[60] modal-backdrop hidden items-center justify-center p-4">
+  <div class="glass rounded-3xl w-full max-w-md p-6 md:p-8 shadow-2xl toast-animate">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#159447]"><i class="fas fa-clipboard-check"></i> Cadastro recebido</span>
+        <h2 class="mt-2 text-2xl font-extrabold">Peça sua aprovação</h2>
+      </div>
+      <button id="approvalModalClose" type="button" class="text-gray-400 hover:text-gray-900 transition text-2xl leading-none" aria-label="Fechar">&times;</button>
+    </div>
+    <p class="mt-3 text-sm text-gray-600">Olá, <strong id="approvalName" class="text-gray-900"></strong>! Para solicitar a liberação e a avaliação do seu cadastro, envie uma mensagem para:</p>
+    <p class="my-4 text-center text-lg font-extrabold text-[#159447]">+55 (71) 98437-3174</p>
+    <a id="approvalWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 btn-wa rounded-full text-white font-bold shadow-lg shadow-[#25d366]/30 flex items-center justify-center gap-2">
+      <i class="fab fa-whatsapp text-xl"></i> Solicitar aprovação no WhatsApp
+    </a>
+    <p id="approvalEmailNote" class="mt-3 text-center text-xs text-gray-500"></p>
+    <p class="mt-3 text-center text-xs text-gray-500">O WhatsApp abrirá com a mensagem pronta. Confira e toque em enviar; a liberação depende da avaliação da equipe.</p>
+  </div>
+</div>
+
 <div id="contatoModal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4">
   <div class="glass rounded-3xl w-full max-w-lg p-6 md:p-8 shadow-2xl toast-animate max-h-[92vh] overflow-y-auto">
     <div class="flex justify-between items-center mb-6">
@@ -625,6 +644,14 @@
   }
   function openModal(el) { el.classList.remove("hidden"); el.classList.add("flex"); }
   function closeModal(el) { el.classList.add("hidden"); el.classList.remove("flex"); }
+  function abrirModalAprovacao(nome, confirmarEmail) {
+    var pessoa = String(nome || "").trim();
+    var texto = "Olá! Meu nome é " + pessoa + ". Acabei de fazer meu cadastro no TS Connect e gostaria de solicitar a liberação e a avaliação do meu perfil no sistema. Aguardo as orientações para continuar. Obrigada!";
+    $("approvalName").textContent = pessoa;
+    $("approvalWhatsappLink").href = "https://wa.me/5571984373174?text=" + encodeURIComponent(texto);
+    $("approvalEmailNote").textContent = confirmarEmail ? "Se o Supabase solicitar confirmação por e-mail, confirme seu endereço e depois aguarde o retorno da avaliação." : "Seu cadastro foi criado. Agora envie a solicitação pelo WhatsApp.";
+    openModal($("approvalModal"));
+  }
 
   function avatarHTML(c, size) {
     size = size || "w-24 h-24 text-3xl";
@@ -1013,12 +1040,15 @@
   $("btnCtaFinal").addEventListener("click", function () { abrirAuth("register", "cliente"); });
   $("authModalClose").addEventListener("click", function () { closeModal($("authModal")); });
   $("authModal").addEventListener("click", function (e) { if (e.target === $("authModal")) closeModal($("authModal")); });
+  $("approvalModalClose").addEventListener("click", function () { closeModal($("approvalModal")); });
+  $("approvalModal").addEventListener("click", function (e) { if (e.target === $("approvalModal")) closeModal($("approvalModal")); });
   $("authToggleMode").addEventListener("click", function () { abrirAuth(authMode === "login" ? "register" : "login", "cliente"); });
 
   $("authForm").addEventListener("submit", async function (e) {
     e.preventDefault(); clearAuthError();
     var email = $("authEmail").value.trim().toLowerCase();
     var password = $("authPassword").value;
+    if (authMode === "register" && !$("authNome").value.trim()) return showAuthError("Informe seu nome para personalizar a solicitação de aprovação.");
     if (!email || !password) return showAuthError("Preencha todos os campos.");
     if (password.length < 6) return showAuthError("A senha deve ter pelo menos 6 caracteres.");
     if (!supabaseClient) return showAuthError("Supabase não configurado.");
@@ -1029,8 +1059,10 @@
         var su = await supabaseClient.auth.signUp({ email: email, password: password, options: { data: { name: nome } } });
         if (su.error) throw su.error;
         if (su.data && su.data.user) { try { await supabaseClient.from("profiles").insert([{ id: su.data.user.id, email: email, role: "cliente", nome: nome }]); } catch (e) {} }
-        if (su.data.session) { closeModal($("authModal")); showToast("Conta criada! Bem-vindo ao TS Connect 🎉"); }
-        else { abrirAuth("login"); showToast("Conta criada! Confira seu e-mail para confirmar e depois faça login."); }
+        closeModal($("authModal"));
+        abrirModalAprovacao(nome, !su.data.session);
+        if (su.data.session) showToast("Conta criada! Envie sua solicitação de aprovação pelo WhatsApp.");
+        else showToast("Conta criada! Confira seu e-mail e envie a solicitação de aprovação pelo WhatsApp.");
       } else {
         portalEsperado = authRole;
         var si = await supabaseClient.auth.signInWithPassword({ email: email, password: password });
@@ -1505,4 +1537,4 @@
 </script>
 
 </body>
-</html>
+</
