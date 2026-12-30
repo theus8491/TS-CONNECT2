@@ -250,6 +250,13 @@
           Divulgue <span class="bg-gradient-to-r from-[#25d366] to-sky-400 bg-clip-text text-transparent">contatos</span><br />e grupos em um só lugar
         </h1>
         <p class="mt-5 text-lg md:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">Crie sua conta gratuita, cadastre seus números e links de grupo e compartilhe tudo com um clique — direto para o WhatsApp.</p>
+        <div class="mt-7 mx-auto max-w-2xl rounded-3xl border-2 border-emerald-400 bg-gradient-to-r from-emerald-800 via-emerald-700 to-green-600 p-4 sm:p-5 text-left text-white shadow-2xl shadow-emerald-700/30 ring-4 ring-emerald-100/80">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+            <span class="w-14 h-14 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl shrink-0"><i class="fas fa-mobile-screen-button"></i></span>
+            <div class="flex-1"><span class="inline-flex items-center gap-1 rounded-full bg-lime-300 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-emerald-950"><i class="fas fa-bolt"></i> App PWA</span><h2 class="mt-1 text-lg sm:text-xl font-black">Instale nosso app no seu celular</h2><p class="mt-1 text-xs sm:text-sm text-emerald-50">Acesso rápido direto da tela inicial. Grátis e sem baixar pela loja.</p></div>
+            <a href="#instalarApp" class="inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-extrabold text-emerald-800 shadow-lg transition hover:scale-[1.03] hover:bg-emerald-50 shrink-0"><i class="fas fa-download"></i> Veja como instalar <i class="fas fa-arrow-down text-xs"></i></a>
+          </div>
+        </div>
         <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
           <button id="btnHeroCadastro" class="px-8 py-4 text-base font-bold btn-wa rounded-full text-white shadow-xl shadow-[#25d366]/30 flex items-center justify-center gap-2"><i class="fas fa-user-plus"></i> Criar conta grátis</button>
           <button id="btnHeroGrupo" class="px-8 py-4 text-base font-bold rounded-full bg-gray-900 text-white shadow-xl flex items-center justify-center gap-2 hover:bg-gray-800 transition"><i class="fas fa-users"></i> Divulgue seu grupo</button>
@@ -335,6 +342,28 @@
           <div class="glass rounded-3xl p-6"><span class="w-11 h-11 rounded-2xl bg-[#25d366]/15 border border-[#25d366]/25 flex items-center justify-center text-[#25d366] mb-3"><i class="fas fa-bolt"></i></span><h3 class="font-bold text-lg">3. Compartilhe</h3><p class="text-sm text-gray-500 mt-1 leading-relaxed">Um clique abre o WhatsApp ou copia o link para divulgar.</p></div>
         </div>
       </div>
+
+      <section id="recursosComunidade" class="w-full max-w-5xl mt-14" aria-labelledby="recursosComunidadeTitulo">
+        <div class="text-center mb-6"><span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-emerald-700"><i class="fas fa-sparkles"></i> Comunidade TS Connect</span><h2 id="recursosComunidadeTitulo" class="mt-2 text-2xl md:text-3xl font-extrabold">Stories, amizades e conversas em um só lugar</h2><p class="mt-2 text-sm text-gray-600 max-w-3xl mx-auto">Conheça os recursos da comunidade. Algumas ações, como publicar, comentar e conversar no privado, exigem uma conta conectada.</p></div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <article class="glass rounded-3xl p-5 md:p-6"><span class="w-11 h-11 rounded-2xl bg-fuchsia-100 text-fuchsia-700 flex items-center justify-center mb-3"><i class="fas fa-circle-play"></i></span><h3 class="font-extrabold text-lg">Stories da comunidade</h3><p class="text-sm text-gray-600 mt-2 leading-relaxed">Visitantes podem assistir à prévia dos Stories. Com uma conta, você pode publicar texto, foto ou vídeo; cada Story fica disponível por até 24 horas e exibe a contagem de visualizações. Para comentar ou publicar, entre na sua conta.</p></article>
+          <article class="glass rounded-3xl p-5 md:p-6"><span class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-3"><i class="fas fa-user-group"></i></span><h3 class="font-extrabold text-lg">Pessoas e pedidos de amizade</h3><p class="text-sm text-gray-600 mt-2 leading-relaxed">Na Comunidade, a lista de pessoas mostra perfis com cadastro aprovado e ativo no índice. Envie um pedido de amizade; quando ele for aceito, vocês poderão conversar em um chat privado.</p></article>
+          <article class="glass rounded-3xl p-5 md:p-6"><span class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center mb-3"><i class="fas fa-comments"></i></span><h3 class="font-extrabold text-lg">Chat privado e atendimento</h3><p class="text-sm text-gray-600 mt-2 leading-relaxed">As conversas privadas são individuais e identificam quem enviou cada mensagem pelo nome do perfil. Use “Falar com a Administração” para iniciar um atendimento; no painel Admin, cada cliente aparece em uma conversa separada para facilitar a resposta.</p></article>
+          <article class="glass rounded-3xl p-5 md:p-6"><span class="w-11 h-11 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center mb-3"><i class="fas fa-flag"></i></span><h3 class="font-extrabold text-lg">Bloqueio e denúncias</h3><p class="text-sm text-gray-600 mt-2 leading-relaxed">Você pode bloquear uma pessoa ou denunciar uma conversa privada. As denúncias ficam em uma área própria para análise da Administração, separadas da caixa de atendimento e das conversas normais.</p></article>
+        </div>
+      </section>
+
+      <section id="instalarApp" class="w-full max-w-5xl mt-8 scroll-mt-24 glass rounded-3xl border border-emerald-100 p-6 md:p-8" aria-labelledby="instalarAppTitulo">
+        <div class="grid md:grid-cols-[.8fr_1.2fr] gap-6 items-start">
+          <div><span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-emerald-700"><i class="fas fa-mobile-screen-button"></i> TS Connect no seu aparelho</span><h2 id="instalarAppTitulo" class="mt-2 text-2xl md:text-3xl font-extrabold">Instale o app pela PWA</h2><p class="mt-3 text-sm text-gray-600 leading-relaxed">Você pode adicionar o TS Connect à tela inicial direto pelo navegador. Ele abre em uma janela própria, como um aplicativo. Não precisa procurar na Play Store ou na App Store.</p></div>
+          <div class="space-y-3">
+            <div class="rounded-2xl border border-gray-200 bg-white p-4"><h3 class="font-extrabold"><i class="fab fa-android text-emerald-600 mr-2"></i>Android</h3><p class="text-sm text-gray-600 mt-1 leading-relaxed">Abra o site no Chrome, toque no menu <strong>⋮</strong> e escolha <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong>. Confirme em <strong>Instalar</strong> ou <strong>Adicionar</strong>.</p></div>
+            <div class="rounded-2xl border border-gray-200 bg-white p-4"><h3 class="font-extrabold"><i class="fab fa-apple text-gray-700 mr-2"></i>iPhone ou iPad</h3><p class="text-sm text-gray-600 mt-1 leading-relaxed">Abra o site no Safari, toque em <strong>Compartilhar</strong> (ícone de quadrado com seta), selecione <strong>Adicionar à Tela de Início</strong> e toque em <strong>Adicionar</strong>.</p></div>
+            <div class="rounded-2xl border border-gray-200 bg-white p-4"><h3 class="font-extrabold"><i class="fas fa-laptop text-sky-600 mr-2"></i>Computador</h3><p class="text-sm text-gray-600 mt-1 leading-relaxed">No Chrome ou Edge, procure o ícone de instalação na barra de endereço ou abra o menu do navegador e selecione <strong>Instalar TS Connect</strong>.</p></div>
+            <p class="text-xs text-gray-500 leading-relaxed">Se a opção de instalação não aparecer, verifique se o site está aberto pelo endereço oficial seguro (HTTPS) e se a configuração PWA — manifesto e ícones — está publicada corretamente. Os nomes dos menus podem variar conforme o aparelho e o navegador.</p>
+          </div>
+        </div>
+      </section>
 
       <section id="sobrePlataforma" class="w-full max-w-5xl mt-12 grid md:grid-cols-[1.15fr_.85fr] gap-4">
         <div class="glass rounded-3xl p-6 md:p-8">
