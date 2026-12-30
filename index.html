@@ -79,8 +79,56 @@
   .story-ring{padding:3px;border-radius:50%;background:linear-gradient(135deg,#fb7185,#a855f7,#f59e0b);}
   .story-thumb{background:linear-gradient(145deg,#062c1a,#16a34a);color:#fff;min-height:116px;}
   .story-viewer-media{width:100%;max-height:min(54vh,540px);object-fit:contain;border-radius:1rem;background:#090909;}
+  .story-reaction-bar{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:.85rem;padding:.65rem;border:1px solid #f5d0fe;border-radius:1rem;background:linear-gradient(120deg,#fdf4ff,#fff1f2)}
+  .story-reaction-btn{min-width:56px;padding:.4rem .65rem;border:1px solid #f1e5f4;border-radius:999px;background:#fff;font-size:1.15rem;transition:transform .15s,background .15s,border .15s}
+  .story-reaction-btn:hover{transform:translateY(-2px) scale(1.06)}
+  .story-reaction-btn.is-selected{border-color:#d946ef;background:#fae8ff;box-shadow:0 0 0 2px rgba(217,70,239,.14)}
+  .podium-frame{position:relative;display:inline-flex;padding:5px;border-radius:999px;background:conic-gradient(from 20deg,#fbbf24,#fff1a8,#d97706,#fef3c7,#fbbf24);box-shadow:0 0 0 3px rgba(245,158,11,.18),0 10px 22px rgba(146,64,14,.2)}
+  .podium-frame.rank-1{background:linear-gradient(145deg,#ffb4c2 0%,#fb7185 32%,#e11d48 68%,#fecdd3 100%);box-shadow:0 0 0 4px rgba(244,63,94,.16),0 0 18px rgba(225,29,72,.25),0 10px 22px rgba(159,18,57,.2)}
+  .podium-frame.rank-1:before,.podium-frame.rank-1:after{position:absolute;z-index:2;color:#e11d48;font-family:Arial,sans-serif;font-weight:900;line-height:1;text-shadow:0 2px 5px rgba(255,255,255,.9),0 3px 8px rgba(159,18,57,.28);pointer-events:none}
+  .podium-frame.rank-1:before{content:"♥";font-size:25px;right:-7px;top:-10px;transform:rotate(14deg)}
+  .podium-frame.rank-1:after{content:"♥";font-size:19px;left:-7px;bottom:1px;transform:rotate(-16deg)}
+  @keyframes heartGlow{0%,100%{filter:drop-shadow(0 0 2px rgba(244,63,94,.12))}50%{filter:drop-shadow(0 0 7px rgba(244,63,94,.34))}}
+  .podium-frame.rank-2{background:conic-gradient(from 20deg,#67e8f9,#effcff,#2563eb,#bae6fd,#67e8f9);box-shadow:0 0 0 3px rgba(59,130,246,.2),0 0 16px rgba(37,99,235,.24),0 10px 22px rgba(30,64,175,.16)}
+  .podium-frame.rank-2:before,.podium-frame.rank-2:after{position:absolute;z-index:2;color:#2563eb;font-family:Arial,sans-serif;font-weight:900;line-height:1;text-shadow:0 0 6px #fff,0 0 13px #38bdf8,0 0 19px rgba(37,99,235,.75);pointer-events:none}
+  .podium-frame.rank-2:before{content:"⚡";font-size:23px;right:-9px;top:-10px;animation:boltFlash 1.8s ease-in-out infinite}
+  .podium-frame.rank-2:after{content:"ϟ";font-size:25px;left:-8px;bottom:-4px;animation:boltFlash 2.2s ease-in-out infinite reverse}
+  .podium-frame.rank-3{background:conic-gradient(from 20deg,#67e8f9,#cffafe,#0ea5e9,#ccfbf1,#14b8a6,#67e8f9);box-shadow:0 0 0 3px rgba(6,182,212,.2),0 0 16px rgba(14,165,233,.22),0 10px 22px rgba(8,145,178,.16)}
+  .podium-frame.rank-3:before,.podium-frame.rank-3:after{position:absolute;z-index:2;color:#0891b2;font-family:Arial,sans-serif;font-weight:900;line-height:1;text-shadow:0 0 6px #fff,0 0 12px rgba(34,211,238,.85);pointer-events:none}
+  .podium-frame.rank-3:before{content:"💧";font-size:20px;right:-8px;top:-8px;animation:waterDrop 2.8s ease-in-out infinite}
+  .podium-frame.rank-3:after{content:"〰";font-size:23px;left:-8px;bottom:-5px;animation:waterRipple 3.2s ease-in-out infinite}
+  @keyframes boltFlash{0%,100%{opacity:.65;transform:scale(.88) rotate(-8deg)}50%{opacity:1;transform:scale(1.18) rotate(8deg)}}
+  @keyframes waterDrop{0%,100%{transform:translateY(0) scale(.92)}50%{transform:translateY(3px) scale(1.12)}}
+  @keyframes waterRipple{0%,100%{opacity:.55;transform:scaleX(.85)}50%{opacity:1;transform:scaleX(1.18)}}
+  @keyframes twinkle{0%,100%{opacity:.58;transform:scale(.82) rotate(-8deg)}50%{opacity:1;transform:scale(1.18) rotate(10deg)}}
+  .weekly-rank-card{position:relative;isolation:isolate;overflow:hidden;transition:transform .22s,box-shadow .22s}
+  .weekly-rank-card:hover{transform:translateY(-4px)}
+  .weekly-rank-card>*{position:relative;z-index:1}
+  .weekly-rank-card:before{position:absolute;z-index:0;right:10px;top:-24px;font-size:92px;line-height:1;opacity:.09;pointer-events:none}
+  .weekly-rank-card.rank-1{border:2px solid #fb7185!important;background:linear-gradient(145deg,#fff1f2,#fff 48%,#ffe4e6)!important;box-shadow:0 12px 32px rgba(225,29,72,.17),inset 0 0 22px rgba(251,113,133,.10)}
+  .weekly-rank-card.rank-1:before{content:"♥";color:#e11d48;transform:rotate(12deg)}
+  .weekly-rank-card.rank-2{border:2px solid #38bdf8!important;background:linear-gradient(145deg,#effcff,#fff 48%,#dbeafe)!important;box-shadow:0 10px 28px rgba(37,99,235,.17),inset 0 0 24px rgba(56,189,248,.13)}
+  .weekly-rank-card.rank-2:before{content:"⚡";color:#2563eb;transform:rotate(12deg);opacity:.11}
+  .weekly-rank-card.rank-3{border:2px solid #22d3ee!important;background:radial-gradient(ellipse at 100% 0%,rgba(103,232,249,.28),transparent 40%),linear-gradient(145deg,#ecfeff,#fff 48%,#ccfbf1)!important;box-shadow:0 10px 28px rgba(8,145,178,.16),inset 0 0 24px rgba(34,211,238,.13)}
+  .weekly-rank-card.rank-3:before{content:"💧";color:#0891b2;transform:rotate(12deg);opacity:.14}
+  .weekly-rank-name{transition:color .2s,text-shadow .2s}
+  .weekly-rank-name.rank-name-1{color:#be123c;text-shadow:0 2px 14px rgba(244,63,94,.22)}
+  .weekly-rank-name.rank-name-2{color:#1d4ed8;text-shadow:0 2px 14px rgba(37,99,235,.2)}
+  .weekly-rank-name.rank-name-3{color:#0e7490;text-shadow:0 2px 14px rgba(6,182,212,.2)}
+  body.tema-escuro .weekly-rank-card.rank-1{background:linear-gradient(145deg,#32151f,#181214 48%,#35131b)!important}
+  body.tema-escuro .weekly-rank-card.rank-2{background:linear-gradient(145deg,#102838,#121820 48%,#10264a)!important}
+  body.tema-escuro .weekly-rank-card.rank-3{background:radial-gradient(ellipse at 100% 0%,rgba(8,145,178,.24),transparent 40%),linear-gradient(145deg,#0b2830,#11191b 48%,#103432)!important}
+  body.tema-escuro .weekly-rank-name.rank-name-1{color:#fda4af}
+  body.tema-escuro .weekly-rank-name.rank-name-2{color:#93c5fd}
+  body.tema-escuro .weekly-rank-name.rank-name-3{color:#67e8f9}
+  @media (prefers-reduced-motion:reduce){.podium-frame,.podium-frame:before,.podium-frame:after,.weekly-rank-card{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  @media (max-width:640px){.podium-frame.rank-2:before,.podium-frame.rank-2:after{animation-duration:2.8s}.podium-frame.rank-3:before,.podium-frame.rank-3:after{animation-duration:4s}.weekly-rank-card{transition:none}}
+  .podium-frame img,.podium-frame .avatar-fallback{display:block;border:3px solid #fff!important;box-shadow:none!important}
+  .profile-card-canvas{position:fixed;left:-99999px;top:0;width:1080px;height:1350px;pointer-events:none}
   .story-list-card{transition:transform .15s,border-color .15s;}
   .story-list-card:hover{transform:translateY(-2px);border-color:#25d366;}
+  .story-viewer-image{cursor:zoom-in;touch-action:manipulation}
+  .story-zoom-image{max-width:96vw;max-height:86vh;object-fit:contain;touch-action:pinch-zoom}
   body.tema-escuro .story-list-card{background:#18191b;border-color:#303236;color:#f4f4f5;}
   body.tema-escuro .story-ring{box-shadow:0 0 0 1px #303236;}
   .social-avatar{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#dcfce7;color:#15803d;font-weight:900;flex:none}
@@ -276,7 +324,21 @@
         </div>
       </div>
 
-      <section id="publicStoriesShelf" class="w-full max-w-5xl mt-12 glass rounded-3xl p-5 md:p-7 border border-fuchsia-100 shadow-lg">
+      <section id="grupoOficialTS" class="w-full max-w-5xl mt-7 rounded-3xl border border-emerald-200 bg-gradient-to-r from-emerald-50 via-white to-green-50 p-5 md:p-6 shadow-lg shadow-emerald-900/5">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+          <span class="w-14 h-14 rounded-2xl bg-[#25d366] flex items-center justify-center text-white text-2xl shadow-lg shadow-emerald-600/20 shrink-0"><i class="fab fa-whatsapp"></i></span>
+          <div class="flex-1"><span class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-emerald-800"><i class="fas fa-circle-check"></i> Grupo oficial</span><h2 class="mt-1 text-xl md:text-2xl font-extrabold">Participe do grupo oficial do TS Connect</h2><p class="mt-1 text-sm text-gray-600">Entre pelo convite oficial do WhatsApp e conecte-se à comunidade TS Connect.</p></div>
+          <a href="https://chat.whatsapp.com/JPCWgVLuCoB8XOvsmQ1k87" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#25d366] hover:bg-[#1ebe57] text-white font-extrabold shadow-lg transition shrink-0"><i class="fab fa-whatsapp"></i> Entrar no grupo</a>
+        </div>
+      </section>
+
+      <header class="w-full max-w-5xl mt-10 mb-1 text-center">
+        <div class="inline-flex items-center gap-3 text-[10px] font-extrabold uppercase tracking-[.24em] text-emerald-700"><span class="h-px w-8 bg-emerald-300"></span>Boas-vindas à comunidade<span class="h-px w-8 bg-emerald-300"></span></div>
+        <h2 class="mt-2 text-2xl font-black tracking-tight text-gray-900 sm:text-3xl">Que bom ter você por aqui.</h2>
+        <p class="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-gray-500 sm:text-base">Explore os Stories, descubra grupos e encontre novas conexões.</p>
+      </header>
+
+      <section id="publicStoriesShelf" class="w-full max-w-5xl mt-5 glass rounded-3xl p-5 md:p-7 border border-fuchsia-100 shadow-lg">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div><span class="text-xs font-extrabold uppercase tracking-widest text-fuchsia-600"><i class="fas fa-circle-play mr-1"></i> Histórias da comunidade</span><h2 class="text-2xl font-extrabold mt-1">Stories do TS Connect</h2><p class="text-sm text-gray-500 mt-1">Qualquer visitante pode assistir. Entre para publicar e comentar.</p></div>
           <button type="button" id="btnAllStories" class="px-5 py-3 rounded-full bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-sm font-extrabold"><i class="fas fa-images mr-2"></i>Ver todos</button>
@@ -632,6 +694,12 @@
   </div>
 </div>
 
+<div id="storyZoomModal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/95 p-3 sm:p-8" role="dialog" aria-modal="true" aria-label="Foto ampliada do Story">
+  <button type="button" id="storyZoomClose" aria-label="Fechar foto ampliada" class="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-2xl text-white hover:bg-white/25"><i class="fas fa-xmark"></i></button>
+  <img id="storyZoomImage" class="story-zoom-image rounded-lg" alt="Foto ampliada do Story" />
+  <p class="absolute bottom-3 left-0 right-0 text-center text-xs text-white/75">Toque fora da foto ou no X para fechar</p>
+</div>
+
 <div id="authModal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4">
   <div class="auth-card w-full max-w-md toast-animate">
     <div class="auth-modal-band">
@@ -733,13 +801,19 @@
     </div>
     <form id="contatoForm">
       <input type="hidden" id="editId" value="" />
+      <div class="mb-4 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5">
+        <p class="text-sm font-extrabold text-emerald-800"><i class="fas fa-list-ol mr-1.5"></i>Cadastro rápido — é só seguir:</p>
+        <ol class="mt-1.5 list-decimal pl-5 text-xs leading-relaxed text-gray-600"><li>Escolha se vai publicar um contato ou um grupo.</li><li>Adicione uma foto (opcional) e preencha nome e número ou link.</li><li>Toque em “Salvar” para enviar seu cadastro para análise; depois da aprovação, ele poderá aparecer.</li></ol>
+      </div>
       <div class="mb-4">
-        <label class="block text-gray-500 text-xs font-bold uppercase tracking-wider mb-1.5">Foto</label>
-        <div id="photoDropzone" class="photo-dropzone rounded-2xl p-4 text-center flex flex-col items-center justify-center bg-gray-50 relative">
+        <label class="block text-gray-500 text-xs font-bold uppercase tracking-wider mb-1.5">Foto do perfil ou grupo <span class="normal-case font-semibold text-gray-400">(opcional)</span></label>
+        <div id="photoDropzone" class="photo-dropzone rounded-2xl p-4 text-center flex flex-col items-center justify-center bg-gray-50">
           <div id="previewCircle" class="w-24 h-24 rounded-full bg-white border-2 border-gray-200 flex items-center justify-center overflow-hidden mb-3 text-gray-400 text-4xl"><i class="fas fa-user"></i></div>
-          <p class="text-sm text-gray-500"><i class="fas fa-cloud-upload-alt mr-2 text-[#25d366]"></i>Clique ou arraste uma imagem</p>
-          <p class="text-xs text-gray-400 mt-1">PNG, JPG até 5MB • salva no Supabase Storage</p>
-          <input type="file" id="inputFoto" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer" />
+          <p class="text-sm font-semibold text-gray-700">Adicione uma foto para seu perfil</p>
+          <button type="button" id="btnSelecionarFoto" class="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-[#25d366] px-5 py-2.5 text-sm font-extrabold text-white shadow hover:bg-[#1ebe57] focus:outline-none focus:ring-4 focus:ring-[#25d366]/25"><i class="fas fa-image"></i><span>Escolher foto</span></button>
+          <input type="file" id="inputFoto" accept="image/*" class="hidden" />
+          <p id="fotoSelecionadaNome" class="mt-2 text-xs text-gray-500">Nenhuma foto escolhida — você também pode continuar sem foto.</p>
+          <p class="text-[11px] text-gray-400 mt-1">Toque no botão e escolha uma imagem da galeria (JPG ou PNG, até 5 MB). Também pode arrastar a foto para esta área.</p>
         </div>
         <div class="flex justify-end mt-2"><button type="button" id="btnRemoverFoto" class="text-sm text-red-500 hover:text-red-600 transition"><i class="fas fa-trash-alt mr-1.5"></i>Remover foto</button></div>
       </div>
@@ -926,6 +1000,8 @@
       <p id="detailVimPelaTS" class="hidden text-[11px] font-semibold text-gray-400 mt-3"></p>
       <div class="flex gap-2 w-full mt-5">
         <button id="detailWhats" class="flex-1 py-3 btn-wa rounded-full text-white font-bold flex items-center justify-center gap-2 shadow-lg shadow-[#25d366]/30"><i class="fab fa-whatsapp"></i> <span id="detailWhatsLabel">Chamar no WhatsApp</span></button>
+        <button id="detailShare" type="button" title="Compartilhar link do perfil" aria-label="Compartilhar link do perfil" class="px-3.5 py-3 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 rounded-full transition"><i class="fas fa-share-nodes"></i></button>
+        <button id="detailCard" type="button" title="Criar cartão de perfil" aria-label="Criar cartão de perfil" class="px-3.5 py-3 bg-violet-50 hover:bg-violet-100 border border-violet-200 text-violet-700 rounded-full transition"><i class="fas fa-id-card"></i></button>
         <button id="detailCopy" title="Copiar" class="px-3.5 py-3 bg-gray-50 hover:bg-gray-100 border border-gray-200 text-gray-700 rounded-full transition"><i class="fas fa-copy"></i></button>
         <button id="detailEdit" title="Editar" class="px-3.5 py-3 bg-blue-500/10 hover:bg-blue-500/20 text-blue-600 rounded-full transition"><i class="fas fa-pen"></i></button>
         <button id="detailDelete" title="Excluir" class="px-3.5 py-3 bg-red-500/10 hover:bg-red-500/20 text-red-500 rounded-full transition"><i class="fas fa-trash-alt"></i></button>
@@ -1171,10 +1247,11 @@
     }).slice(0, 3);
     host.innerHTML = ranking.map(function (r, index) {
       var c = r.contact;
-      return '<article class="glass rounded-3xl p-5 text-center flex flex-col items-center gap-2">' +
-        '<span class="px-3 py-1 rounded-full text-xs font-extrabold ' + (index === 0 ? 'bg-amber-100 text-amber-800' : 'bg-gray-100 text-gray-600') + '">#' + (index + 1) + (index === 0 ? ' • Líder' : '') + '</span>' +
-        '<button type="button" data-action="detail" data-id="' + esc(c.id) + '" class="avatar-btn rounded-full" title="Ver perfil">' + avatarHTML(c, "w-20 h-20 text-2xl") + '</button>' +
-        '<button type="button" data-action="detail" data-id="' + esc(c.id) + '" class="font-extrabold text-lg hover:text-emerald-600 transition">' + esc(c.nome) + '</button>' +
+      var medals=["fa-crown","fa-medal","fa-award"], frame="rank-"+(index+1);
+      return '<article class="glass weekly-rank-card rank-'+(index+1)+' rounded-3xl p-5 text-center flex flex-col items-center gap-2">' +
+        '<span class="px-3 py-1 rounded-full text-xs font-extrabold ' + (index === 0 ? 'bg-rose-100 text-rose-700' : index === 1 ? 'bg-sky-100 text-blue-700' : 'bg-cyan-100 text-cyan-800') + '"><i class="fas '+(index===0?'fa-heart':medals[index])+' mr-1"></i>#' + (index + 1) + (index === 0 ? ' • Mais curtido da semana' : index===1?' • Raio':' • Água') + '</span>' +
+        '<button type="button" data-action="detail" data-id="' + esc(c.id) + '" class="avatar-btn rounded-full" title="Ver perfil"><span class="podium-frame '+frame+'" aria-label="Moldura '+(index===0?'coração':index===1?'de raios':'de água')+' — posição '+(index+1)+'">' + avatarHTML(c, "w-20 h-20 text-2xl") + '</span></button>' +
+        '<button type="button" data-action="detail" data-id="' + esc(c.id) + '" class="weekly-rank-name rank-name-'+(index+1)+' font-extrabold text-lg transition">' + esc(c.nome) + '</button>' +
         '<span class="text-sm font-bold text-rose-600"><i class="fas fa-heart mr-1"></i>' + r.weekly.toLocaleString("pt-BR") + ' nesta semana</span>' +
         '<span class="text-xs text-gray-500">' + r.total.toLocaleString("pt-BR") + ' curtidas no total · ' + r.views.toLocaleString("pt-BR") + ' visualizações</span>' +
       '</article>';
@@ -1354,6 +1431,14 @@
     profileMetrics = Object.create(null);
     await carregarMetricas(previewContatos.filter(function (c) { return c.tipo !== "grupo"; }).map(function (c) { return c.id; }));
     renderPreview();
+    var sharedId = new URLSearchParams(window.location.search).get("perfil");
+    if (sharedId) {
+      var sharedContact = previewContatos.find(function (x) { return String(x.id) === sharedId && x.status === "aprovado"; });
+      if (sharedContact) abrirDetalhe(sharedContact);
+      else showToast("Este perfil não está disponível publicamente.", true);
+      var cleanUrl = new URL(window.location.href); cleanUrl.searchParams.delete("perfil");
+      window.history.replaceState({}, "", cleanUrl.pathname + cleanUrl.hash);
+    }
   }
   $("prevTabContatos").addEventListener("click", function () { previewTab = "contatos"; renderPreview(); });
   $("prevTabGrupos").addEventListener("click", function () { previewTab = "grupos"; renderPreview(); });
@@ -1806,8 +1891,10 @@
 
   function atualizarPreview() {
     var box = $("previewCircle");
-    if (fotoPreviewURL) box.innerHTML = '<img src="' + fotoPreviewURL + '" class="w-full h-full object-cover" />';
+    if (fotoPreviewURL) box.innerHTML = '<img src="' + fotoPreviewURL + '" class="w-full h-full object-cover" alt="Prévia da foto escolhida" />';
     else box.innerHTML = '<i class="fas fa-user"></i>';
+    var statusFoto = $("fotoSelecionadaNome");
+    if (statusFoto) statusFoto.textContent = fotoFile ? "Foto selecionada: " + fotoFile.name : (fotoAtualURL ? "Foto atual mantida. Escolha outra para trocar." : "Nenhuma foto escolhida — você também pode continuar sem foto.");
   }
   function limparFotoTemp() {
     if (fotoPreviewURL && fotoPreviewURL.indexOf("blob:") === 0) URL.revokeObjectURL(fotoPreviewURL);
@@ -1853,6 +1940,7 @@
   $("contatoCancel").addEventListener("click", fecharModalContato);
   $("contatoModal").addEventListener("click", function (e) { if (e.target === $("contatoModal")) fecharModalContato(); });
 
+  $("btnSelecionarFoto").addEventListener("click", function () { $("inputFoto").click(); });
   $("inputFoto").addEventListener("change", function (e) { handleFile(e.target.files[0]); });
   var dz = $("photoDropzone");
   dz.addEventListener("dragover", function (e) { e.preventDefault(); dz.classList.add("dragover"); });
@@ -2131,6 +2219,46 @@
   $("detailDono").addEventListener("click", function () { var c = findContact(selectedId); if (c && c.user_id) { closeModal($("detailModal")); abrirDono(c.user_id); } });
   $("detailWhats").addEventListener("click", function () { var c = findContact(selectedId); if (c) abrirWhats(c); });
   $("detailCopy").addEventListener("click", function () { var c = findContact(selectedId); if (c) copiar(c); });
+  $("detailShare").addEventListener("click", async function () {
+    var c = findContact(selectedId);
+    if (!c || c.status !== "aprovado" || !previewContatos.some(function (x) { return String(x.id) === String(c.id); })) return showToast("Só é possível compartilhar perfis aprovados.", true);
+    var url = new URL(window.location.href); url.searchParams.set("perfil", c.id); url.hash = "previa";
+    var payload = { title: "Perfil no TS Connect: " + c.nome, text: "Confira este perfil no TS Connect", url: url.toString() };
+    try {
+      if (navigator.share) await navigator.share(payload);
+      else { await navigator.clipboard.writeText(payload.url); showToast("Link do perfil copiado!"); }
+    } catch (e) {
+      if (e && e.name === "AbortError") return;
+      try { await navigator.clipboard.writeText(payload.url); showToast("Link do perfil copiado!"); }
+      catch (_) { window.prompt("Copie o link do perfil:", payload.url); }
+    }
+  });
+  async function baixarCartaoPerfil(c) {
+    if (!c || c.status !== "aprovado" || !previewContatos.some(function(x){return String(x.id)===String(c.id);})) return showToast("O cartão só pode ser criado para perfis aprovados.",true);
+    var btn=$("detailCard"); if(btn)btn.disabled=true;
+    try {
+      var canvas=document.createElement("canvas"); canvas.width=1080; canvas.height=1350;
+      var ctx=canvas.getContext("2d"), grad=ctx.createLinearGradient(0,0,1080,1350);
+      grad.addColorStop(0,"#071c12");grad.addColorStop(.52,"#0a7540");grad.addColorStop(1,"#071c12");ctx.fillStyle=grad;ctx.fillRect(0,0,1080,1350);
+      ctx.fillStyle="rgba(255,255,255,.08)";ctx.beginPath();ctx.arc(970,170,310,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(80,1280,260,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle="#9ff2bd";ctx.font="800 34px Inter,Arial,sans-serif";ctx.textAlign="center";ctx.fillText("TS CONNECT",540,115);
+      var cx=540,cy=405,r=190;ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.clip();
+      if(c.foto_url){var img=new Image();img.crossOrigin="anonymous";await new Promise(function(resolve){img.onload=resolve;img.onerror=resolve;img.src=c.foto_url;setTimeout(resolve,3500);});if(img.complete&&img.naturalWidth){var scale=Math.max((r*2)/img.width,(r*2)/img.height),iw=img.width*scale,ih=img.height*scale;ctx.drawImage(img,cx-iw/2,cy-ih/2,iw,ih);}else{ctx.fillStyle="#18a957";ctx.fillRect(cx-r,cy-r,r*2,r*2);ctx.fillStyle="#fff";ctx.font="900 130px Inter,Arial,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(initials(c.nome),cx,cy);}}
+      else{ctx.fillStyle="#18a957";ctx.fillRect(cx-r,cy-r,r*2,r*2);ctx.fillStyle="#fff";ctx.font="900 130px Inter,Arial,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(initials(c.nome),cx,cy);}ctx.restore();
+      ctx.lineWidth=18;ctx.strokeStyle="#b7ff67";ctx.beginPath();ctx.arc(cx,cy,r+12,0,Math.PI*2);ctx.stroke();
+      ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="alphabetic";ctx.font="900 66px Inter,Arial,sans-serif";var name=String(c.nome||"Perfil");if(name.length>24){ctx.font="900 52px Inter,Arial,sans-serif";}ctx.fillText(name.slice(0,30),540,700);
+      ctx.fillStyle="#d1fae5";ctx.font="700 30px Inter,Arial,sans-serif";ctx.fillText((c.categoria||"Comunidade")+(c.idade?" · "+c.idade:""),540,760);
+      ctx.fillStyle="#fff";ctx.font="600 29px Inter,Arial,sans-serif";var desc=String(c.descricao||"Conheça meu perfil no TS Connect").slice(0,110);var words=desc.split(/\s+/),line="",y=835;for(var i=0;i<words.length;i++){var test=line?line+" "+words[i]:words[i];if(ctx.measureText(test).width>850&&line){ctx.fillText(line,540,y);line=words[i];y+=42;}else line=test;}if(line)ctx.fillText(line,540,y);
+      ctx.fillStyle="#bbf7d0";ctx.font="700 24px Inter,Arial,sans-serif";ctx.fillText("ENCONTRE E CONECTE-SE",540,1150);
+      var link=new URL(window.location.href);link.searchParams.set("perfil",c.id);link.hash="previa";ctx.fillStyle="#fff";ctx.font="500 20px Inter,Arial,sans-serif";ctx.fillText(link.origin+link.pathname+"?perfil="+c.id,540,1200);
+      ctx.fillStyle="#25d366";ctx.font="800 24px Inter,Arial,sans-serif";ctx.fillText("Compartilhe. Conecte. Faça parte.",540,1270);
+      var blob=await new Promise(function(resolve){canvas.toBlob(resolve,"image/png");});if(!blob)throw new Error("Não foi possível montar a imagem.");
+      var file=new File([blob],"ts-connect-perfil-"+String(c.nome||"perfil").replace(/[^a-z0-9]+/gi,"-").toLowerCase()+".png",{type:"image/png"});
+      if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({title:"Perfil TS Connect · "+c.nome,text:"Confira este perfil no TS Connect",files:[file]});return;}catch(err){if(err&&err.name==="AbortError")return;}}
+      var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);showToast("Cartão salvo! Agora compartilhe a imagem.");
+    } catch(err){showToast("Não foi possível criar o cartão: "+(err.message||err),true);} finally{if(btn)btn.disabled=false;}
+  }
+  $("detailCard").addEventListener("click",function(){var c=findContact(selectedId);baixarCartaoPerfil(c);});
   async function mudarStatus(novoStatus, alvoId) {
     var c = alvoId ? findContact(alvoId) : findContact(selectedId);
     if (!c || !supabaseClient || !currentUser || !currentUser.isAdmin) return;
@@ -2239,14 +2367,14 @@
   async function storySelect(id){
     var story=activeStories.find(function(x){return x.id===id;});if(!story)return;
     activeStoryId=id;storiesUpdateAuthUI();
-    var media=story.media_type==="video"?'<video src="'+esc(story.media_url)+'" class="story-viewer-media" controls autoplay muted playsinline></video>':(story.media_type==="image"?'<img src="'+esc(story.media_url)+'" class="story-viewer-media" alt="Story de '+esc(story.author_name)+'" />':'<div class="story-thumb w-full min-h-[240px] rounded-2xl flex items-center justify-center p-8"><p class="text-2xl sm:text-4xl font-black whitespace-pre-wrap">'+esc(story.content)+'</p></div>');
+    var media=story.media_type==="video"?'<video src="'+esc(story.media_url)+'" class="story-viewer-media" controls autoplay muted playsinline></video>':(story.media_type==="image"?'<img src="'+esc(story.media_url)+'" class="story-viewer-media story-viewer-image" alt="Foto do Story de '+esc(story.author_name)+' — toque para ampliar" title="Toque para ampliar a foto" role="button" tabindex="0" />':'<div class="story-thumb w-full min-h-[240px] rounded-2xl flex items-center justify-center p-8"><p class="text-2xl sm:text-4xl font-black whitespace-pre-wrap">'+esc(story.content)+'</p></div>');
     var caption=story.media_type==="text"?"":(story.content?'<p class="text-sm text-gray-700 mt-3 whitespace-pre-wrap">'+esc(story.content)+'</p>':"");
     var own=!!(currentUser&&currentUser.id===story.user_id)?'<button type="button" data-story-delete="'+esc(story.id)+'" class="text-xs font-bold text-red-600 hover:underline"><i class="fas fa-trash mr-1"></i>Excluir Story</button>':"";
     $("storyViewer").className="rounded-2xl border border-gray-200 bg-white p-3 sm:p-4 flex flex-col items-stretch text-left";
-    $("storyViewer").innerHTML='<div class="flex items-center gap-3 mb-3">'+storyAvatarHTML(story,true)+'<div class="flex-1 min-w-0"><strong class="block truncate">'+esc(story.author_name)+'</strong><span class="text-[11px] text-gray-500">'+new Date(story.created_at).toLocaleString("pt-BR")+' · expira em '+esc(storyRemaining(story))+'</span><span id="storyViewCount" class="inline-flex items-center gap-1 mt-1 text-[11px] font-bold text-fuchsia-700"><i class="fas fa-eye"></i> Carregando visualizações...</span></div>'+own+'</div>'+media+caption;
+    $("storyViewer").innerHTML='<div class="flex items-center gap-3 mb-3">'+storyAvatarHTML(story,true)+'<div class="flex-1 min-w-0"><strong class="block truncate">'+esc(story.author_name)+'</strong><span class="text-[11px] text-gray-500">'+new Date(story.created_at).toLocaleString("pt-BR")+' · expira em '+esc(storyRemaining(story))+'</span><span id="storyViewCount" class="inline-flex items-center gap-1 mt-1 text-[11px] font-bold text-fuchsia-700"><i class="fas fa-eye"></i> Carregando visualizações...</span></div>'+own+'</div>'+media+caption+'<div id="storyReactions" class="story-reaction-bar" aria-label="Reações ao Story"><span class="text-xs text-gray-500">Carregando reações...</span></div>';
     document.querySelectorAll("[data-story-open]").forEach(function(b){b.classList.toggle("ring-2",b.getAttribute("data-story-open")===id);b.classList.toggle("ring-fuchsia-500",b.getAttribute("data-story-open")===id);});
     $("storyCommentForm").classList.toggle("hidden",!currentUser);$("storyCommentLogin").classList.toggle("hidden",!!currentUser);
-    await Promise.all([storyLoadComments(id),storyTrackAndCount(id)]);
+    await Promise.all([storyLoadComments(id),storyTrackAndCount(id),storyLoadReactions(id)]);
   }
   function storyVisitorKey(){
     var key="ts_story_visitor_key";
@@ -2261,6 +2389,25 @@
     var count=await supabaseClient.rpc("social_get_story_view_count",{p_story_id:id});
     if(count.error){target.innerHTML='<i class="fas fa-eye"></i> Visualizações indisponíveis';return;}
     var n=Number(count.data||0);target.innerHTML='<i class="fas fa-eye"></i> '+n+' '+(n===1?"visualização":"visualizações");
+  }
+  var STORY_REACTIONS=["❤️","😂","😍","👏","🔥"];
+  async function storyLoadReactions(id){
+    var host=$("storyReactions"); if(!host||!id)return;
+    var r=await supabaseClient.rpc("social_story_reaction_summary",{p_story_id:id});
+    if(r.error){host.innerHTML='<span class="text-[11px] text-gray-500">Reações indisponíveis — execute o SQL atualizado.</span>';return;}
+    var rows=r.data||[];
+    host.innerHTML=STORY_REACTIONS.map(function(emoji){var row=rows.find(function(x){return x.emoji===emoji;})||{};var selected=!!row.selected_by_me;return '<button type="button" data-story-reaction="'+emoji+'" aria-pressed="'+selected+'" title="Reagir com '+emoji+'" class="story-reaction-btn '+(selected?'is-selected':'')+'">'+emoji+' <span class="text-[10px] font-bold text-gray-500">'+Number(row.reaction_count||0)+'</span></button>';}).join("");
+  }
+  async function storyReact(emoji){
+    if(!activeStoryId||STORY_REACTIONS.indexOf(emoji)<0)return;
+    if(!currentUser){pendingStoryAuth=activeStoryId;storyClose();abrirAuth("login","cliente");return;}
+    var old=await supabaseClient.from("social_story_reactions").select("emoji").eq("story_id",activeStoryId).eq("user_id",currentUser.id).maybeSingle();
+    if(old.error)return showToast("Não foi possível carregar sua reação: "+old.error.message,true);
+    var res=old.data&&old.data.emoji===emoji
+      ? await supabaseClient.from("social_story_reactions").delete().eq("story_id",activeStoryId).eq("user_id",currentUser.id)
+      : await supabaseClient.from("social_story_reactions").upsert({story_id:activeStoryId,user_id:currentUser.id,emoji:emoji,updated_at:new Date().toISOString()},{onConflict:"story_id,user_id"});
+    if(res.error)return showToast("Reação não enviada: "+res.error.message,true);
+    await storyLoadReactions(activeStoryId);
   }
   async function storyLoadComments(id){
     if(!id)return;
@@ -2280,8 +2427,26 @@
     if(storyRealtime)supabaseClient.removeChannel(storyRealtime);
     if(supabaseClient)storyRealtime=supabaseClient.channel("ts-stories-live").on("postgres_changes",{event:"INSERT",schema:"public",table:"social_stories"},function(){storiesLoad(false);}).on("postgres_changes",{event:"INSERT",schema:"public",table:"social_story_comments"},function(p){if(p.new&&p.new.story_id===activeStoryId)storyLoadComments(activeStoryId);}).subscribe();
   }
+  function storyOpenZoom(src, alt){
+    if(!src)return;
+    $("storyZoomImage").src=src;$("storyZoomImage").alt=alt||"Foto ampliada do Story";
+    $("storyZoomModal").classList.remove("hidden");$("storyZoomModal").classList.add("flex");
+  }
+  function storyCloseZoom(){
+    var modal=$("storyZoomModal");if(!modal)return;
+    modal.classList.add("hidden");modal.classList.remove("flex");$("storyZoomImage").removeAttribute("src");
+  }
+  $("storyViewer").addEventListener("click",function(e){
+    var img=e.target.closest(".story-viewer-image");if(img)storyOpenZoom(img.src,img.alt);
+  });
+  $("storyViewer").addEventListener("keydown",function(e){
+    if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("story-viewer-image")){e.preventDefault();storyOpenZoom(e.target.src,e.target.alt);}
+  });
+  $("storyZoomClose").addEventListener("click",storyCloseZoom);
+  $("storyZoomModal").addEventListener("click",function(e){if(e.target===$("storyZoomModal"))storyCloseZoom();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("storyZoomModal").classList.contains("hidden"))storyCloseZoom();});
   function storyClose(){
-    $("storiesModal").classList.add("hidden");$("storiesModal").classList.remove("flex");
+    storyCloseZoom();$("storiesModal").classList.add("hidden");$("storiesModal").classList.remove("flex");
     if(storyRealtime&&supabaseClient){supabaseClient.removeChannel(storyRealtime);storyRealtime=null;}
   }
   async function storyPublish(e){
@@ -2338,7 +2503,7 @@
   $("storyCommentLoginButton").addEventListener("click",function(){pendingStoryAuth=activeStoryId;storyClose();abrirAuth("login","cliente");});
   $("storiesModalList").addEventListener("click",function(e){var b=e.target.closest("[data-story-open]");if(b)storySelect(b.getAttribute("data-story-open"));});
   $("publicStoriesList").addEventListener("click",function(e){var b=e.target.closest("[data-story-open]");if(b){storyOpen();storySelect(b.getAttribute("data-story-open"));}});
-  $("storyViewer").addEventListener("click",function(e){var b=e.target.closest("[data-story-delete]");if(b)storyDelete(b.getAttribute("data-story-delete"));});
+  $("storyViewer").addEventListener("click",function(e){var rb=e.target.closest("[data-story-reaction]");if(rb){storyReact(rb.getAttribute("data-story-reaction"));return;}var b=e.target.closest("[data-story-delete]");if(b)storyDelete(b.getAttribute("data-story-delete"));});
   $("storyComments").addEventListener("click",async function(e){
     var b=e.target.closest("[data-story-chat]");if(!b)return;
     if(!currentUser){pendingStoryAuth=activeStoryId;storyClose();abrirAuth("login","cliente");return;}
@@ -2425,7 +2590,8 @@
     $("socialAdminInboxList").innerHTML=socialAdminInbox.map(function(c){
       var active=c.conversation_id===socialConversationId;
       var snippet=(c.latest_message||"Ainda sem mensagens").replace(/\s+/g," ").slice(0,90);
-      return '<button type="button" data-social="admin-open-support" data-user="'+esc(c.client_id)+'" class="w-full text-left p-3 rounded-2xl border '+(active?"border-sky-400 bg-sky-50":"border-gray-200 hover:border-sky-300 hover:bg-sky-50")+'"><span class="flex items-center gap-2">'+socialAvatarHTML({display_name:c.display_name,avatar_url:c.avatar_url},"w-10 h-10 rounded-full overflow-hidden bg-sky-100 text-sky-700 text-xs font-extrabold flex items-center justify-center shrink-0")+'<span class="min-w-0 flex-1"><strong class="block truncate text-sm">'+esc(c.display_name||"Cliente")+'</strong><span class="block truncate text-xs text-gray-500">'+esc(snippet)+'</span></span><time class="text-[10px] text-gray-400 shrink-0">'+(c.latest_at?new Date(c.latest_at).toLocaleDateString("pt-BR"):"Novo")+'</time></span></button>';
+      var unread=Number(c.unread_count||0)>0;
+      return '<button type="button" data-social="admin-open-support" data-user="'+esc(c.client_id)+'" class="w-full text-left p-3 rounded-2xl border '+(unread?"border-amber-400 bg-amber-50 ring-1 ring-amber-200":(active?"border-sky-400 bg-sky-50":"border-gray-200 hover:border-sky-300 hover:bg-sky-50"))+'"><span class="flex items-center gap-2">'+socialAvatarHTML({display_name:c.display_name,avatar_url:c.avatar_url},"w-10 h-10 rounded-full overflow-hidden bg-sky-100 text-sky-700 text-xs font-extrabold flex items-center justify-center shrink-0")+'<span class="min-w-0 flex-1"><strong class="block truncate text-sm">'+esc(c.display_name||"Cliente")+'</strong><span class="block truncate text-xs text-gray-500">'+esc(snippet)+'</span></span>'+(unread?'<span class="min-w-6 h-6 px-1 rounded-full bg-rose-600 text-white text-xs font-black flex items-center justify-center" aria-label="'+Number(c.unread_count)+' mensagens não lidas">'+Number(c.unread_count)+'</span>':'')+'<time class="text-[10px] text-gray-400 shrink-0">'+(c.latest_at?new Date(c.latest_at).toLocaleDateString("pt-BR"):"Novo")+'</time></span></button>';
     }).join("");
     $("socialAdminInboxEmpty").classList.toggle("hidden",socialAdminInbox.length>0);
   }
@@ -2435,6 +2601,8 @@
     var opened=await supabaseClient.rpc("social_open_dm",{p_other:userId});
     if(opened.error)return showToast("Não foi possível abrir a conversa: "+opened.error.message,true);
     socialConversationId=opened.data;socialConversationKind="private";
+    var marked=await supabaseClient.rpc("social_mark_conversation_read",{p_conversation_id:socialConversationId});
+    if(marked.error)showToast("Não foi possível atualizar a leitura: "+marked.error.message,true);
     var client=socialAdminInbox.find(function(c){return c.client_id===userId;});
     var name=client?client.display_name:socialPerson(userId).display_name;
     $("socialChatTitle").textContent="Atendimento · "+(name||"Cliente");
@@ -2592,4 +2760,4 @@
 </script>
 
 </body>
-</htm
+</html>
