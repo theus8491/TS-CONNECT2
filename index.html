@@ -21,16 +21,105 @@
   :root{ --tema:#25d366; --tema2:#1ebe57; --tema-claro:#dcfce7; }
   * { font-family: 'Inter', system-ui, sans-serif; }
   body { background: linear-gradient(180deg,var(--tema-claro) 0%,#ffffff 45%); min-height:100vh; transition:background .5s ease; }
-  body.tema-escuro{ background:linear-gradient(180deg,#000000 0%,#1a0505 45%,#450a0a 100%); color:#f9fafb; }
-  body.tema-escuro .glass, body.tema-escuro .glass-card{ background:#171717; border-color:#7f1d1d; color:#f9fafb; }
-  body.tema-escuro header, body.tema-escuro nav{ background:rgba(0,0,0,.94) !important; border-color:#7f1d1d !important; color:#f9fafb; }
-  body.tema-escuro input, body.tema-escuro select, body.tema-escuro textarea{ background:#0a0a0a !important; border-color:#991b1b !important; color:#f9fafb !important; }
-  body.tema-escuro .text-gray-900{ color:#f9fafb !important; }
-  body.tema-escuro .text-gray-500, body.tema-escuro .text-gray-400{ color:#9ca3af !important; }
-  body.tema-escuro .text-gray-700, body.tema-escuro .text-gray-800{ color:#e5e7eb !important; }
-  body.tema-escuro .bg-white{ background-color:#1f2937 !important; }
-  body.tema-escuro .bg-gray-50{ background-color:#111827 !important; }
-  body.tema-escuro .border-gray-200, body.tema-escuro .border-gray-300{ border-color:#7f1d1d !important; }
+  body.tema-escuro{ background:linear-gradient(180deg,#030303 0%,#090909 48%,#111214 100%); color:#f4f4f5; }
+  body.tema-escuro .glass, body.tema-escuro .glass-card{ background:#111214; border-color:#292b2f; color:#f4f4f5; }
+  body.tema-escuro header, body.tema-escuro nav{ background:rgba(5,5,5,.96) !important; border-color:#292b2f !important; color:#f4f4f5; }
+  body.tema-escuro input, body.tema-escuro select, body.tema-escuro textarea{ background:#090909 !important; border-color:#3f4146 !important; color:#f4f4f5 !important; }
+  body.tema-escuro .text-gray-900{ color:#f4f4f5 !important; }
+  body.tema-escuro .text-gray-800, body.tema-escuro .text-gray-700{ color:#e4e4e7 !important; }
+  body.tema-escuro .text-gray-600, body.tema-escuro .text-gray-500, body.tema-escuro .text-gray-400{ color:#a1a1aa !important; }
+  body.tema-escuro .text-gray-300{ color:#71717a !important; }
+  body.tema-escuro .bg-white, body.tema-escuro .bg-gray-50, body.tema-escuro .bg-gray-100{ background-color:#18191b !important; }
+  body.tema-escuro .border-gray-100, body.tema-escuro .border-gray-200, body.tema-escuro .border-gray-300{ border-color:#303236 !important; }
+  body.tema-escuro .bg-amber-50{ background-color:#29210f !important; }
+  body.tema-escuro .bg-emerald-50{ background-color:#11251a !important; }
+  body.tema-escuro .bg-red-50{ background-color:#2a1517 !important; }
+  body.tema-escuro .btn-auth-login{ background:#17181a; border-color:#303236; color:#e4e4e7; }
+  body.tema-escuro .btn-auth-login:hover{ background:#222326; color:#fff; }
+  body.tema-escuro footer{ border-color:#303236 !important; }
+  body.tema-escuro .client-menu-panel{ background:#111214; border-color:#303236; }
+
+  .landing-header{position:sticky;top:0;z-index:50;width:100%;padding:12px 22px;background:rgba(232,250,239,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.75)}
+  .landing-header-shell{width:min(100%,1320px);min-height:66px;margin:0 auto;padding:9px 12px 9px 17px;display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid rgba(255,255,255,.95);border-radius:22px;background:rgba(255,255,255,.88);box-shadow:0 12px 36px rgba(20,83,45,.08),0 2px 7px rgba(15,23,42,.04)}
+  .landing-brand{display:inline-flex;align-items:center;gap:11px;flex:none;text-decoration:none;color:#111827}
+  .landing-brand-mark{width:43px;height:43px;display:inline-flex;align-items:center;justify-content:center;border-radius:15px;background:linear-gradient(145deg,#2ee879,#16b957);color:#fff;font-size:22px;box-shadow:0 7px 18px rgba(37,211,102,.28),inset 0 1px 0 rgba(255,255,255,.42)}
+  .landing-brand-copy{display:flex;flex-direction:column;gap:2px}
+  .landing-brand-name{font-size:1.35rem;line-height:1;font-weight:900;letter-spacing:-.045em;color:#111827}
+  .landing-brand-name strong{color:#20bf62}
+  .landing-brand-copy small{font-size:8px;line-height:1.2;font-weight:800;letter-spacing:.12em;color:#8b929b}
+  .landing-header-note{display:inline-flex;align-items:center;gap:8px;margin-left:auto;color:#718078;font-size:9px;font-weight:900;letter-spacing:.12em;white-space:nowrap}
+  .landing-note-dot{width:7px;height:7px;border-radius:50%;background:#25d366;box-shadow:0 0 0 4px rgba(37,211,102,.12)}
+  .landing-nav{display:none;align-items:center;gap:3px}
+  .landing-nav-link{display:inline-flex;align-items:center;gap:7px;padding:10px 11px;border-radius:12px;color:#59635d;font-size:.78rem;font-weight:750;white-space:nowrap;transition:background .2s,color .2s}
+  .landing-nav-link:hover{background:#effaf3;color:#14994a}
+  .landing-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:none}
+  .landing-actions .theme-toggle,.landing-actions .btn-auth-login,.landing-actions .btn-auth-register{min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;border-radius:999px;font-size:.84rem;font-weight:800;white-space:nowrap}
+  .landing-actions .theme-toggle{border-color:#e1e8e3;background:#fff;color:#47534b}
+  .landing-actions .btn-auth-login{border-color:#e1e8e3;background:#fff;color:#374151}
+  .landing-actions .btn-auth-register{padding-inline:19px;box-shadow:0 7px 18px rgba(37,211,102,.22)}
+  body.tema-escuro header.landing-header{background:rgba(5,5,5,.78)!important;border-color:#252629!important}
+  body.tema-escuro .landing-header-shell{background:rgba(17,18,20,.94);border-color:#303236;box-shadow:0 12px 36px rgba(0,0,0,.25)}
+  body.tema-escuro .landing-brand-name{color:#f4f4f5}
+  body.tema-escuro .landing-brand-copy small,body.tema-escuro .landing-header-note{color:#a1a1aa}
+  body.tema-escuro .landing-nav-link{color:#d4d4d8}
+  body.tema-escuro .landing-nav-link:hover{background:#202124;color:#86efac}
+  body.tema-escuro .landing-actions .theme-toggle,body.tema-escuro .landing-actions .btn-auth-login{background:#191a1c;border-color:#3f4146;color:#e4e4e7}
+  @media(min-width:1100px){.landing-nav{display:flex}.landing-header-note{margin-left:0}}
+  @media(max-width:680px){.landing-header{padding:9px 10px}.landing-header-shell{min-height:58px;padding:8px 9px 8px 12px;border-radius:18px;gap:8px;flex-wrap:wrap}.landing-brand{gap:8px}.landing-brand-mark{width:38px;height:38px;border-radius:13px;font-size:20px}.landing-brand-name{font-size:1.14rem}.landing-brand-copy small{font-size:7px}.landing-header-note,.landing-nav{display:none}.landing-actions{width:100%;justify-content:flex-end;padding-top:7px;border-top:1px solid #edf0ed}.landing-actions .theme-toggle,.landing-actions .btn-auth-login,.landing-actions .btn-auth-register{min-height:38px;padding:8px 12px;font-size:.77rem}.landing-actions .theme-toggle span{display:none}.landing-actions .theme-toggle{width:38px;padding:8px}.landing-actions .btn-auth-register{padding-inline:15px}body.tema-escuro .landing-actions{border-color:#303236}}
+
+  .theme-toggle{ min-height:40px; display:inline-flex; align-items:center; justify-content:center; gap:.5rem; padding:.55rem .9rem; border:1px solid #d1d5db; border-radius:9999px; background:#fff; color:#374151; font-size:.82rem; font-weight:700; transition:all .2s ease; white-space:nowrap; }
+  .theme-toggle:hover{ border-color:#25d366; transform:translateY(-1px); }
+  .client-menu summary{ list-style:none; cursor:pointer; }
+  .client-menu summary::-webkit-details-marker{ display:none; }
+  .client-menu-panel{ position:absolute; right:0; top:calc(100% + .55rem); width:min(18rem,calc(100vw - 2rem)); padding:.45rem; border:1px solid #e5e7eb; border-radius:1rem; background:#fff; box-shadow:0 18px 45px rgba(0,0,0,.16); z-index:60; }
+  .client-menu-panel button{ width:100%; display:flex; align-items:center; gap:.65rem; padding:.7rem .8rem; border-radius:.7rem; text-align:left; font-size:.875rem; font-weight:600; color:#374151; }
+  .client-menu-panel button:hover{ background:#f3f4f6; }
+  body.tema-escuro .client-menu-panel button{ color:#e4e4e7; }
+  body.tema-escuro .client-menu-panel button:hover{ background:#202124; }
+  .story-ring{padding:3px;border-radius:50%;background:linear-gradient(135deg,#fb7185,#a855f7,#f59e0b);}
+  .story-thumb{background:linear-gradient(145deg,#062c1a,#16a34a);color:#fff;min-height:116px;}
+  .story-viewer-media{width:100%;max-height:min(54vh,540px);object-fit:contain;border-radius:1rem;background:#090909;}
+  .story-list-card{transition:transform .15s,border-color .15s;}
+  .story-list-card:hover{transform:translateY(-2px);border-color:#25d366;}
+  body.tema-escuro .story-list-card{background:#18191b;border-color:#303236;color:#f4f4f5;}
+  body.tema-escuro .story-ring{box-shadow:0 0 0 1px #303236;}
+  .social-avatar{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#dcfce7;color:#15803d;font-weight:900;flex:none}
+  .social-avatar img{width:100%;height:100%;object-fit:cover}
+  .social-person{display:flex;align-items:center;gap:.75rem;padding:.7rem;border:1px solid #e5e7eb;border-radius:1rem;background:#fff}
+  .social-chat-scroll{height:min(52vh,460px);min-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:.55rem;padding:1rem;background:#f8fafc;border:1px solid #e5e7eb;border-radius:1.25rem}
+  .social-bubble{max-width:min(85%,620px);padding:.65rem .85rem;border-radius:1rem;background:#fff;border:1px solid #e5e7eb;overflow-wrap:anywhere}
+  .social-bubble.mine{align-self:flex-end;background:#dcfce7;border-color:#bbf7d0}
+  body.tema-escuro .social-person,body.tema-escuro .social-bubble{background:#18191b;border-color:#303236;color:#f4f4f5}
+  body.tema-escuro .social-chat-scroll{background:#090909;border-color:#303236}
+  .profile-engagement{width:100%;margin-top:1rem;padding:.65rem .75rem;display:flex;align-items:center;justify-content:space-between;gap:.65rem;border:1px solid #fecdd3;border-radius:1rem;background:linear-gradient(120deg,#fff1f2,#fff7f8)}
+  .profile-view-count{display:inline-flex;align-items:center;gap:.5rem;color:#71717a;font-size:.75rem;font-weight:700;white-space:nowrap}
+  .profile-view-icon{width:2rem;height:2rem;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#fff;color:#64748b;border:1px solid #e4e4e7}
+  .profile-like-btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.3rem .75rem .3rem .35rem;border:2px solid #fb7185;border-radius:9999px;background:#fff;color:#be123c;font-size:.9rem;font-weight:800;box-shadow:0 4px 12px rgba(225,29,72,.12);transition:transform .18s ease,background .18s ease,box-shadow .18s ease;cursor:pointer}
+  .profile-like-btn:hover:not(:disabled){transform:translateY(-2px);background:#fff1f2;box-shadow:0 7px 16px rgba(225,29,72,.2)}
+  .profile-like-btn:active:not(:disabled){transform:scale(.97)}
+  .profile-like-btn:focus-visible{outline:3px solid #fda4af;outline-offset:3px}
+  .profile-like-heart{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#ffe4e6;color:#e11d48;font-size:1.05rem;transition:transform .2s ease,background .2s ease}
+  .profile-like-btn:hover:not(:disabled) .profile-like-heart{transform:scale(1.12)}
+  .profile-like-btn[aria-pressed="true"]{background:#e11d48;border-color:#e11d48;color:#fff;box-shadow:0 5px 16px rgba(225,29,72,.28)}
+  .profile-like-btn[aria-pressed="true"] .profile-like-heart{background:rgba(255,255,255,.2);color:#fff}
+  .profile-like-count{min-width:1.8rem;padding:.2rem .45rem;border-radius:9999px;background:#ffe4e6;color:#9f1239;text-align:center;font-size:.8rem;font-weight:900}
+  .profile-like-btn[aria-pressed="true"] .profile-like-count{background:rgba(255,255,255,.2);color:#fff}
+  .profile-like-btn:disabled{cursor:not-allowed;opacity:.62;box-shadow:none}
+  body.tema-escuro .profile-engagement{background:linear-gradient(120deg,#251418,#1b1416);border-color:#5b2632}
+  body.tema-escuro .profile-view-count{color:#d4d4d8}
+  body.tema-escuro .profile-view-icon{background:#222326;border-color:#3f4146;color:#d4d4d8}
+  body.tema-escuro .profile-like-btn:not([aria-pressed="true"]){background:#211518;border-color:#fb7185;color:#fecdd3}
+  body.tema-escuro .profile-like-btn:not([aria-pressed="true"]):hover{background:#351a22}
+  body.tema-escuro .profile-like-btn:not([aria-pressed="true"]) .profile-like-heart{background:#48202b;color:#fda4af}
+  body.tema-escuro .profile-like-count{background:#48202b;color:#fecdd3}
+  .social-badge{min-height:34px;display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .7rem;border:1px solid #e5e7eb;border-radius:9999px;background:#fff;color:#374151;font-size:.72rem;font-weight:800;line-height:1;transition:all .2s ease}
+  .social-badge:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.10)}
+  .social-instagram{border-color:#f3c4db;color:#b42372;background:#fff8fc}
+  .social-tiktok{border-color:#d4d4d8;color:#18181b;background:#fafafa}
+  .social-tiktok strong{font-size:.7rem}
+  body.tema-escuro .social-badge{background:#191a1c;border-color:#3f4146;color:#e4e4e7}
+  body.tema-escuro .social-instagram{background:#25151e;border-color:#6b304f;color:#f9a8d4}
+  body.tema-escuro .social-tiktok{background:#151618;border-color:#52525b;color:#f4f4f5}
   .glass { background:#ffffff; border:1px solid #e5e7eb; box-shadow:0 1px 3px rgba(0,0,0,.05); }
   .glass-card { background:#ffffff; border:1px solid #e5e7eb; box-shadow:0 1px 3px rgba(0,0,0,.05); transition:all .3s ease; }
   .glass-card:hover { border-color:var(--tema); transform:translateY(-4px); box-shadow:0 16px 32px rgba(0,0,0,.10); }
@@ -40,6 +129,79 @@
   .btn-auth-login:hover { background:#f3f4f6; border-color:#9ca3af; color:#111827; transform:translateY(-2px); }
   .btn-auth-register { background:linear-gradient(135deg,var(--tema),var(--tema2)); color:#fff; border:none; padding:10px 26px; border-radius:60px; font-weight:700; font-size:.95rem; transition:all .3s ease; box-shadow:0 4px 20px rgba(37,211,102,.3); }
   .btn-auth-register:hover { transform:translateY(-3px) scale(1.02); box-shadow:0 10px 35px rgba(37,211,102,.45); background:linear-gradient(135deg,var(--tema),var(--tema2)); }
+
+  .landing-header-note{display:none}
+  .landing-auth-actions{display:flex;align-items:center;gap:8px;padding-left:9px;border-left:1px solid #e7eee9}
+  .landing-actions .btn-auth-login,.landing-actions .btn-auth-register{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:8px 16px;border-radius:15px;font-size:.84rem;font-weight:850;white-space:nowrap;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+  .landing-actions .btn-auth-login{border:1px solid #e1e9e3;background:#fff;color:#27342c;box-shadow:0 2px 6px rgba(15,23,42,.035)}
+  .landing-actions .btn-auth-login:hover{background:#f7fbf8;border-color:#b8ddc5;color:#176c3a;transform:translateY(-1px);box-shadow:0 7px 16px rgba(15,23,42,.08)}
+  .landing-actions .auth-action-icon{width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;background:#eaf8ef;color:#159447;font-size:.75rem}
+  .landing-actions .btn-auth-register{padding:8px 17px 8px 19px;border:1px solid #18b65a;background:linear-gradient(135deg,#25d366,#14b957);color:#fff;box-shadow:0 7px 17px rgba(37,211,102,.24)}
+  .landing-actions .btn-auth-register:hover{transform:translateY(-2px);box-shadow:0 10px 23px rgba(37,211,102,.32)}
+  .landing-actions .auth-action-arrow{font-size:.72rem;opacity:.82;transition:transform .18s ease}
+  .landing-actions .btn-auth-register:hover .auth-action-arrow{transform:translateX(2px)}
+
+  .admin-spotlight{width:100%;max-width:900px;margin:0 auto 1.4rem;padding:18px;border:1px solid #d9c5ff;border-radius:26px;background:radial-gradient(circle at 0% 0%,rgba(221,204,255,.55),transparent 38%),linear-gradient(135deg,#fff 0%,#f5efff 53%,#f1fcf5 100%);box-shadow:0 15px 38px rgba(91,33,182,.10)}
+  .admin-spotlight-heading{display:flex;align-items:center;gap:13px;margin-bottom:15px}
+  .admin-spotlight-mark{width:46px;height:46px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:16px;background:linear-gradient(145deg,#8b5cf6,#6d28d9);color:#fff;font-size:1.1rem;box-shadow:0 7px 18px rgba(109,40,217,.25)}
+  .admin-spotlight-kicker{color:#6d28d9;font-size:9px;font-weight:950;letter-spacing:.15em}
+  .admin-spotlight-heading h2{margin-top:2px;color:#24133f;font-size:1.4rem;line-height:1.15;font-weight:950;letter-spacing:-.035em}
+  .admin-spotlight-heading p{margin-top:4px;color:#71677f;font-size:.78rem}
+  .admin-spotlight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+  .admin-spotlight-item{position:relative;padding:7px;border:1px solid #e9ddff;border-radius:23px;background:rgba(255,255,255,.8)}
+  .admin-spotlight-ribbon{position:absolute;z-index:2;top:15px;left:15px;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid rgba(255,255,255,.8);border-radius:999px;background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;font-size:9px;font-weight:900;letter-spacing:.06em;box-shadow:0 5px 14px rgba(91,33,182,.22)}
+  .admin-spotlight-item .glass-card{border-color:#e9ddff;box-shadow:0 6px 20px rgba(91,33,182,.08)}
+  body.tema-escuro .admin-spotlight{border-color:#52367c;background:radial-gradient(circle at 0% 0%,rgba(91,33,182,.24),transparent 38%),linear-gradient(135deg,#17141d,#17151b 58%,#111a14);box-shadow:0 15px 38px rgba(0,0,0,.26)}
+  body.tema-escuro .admin-spotlight-heading h2{color:#f5f3ff}
+  body.tema-escuro .admin-spotlight-heading p{color:#b8adc8}
+  body.tema-escuro .admin-spotlight-kicker{color:#c4b5fd}
+  body.tema-escuro .admin-spotlight-item{border-color:#3e3154;background:rgba(20,18,25,.8)}
+  body.tema-escuro .admin-spotlight-item .glass-card{border-color:#3e3154}
+
+  .auth-card{position:relative;overflow:hidden;border:1px solid rgba(222,232,225,.95);border-radius:28px;background:#fff;box-shadow:0 28px 90px rgba(10,35,21,.25)}
+  .auth-card:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#25d366,#9fe8b9 55%,#25d366)}
+  .auth-modal-band{display:flex;align-items:center;justify-content:space-between;padding:22px 26px 16px;background:linear-gradient(135deg,#f0fbf4,#fff 72%);border-bottom:1px solid #eef3ef}
+  .auth-modal-brand{display:flex;align-items:center;gap:11px}
+  .auth-modal-brand-icon{width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:14px;background:linear-gradient(145deg,#2ee879,#16b957);color:#fff;font-size:21px;box-shadow:0 7px 17px rgba(37,211,102,.22)}
+  .auth-modal-brand strong,.auth-modal-brand small{display:block}
+  .auth-modal-brand strong{font-size:.95rem;letter-spacing:-.02em;color:#1f2937}
+  .auth-modal-brand small{margin-top:2px;color:#87938b;font-size:8px;font-weight:850;letter-spacing:.12em}
+  .auth-close{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #e4ebe6;border-radius:12px;background:#fff;color:#7b8580;transition:all .18s ease}
+  .auth-close:hover{background:#f3f7f4;color:#17251b;transform:rotate(4deg)}
+  .auth-panel-content{padding:24px 28px 23px}
+  .auth-kicker{display:inline-flex;align-items:center;gap:7px;color:#159447;font-size:9px;font-weight:900;letter-spacing:.16em}
+  .auth-kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:#25d366;box-shadow:0 0 0 3px rgba(37,211,102,.13)}
+  .auth-title{margin-top:6px;color:#18231c;font-size:1.8rem;line-height:1.15;font-weight:900;letter-spacing:-.045em}
+  .auth-subtitle{margin:7px 0 21px;color:#718078;font-size:.86rem;line-height:1.5}
+  .auth-field label{display:block;margin:0 0 7px 3px;color:#55635a;font-size:.7rem;font-weight:850;letter-spacing:.075em;text-transform:uppercase}
+  .auth-input-wrap{position:relative}
+  .auth-input-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#99a69d;font-size:.85rem;pointer-events:none}
+  .auth-input{width:100%;min-height:49px;padding:12px 16px 12px 44px;border:1px solid #dfe7e1;border-radius:15px;background:#f8faf8;color:#19231d;outline:none;font-size:.91rem;transition:border-color .18s,box-shadow .18s,background .18s}
+  .auth-input::placeholder{color:#a3ada6}
+  .auth-input:focus{border-color:#25d366;background:#fff;box-shadow:0 0 0 4px rgba(37,211,102,.12)}
+  .auth-submit{width:100%;min-height:50px;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:2px;border:0;border-radius:15px;background:linear-gradient(135deg,#25d366,#12b957);color:#fff;font-size:.96rem;font-weight:900;box-shadow:0 9px 20px rgba(37,211,102,.24);transition:transform .18s,box-shadow .18s}
+  .auth-submit:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 12px 25px rgba(37,211,102,.31)}
+  .auth-toggle-row{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:16px;padding:12px;border:1px solid #edf1ee;border-radius:14px;background:#f8faf8;color:#718078;font-size:.8rem}
+  .auth-toggle-row button{color:#118b43;font-weight:900}
+  .auth-toggle-row button:hover{text-decoration:underline}
+  .auth-safe-note{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:17px;color:#89948d;font-size:.68rem}
+  .auth-safe-note i{color:#25b65f}
+  .auth-error{line-height:1.45}
+  body.tema-escuro .landing-auth-actions{border-color:#303236}
+  body.tema-escuro .landing-actions .btn-auth-login{background:#191a1c;border-color:#3f4146;color:#f4f4f5}
+  body.tema-escuro .landing-actions .auth-action-icon{background:#12311d;color:#86efac}
+  body.tema-escuro .auth-card{background:#111214;border-color:#303236}
+  body.tema-escuro .auth-modal-band{background:linear-gradient(135deg,#142018,#141517 75%);border-color:#303236}
+  body.tema-escuro .auth-modal-brand strong,body.tema-escuro .auth-title{color:#f4f4f5}
+  body.tema-escuro .auth-modal-brand small,body.tema-escuro .auth-subtitle{color:#a1a1aa}
+  body.tema-escuro .auth-close{background:#191a1c;border-color:#3f4146;color:#d4d4d8}
+  body.tema-escuro .auth-field label{color:#c1c8c3}
+  body.tema-escuro .auth-input{background:#090a0b;border-color:#3f4146;color:#f4f4f5}
+  body.tema-escuro .auth-input:focus{background:#111214}
+  body.tema-escuro .auth-toggle-row{background:#191a1c;border-color:#303236;color:#a1a1aa}
+  body.tema-escuro .auth-safe-note{color:#8b9299}
+  @media(max-width:680px){.landing-auth-actions{padding-left:8px;gap:6px}.landing-actions .btn-auth-login,.landing-actions .btn-auth-register{min-height:39px;padding:7px 12px;border-radius:13px;font-size:.78rem}.landing-actions .btn-auth-register{padding-inline:14px}.auth-modal-band{padding:18px 19px 14px}.auth-panel-content{padding:21px 20px 20px}.auth-title{font-size:1.6rem}}
+
   .photo-dropzone { border:2px dashed #d1d5db; transition:all .3s ease; cursor:pointer; min-height:180px; }
   .photo-dropzone:hover, .photo-dropzone.dragover { border-color:var(--tema); background:rgba(37,211,102,.06); }
   .modal-backdrop { background:rgba(0,0,0,.45); backdrop-filter:blur(6px); }
@@ -59,14 +221,25 @@
 <div id="app" class="min-h-screen flex flex-col">
 
   <div id="landingPage" class="flex-1 flex flex-col">
-    <header class="flex items-center justify-between px-5 py-4 md:px-12 md:py-6">
-      <div class="flex items-center gap-3">
-        <span class="w-10 h-10 rounded-2xl bg-[#25d366] flex items-center justify-center shadow-lg shadow-[#25d366]/40"><i class="fab fa-whatsapp text-white text-xl"></i></span>
-        <span class="text-xl md:text-2xl font-extrabold tracking-tight">TS <span class="text-[#25d366]">CONNECT</span></span>
-      </div>
-      <div class="flex flex-wrap justify-end gap-2 md:gap-3">
-        <button id="btnAbrirLoginCliente" class="btn-auth-login"><i class="fas fa-user mr-2 text-[#25d366]"></i>Cliente</button>
-        <button id="btnAbrirCadastro" class="btn-auth-register"><i class="fas fa-user-plus mr-2"></i>Cadastrar</button>
+    <header class="landing-header">
+      <div class="landing-header-shell">
+        <a href="#landingPage" class="landing-brand" aria-label="TS Connect — início">
+          <span class="landing-brand-mark"><i class="fab fa-whatsapp"></i></span>
+          <span class="landing-brand-copy"><span class="landing-brand-name">TS <strong>CONNECT</strong></span><small>CONTATOS E GRUPOS EM UM SÓ LUGAR</small></span>
+        </a>
+        <div class="landing-header-note"><span class="landing-note-dot"></span> CONEXÕES DIRETAS. SEM INTERMEDIÁRIOS.</div>
+        <nav class="landing-nav" aria-label="Navegação principal">
+          <a href="#sobrePlataforma" class="landing-nav-link"><i class="fas fa-circle-info"></i> Sobre</a>
+          <button type="button" data-open-info="terms" class="landing-nav-link"><i class="fas fa-shield-halved"></i> Termos e privacidade</button>
+        </nav>
+        <div class="landing-actions">
+          <button type="button" id="btnStoriesLanding" class="btn-auth-login" title="Ver Stories"><i class="fas fa-circle-play text-fuchsia-500"></i><span>Stories</span></button>
+          <button type="button" class="theme-toggle" aria-pressed="false" title="Ativar tema preto"><i class="fas fa-moon"></i><span>Tema preto</span></button>
+          <div class="landing-auth-actions" aria-label="Acesso à conta">
+            <button type="button" id="btnAbrirLoginCliente" class="btn-auth-login"><span class="auth-action-icon"><i class="fas fa-right-to-bracket"></i></span><span>Entrar</span></button>
+            <button type="button" id="btnAbrirCadastro" class="btn-auth-register"><span>Criar conta</span><i class="fas fa-arrow-right auth-action-arrow"></i></button>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -81,6 +254,7 @@
           <button id="btnHeroCadastro" class="px-8 py-4 text-base font-bold btn-wa rounded-full text-white shadow-xl shadow-[#25d366]/30 flex items-center justify-center gap-2"><i class="fas fa-user-plus"></i> Criar conta grátis</button>
           <button id="btnHeroGrupo" class="px-8 py-4 text-base font-bold rounded-full bg-gray-900 text-white shadow-xl flex items-center justify-center gap-2 hover:bg-gray-800 transition"><i class="fas fa-users"></i> Divulgue seu grupo</button>
           <a href="#previa" class="px-8 py-4 text-base font-semibold rounded-full bg-white border border-gray-300 hover:bg-gray-50 transition flex items-center justify-center gap-2 shadow-sm"><i class="fas fa-eye text-[#25d366]"></i> Ver contatos e grupos</a>
+          <button type="button" id="btnHeroStories" class="px-8 py-4 text-base font-bold rounded-full bg-gradient-to-r from-fuchsia-600 to-rose-500 text-white shadow-xl flex items-center justify-center gap-2"><i class="fas fa-circle-play"></i> Ver Stories</button>
         </div>
         <div class="mt-10 grid grid-cols-3 gap-3 max-w-lg mx-auto">
           <div class="glass rounded-2xl px-3 py-4"><div class="text-xl md:text-2xl font-extrabold text-[#25d366]">100%</div><div class="text-[11px] md:text-xs text-gray-500 mt-0.5">Gratuito</div></div>
@@ -89,12 +263,28 @@
         </div>
       </div>
 
+      <section id="publicStoriesShelf" class="w-full max-w-5xl mt-12 glass rounded-3xl p-5 md:p-7 border border-fuchsia-100 shadow-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div><span class="text-xs font-extrabold uppercase tracking-widest text-fuchsia-600"><i class="fas fa-circle-play mr-1"></i> Histórias da comunidade</span><h2 class="text-2xl font-extrabold mt-1">Stories do TS Connect</h2><p class="text-sm text-gray-500 mt-1">Qualquer visitante pode assistir. Entre para publicar e comentar.</p></div>
+          <button type="button" id="btnAllStories" class="px-5 py-3 rounded-full bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-sm font-extrabold"><i class="fas fa-images mr-2"></i>Ver todos</button>
+        </div>
+        <div id="publicStoriesList" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3"></div>
+        <p id="publicStoriesEmpty" class="hidden text-sm text-gray-500 py-5 text-center">Ainda não há Stories ativos. Faça login para publicar o primeiro!</p>
+      </section>
+
       <div id="previa" class="w-full max-w-5xl mt-14 fade-in">
         <p class="text-center text-xs font-semibold uppercase tracking-widest text-gray-500 mb-4">Divulgação real — clique na foto pra ver os detalhes 👆</p>
         <div class="flex justify-center gap-2 mb-6">
           <button id="prevTabContatos" class="flex items-center justify-center gap-2 px-6 sm:px-8 py-3 rounded-full text-sm sm:text-base font-extrabold transition bg-[#25d366] text-white shadow-lg shadow-[#25d366]/25"><i class="fab fa-whatsapp"></i> Contatos <span id="prevCountContatos" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-white text-[#128c4a]">0</span></button>
           <button id="prevTabGrupos" class="flex items-center justify-center gap-2 px-6 sm:px-8 py-3 rounded-full text-sm sm:text-base font-extrabold transition bg-white border border-gray-300 text-gray-600 hover:bg-gray-50"><i class="fas fa-users"></i> Grupos <span id="prevCountGrupos" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-gray-100 text-gray-500 border border-gray-200">0</span></button>
         </div>
+        <section id="adminSpotlightSection" class="admin-spotlight hidden" aria-labelledby="adminSpotlightTitle">
+          <div class="admin-spotlight-heading">
+            <span class="admin-spotlight-mark"><i class="fas fa-crown"></i></span>
+            <div><span class="admin-spotlight-kicker">ESCOLHIDO PELA ADMINISTRAÇÃO</span><h2 id="adminSpotlightTitle">Perfil em destaque</h2><p>Conheça o perfil recomendado pelo TS Connect.</p></div>
+          </div>
+          <div id="adminSpotlightGrid" class="admin-spotlight-grid"></div>
+        </section>
         <div class="relative max-w-xl mx-auto mb-4">
           <i class="fas fa-search text-gray-400 absolute left-5 top-1/2 -translate-y-1/2"></i>
           <input id="prevBusca" type="text" placeholder="Buscar por nome, número, idade, descrição ou categoria..." class="w-full pl-12 pr-12 py-3.5 bg-white border border-gray-300 rounded-full text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-[#25d366] focus:ring-4 focus:ring-[#25d366]/20 transition shadow-sm" />
@@ -122,6 +312,14 @@
         </div>
         <div id="prevCatFilters" class="flex flex-wrap justify-center items-center gap-2 mb-6"></div>
         <p id="prevResultCount" class="hidden text-center text-xs text-gray-500 mb-3"></p>
+        <section id="weeklyTop" class="w-full mt-6 mb-6 rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50/90 via-white to-amber-50/80 p-4 sm:p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+            <div><span class="text-xs font-extrabold uppercase tracking-widest text-[#159447]"><i class="fas fa-chart-line mr-1"></i> Destaques da comunidade</span><h2 class="mt-1 text-2xl md:text-3xl font-extrabold">Top 3 curtidos da semana</h2></div>
+            <p class="text-xs text-gray-500">Atualizado pelas curtidas desta semana (horário de Brasília).</p>
+          </div>
+          <div id="weeklyRanking" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+          <div id="weeklyRankingEmpty" class="glass rounded-2xl p-5 text-center text-sm text-gray-500">As curtidas da semana ainda vão escolher os destaques.</div>
+        </section>
         <div id="previewGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
         <div id="previewEmpty" class="hidden glass rounded-3xl p-10 text-center">
           <span class="w-14 h-14 mx-auto rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center text-gray-400 mb-3"><i class="fas fa-address-book text-xl"></i></span>
@@ -138,6 +336,20 @@
         </div>
       </div>
 
+      <section id="sobrePlataforma" class="w-full max-w-5xl mt-12 grid md:grid-cols-[1.15fr_.85fr] gap-4">
+        <div class="glass rounded-3xl p-6 md:p-8">
+          <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#159447]"><i class="fas fa-circle-info"></i> Sobre a plataforma</span>
+          <h2 class="mt-3 text-2xl md:text-3xl font-extrabold">Um espaço independente para divulgar contatos e grupos</h2>
+          <p class="mt-3 text-sm md:text-base text-gray-600 leading-relaxed">O TS Connect organiza perfis e links enviados pelos próprios usuários. Você decide o que cadastrar e compartilhar; os perfis ficam sujeitos à análise e aprovação da administração antes de aparecerem publicamente.</p>
+        </div>
+        <div class="glass rounded-3xl p-6 md:p-8">
+          <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#159447]"><i class="fas fa-link-slash"></i> Independência</span>
+          <h3 class="mt-3 text-xl font-extrabold">Sem vínculo com serviços ou perfis divulgados</h3>
+          <p class="mt-3 text-sm text-gray-600 leading-relaxed">O TS Connect é independente e não representa nem é afiliado ao WhatsApp/Meta, aos grupos ou aos perfis publicados. Links externos abrem serviços de terceiros, sujeitos às regras desses serviços.</p>
+          <button type="button" data-open-info="disclaimer" class="mt-4 text-sm font-bold text-[#159447] hover:underline">Ver informações e limites</button>
+        </div>
+      </section>
+
       <div class="w-full max-w-3xl mt-12 glass rounded-3xl p-6 md:p-8 flex flex-col md:flex-row items-center gap-5 text-center md:text-left">
         <i class="fas fa-cloud text-4xl text-[#25d366] shrink-0"></i>
         <div class="flex-1">
@@ -149,7 +361,12 @@
     </main>
 
     <footer class="px-6 py-6 border-t border-gray-200 text-center text-sm text-gray-500">
-      <div class="flex flex-wrap justify-center gap-6 mb-3"><a href="#" class="hover:text-gray-900 transition">Suporte</a><a href="#" class="hover:text-gray-900 transition">Termos de Uso</a><a href="#" class="hover:text-gray-900 transition">Privacidade</a></div>
+      <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-3">
+        <button type="button" data-open-info="about" class="hover:text-gray-900 transition">Sobre a plataforma</button>
+        <button type="button" data-open-info="terms" class="hover:text-gray-900 transition">Termos de Uso</button>
+        <button type="button" data-open-info="privacy" class="hover:text-gray-900 transition">Privacidade e dados</button>
+        <button type="button" data-open-info="disclaimer" class="hover:text-gray-900 transition">Independência e segurança</button>
+      </div>
       <p>© 2026 TS CONNECT. TODOS OS DIREITOS RESERVADOS. <button id="btnAbrirLoginAdmin" title="Área restrita" class="text-gray-300 hover:text-gray-500 transition align-middle"><i class="fas fa-lock text-[9px]"></i></button></p>
     </footer>
   </div>
@@ -164,7 +381,21 @@
         <button type="button" id="btnMeuPerfil" title="Meu perfil" class="hidden md:flex items-center gap-2 text-sm text-gray-700 hover:bg-gray-50 border border-transparent hover:border-gray-200 rounded-full px-3 py-1.5 transition"><span id="userAvatar" class="w-8 h-8 rounded-full bg-[#25d366] flex items-center justify-center text-xs font-bold text-white overflow-hidden shrink-0">U</span><span id="userEmail">usuario@email.com</span><span id="userRoleBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200">CLIENTE</span><i class="fas fa-chevron-down text-[10px] text-gray-400"></i></button>
         <button type="button" id="btnPainelAdmin" class="hidden px-4 py-2 text-sm font-extrabold bg-gray-900 hover:bg-gray-800 rounded-full text-white transition"><i class="fas fa-shield-alt mr-2"></i>Painel do Admin <span id="adminPendentesBadge" class="hidden ml-1 text-[11px] px-2 py-0.5 rounded-full bg-amber-400 text-gray-900">0</span></button>
         <button type="button" id="btnMeuPerfilMobile" title="Meu perfil" class="md:hidden w-9 h-9 rounded-full bg-[#25d366] text-white flex items-center justify-center text-xs font-bold shadow overflow-hidden shrink-0"><span id="userAvatarMobile">U</span></button>
-        <button type="button" id="btnPainelCliente" class="px-4 py-2 text-sm font-extrabold bg-white border border-gray-300 hover:bg-gray-50 rounded-full text-gray-800 transition"><i class="fas fa-user-circle mr-2 text-[#25d366]"></i>Meu painel</button>
+        <button type="button" class="theme-toggle" aria-pressed="false" title="Ativar tema preto"><i class="fas fa-moon"></i><span class="hidden sm:inline">Tema preto</span></button>
+        <button type="button" id="btnPainelCliente" class="px-4 py-2 text-sm font-extrabold bg-white border border-gray-300 hover:bg-gray-50 rounded-full text-gray-800 transition"><i class="fas fa-user-circle mr-2 text-[#25d366]"></i>Minha conta</button>
+        <details id="clientMenu" class="client-menu relative">
+          <summary class="px-4 py-2 text-sm font-extrabold bg-white border border-gray-300 hover:bg-gray-50 rounded-full text-gray-800 transition flex items-center gap-2" aria-label="Abrir menu do cliente"><i class="fas fa-bars text-[#25d366]"></i><span>Menu</span><i class="fas fa-chevron-down text-[10px] text-gray-400"></i></summary>
+          <div class="client-menu-panel">
+            <div class="px-3 pt-2 pb-1 text-[10px] uppercase tracking-widest text-gray-400 font-extrabold">Minha área</div>
+            <button type="button" id="clientMenuProfile"><i class="fas fa-user-circle text-[#25d366]"></i>Perfil e conta</button>
+            <button type="button" id="clientMenuContacts"><i class="fab fa-whatsapp text-[#25d366]"></i>Meus contatos</button>
+            <button type="button" id="clientMenuGroups"><i class="fas fa-users text-violet-500"></i>Meus grupos</button>
+            <button type="button" id="clientMenuStories"><i class="fas fa-circle-play text-fuchsia-500"></i>Stories da comunidade</button>
+            <div class="my-1 border-t border-gray-100"></div>
+            <button type="button" data-open-info="about"><i class="fas fa-circle-info text-gray-400"></i>Sobre o TS Connect</button>
+            <button type="button" data-open-info="terms"><i class="fas fa-file-contract text-gray-400"></i>Termos e privacidade</button>
+          </div>
+        </details>
         <button id="btnLogout" class="px-4 py-2 text-sm font-semibold bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-full text-gray-700 hover:text-gray-900 transition"><i class="fas fa-sign-out-alt mr-2"></i>Sair</button>
       </div>
     </header>
@@ -173,20 +404,22 @@
       <div class="max-w-7xl mx-auto px-4 md:px-8 flex gap-2 pt-3">
         <button id="tabContatos" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 sm:px-8 py-3 rounded-t-2xl text-sm sm:text-base font-extrabold transition bg-[#25d366] text-white shadow-lg shadow-[#25d366]/25"><i class="fab fa-whatsapp"></i> Contatos <span id="countContatos" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-white text-[#128c4a]">0</span></button>
         <button id="tabGrupos" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 sm:px-8 py-3 rounded-t-2xl text-sm sm:text-base font-extrabold transition bg-gray-100 text-gray-600 hover:bg-gray-200"><i class="fas fa-users"></i> Grupos <span id="countGrupos" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-white text-gray-500 border border-gray-200">0</span></button>
+        <button id="tabSocial" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 sm:px-8 py-3 rounded-t-2xl text-sm sm:text-base font-extrabold transition bg-gray-100 text-gray-600 hover:bg-gray-200"><i class="fas fa-comments"></i> Comunidade</button>
         <button id="tabCadastros" class="hidden flex-1 sm:flex-none items-center justify-center gap-2 px-5 sm:px-8 py-3 rounded-t-2xl text-sm sm:text-base font-extrabold transition bg-gray-100 text-gray-600 hover:bg-gray-200"><i class="fas fa-clipboard-check"></i> Cadastros <span id="countCadastros" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400 text-gray-900">0</span></button>
       </div>
     </nav>
 
     <main class="flex-1 p-4 md:p-8 max-w-7xl w-full mx-auto">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-6">
+      <div id="dashboardHeading" class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-6">
         <div>
           <h1 id="dashTitle" class="text-2xl md:text-3xl font-extrabold">Olá 👋</h1>
           <p class="text-sm text-gray-500 mt-1">Gerencie e divulgue seus contatos e grupos.</p>
+          <button type="button" id="btnVoltarPerfis" class="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-sm font-extrabold transition"><i class="fas fa-compass"></i> Voltar aos perfis públicos</button>
         </div>
         <button id="btnNovoContato" class="px-6 py-3 btn-wa rounded-full text-white font-bold flex items-center gap-2 shadow-lg shadow-[#25d366]/25 self-start md:self-auto"><i class="fas fa-plus"></i> <span id="btnNovoLabel">Adicionar contato</span></button>
       </div>
 
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-6">
+      <div id="dashboardStats" class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-6">
         <div class="glass rounded-2xl px-5 py-4 flex items-center gap-4"><span class="w-11 h-11 rounded-2xl bg-[#25d366]/15 border border-[#25d366]/20 flex items-center justify-center text-[#25d366]"><i class="fas fa-th-large"></i></span><div><span class="text-gray-500 text-[11px] uppercase tracking-wider font-semibold">Total</span><strong id="statTotal" class="block text-2xl leading-none mt-0.5">0</strong></div></div>
         <div class="glass rounded-2xl px-5 py-4 flex items-center gap-4"><span class="w-11 h-11 rounded-2xl bg-[#25d366]/15 border border-[#25d366]/20 flex items-center justify-center text-[#25d366]"><i class="fab fa-whatsapp text-lg"></i></span><div><span class="text-gray-500 text-[11px] uppercase tracking-wider font-semibold">WhatsApp</span><strong id="statWA" class="block text-2xl leading-none mt-0.5">0</strong></div></div>
         <div class="glass rounded-2xl px-5 py-4 flex items-center gap-4"><span class="w-11 h-11 rounded-2xl bg-[#25d366]/15 border border-[#25d366]/20 flex items-center justify-center text-[#25d366]"><i class="fas fa-users"></i></span><div><span class="text-gray-500 text-[11px] uppercase tracking-wider font-semibold">Grupos</span><strong id="statGrupos" class="block text-2xl leading-none mt-0.5">0</strong></div></div>
@@ -232,12 +465,76 @@
       <p id="resultCount" class="hidden text-xs text-gray-500 mb-3"></p>
       <div id="contactGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-5"></div>
 
+      <section id="socialPage" class="hidden mt-2 space-y-5">
+        <div class="glass rounded-3xl p-5 md:p-7 border border-emerald-100 shadow-lg">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div><span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-700"><i class="fas fa-users"></i> Comunidade TS Connect</span><h2 class="text-2xl font-extrabold mt-1">Pessoas, amizades e conversas</h2><p class="text-sm text-gray-500 mt-1">Só usuários autenticados participam. Conversas privadas não ficam visíveis para a administração, exceto pelo registro enviado numa denúncia.</p></div>
+            <div class="flex flex-wrap gap-2"><button id="socialContactAdmin" type="button" class="px-4 py-2.5 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold"><i class="fas fa-headset mr-2"></i>Falar com a Administração</button><button id="socialRefresh" class="px-4 py-2.5 rounded-full border border-gray-200 bg-white hover:bg-gray-50 text-sm font-bold"><i class="fas fa-rotate mr-2 text-emerald-600"></i>Atualizar</button></div>
+          </div>
+        </div>
+        <div id="socialUserLayout" class="grid grid-cols-1 xl:grid-cols-[.9fr_1.1fr] gap-5">
+          <div class="space-y-5">
+            <div id="socialAdminInbox" class="hidden glass rounded-3xl p-5 border border-sky-200">
+              <div class="flex items-center justify-between gap-2 mb-3"><h3 class="font-extrabold text-lg"><i class="fas fa-headset text-sky-600 mr-2"></i>Atendimento por cliente</h3><button id="socialAdminInboxRefresh" type="button" class="text-xs font-bold text-sky-700"><i class="fas fa-rotate mr-1"></i>Atualizar</button></div>
+              <div id="socialAdminInboxList" class="space-y-2 max-h-[420px] overflow-auto"></div>
+              <p id="socialAdminInboxEmpty" class="hidden text-sm text-gray-500 py-4 text-center">Nenhum cliente chamou a Administração ainda.</p>
+            </div>
+            <div class="glass rounded-3xl p-5 border border-gray-200">
+              <div class="flex items-center justify-between gap-2 mb-3"><h3 class="font-extrabold text-lg"><i class="fas fa-user-plus text-emerald-600 mr-2"></i>Pessoas</h3><span id="socialPeopleCount" class="text-xs text-gray-500"></span></div>
+              <input id="socialPeopleSearch" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white mb-3" placeholder="Buscar nome..." autocomplete="off" />
+              <div id="socialPeopleList" class="space-y-2 max-h-[340px] overflow-auto"></div>
+              <p id="socialPeopleEmpty" class="hidden text-sm text-gray-500 py-4 text-center">Nenhum usuário encontrado.</p>
+            </div>
+            <div class="glass rounded-3xl p-5 border border-gray-200">
+              <h3 class="font-extrabold text-lg mb-3"><i class="fas fa-user-group text-sky-600 mr-2"></i>Pedidos de amizade</h3>
+              <div id="socialRequestsList" class="space-y-2"></div><p id="socialRequestsEmpty" class="hidden text-sm text-gray-500">Nenhum pedido recebido.</p>
+            </div>
+            <div class="glass rounded-3xl p-5 border border-gray-200">
+              <h3 id="socialFriendsHeading" class="font-extrabold text-lg mb-3"><i class="fas fa-heart text-rose-500 mr-2"></i>Meus amigos</h3>
+              <div id="socialFriendsList" class="space-y-2"></div><p id="socialFriendsEmpty" class="hidden text-sm text-gray-500">Você ainda não tem amigos. Envie um pedido para começar.</p>
+            </div>
+            <div class="glass rounded-3xl p-5 border border-gray-200">
+              <h3 class="font-extrabold text-lg mb-3"><i class="fas fa-ban text-gray-500 mr-2"></i>Usuários bloqueados</h3>
+              <div id="socialBlocksList" class="space-y-2"></div><p id="socialBlocksEmpty" class="hidden text-sm text-gray-500">Nenhum bloqueio ativo.</p>
+            </div>
+          </div>
+          <div id="socialChatPanel" class="glass rounded-3xl p-5 border border-gray-200 min-h-[520px] flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div><span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Chat ao vivo</span><h3 id="socialChatTitle" class="text-xl font-extrabold mt-1">Conversa pública</h3><p id="socialChatSubtitle" class="text-xs text-gray-500">Aberta para todos os usuários conectados.</p></div>
+              <div class="flex flex-wrap gap-2"><button id="socialPublicChat" class="px-3 py-2 rounded-full bg-emerald-600 text-white text-xs font-extrabold"><i class="fas fa-earth-americas mr-1"></i>Chat público</button><button id="socialReportButton" class="hidden px-3 py-2 rounded-full bg-red-50 border border-red-200 text-red-700 text-xs font-extrabold"><i class="fas fa-flag mr-1"></i>Denunciar conversa</button></div>
+            </div>
+            <div id="socialMessages" class="social-chat-scroll flex-1"></div>
+            <form id="socialMessageForm" class="mt-3 flex gap-2"><input id="socialMessageInput" maxlength="1000" class="flex-1 min-w-0 px-4 py-3 rounded-full border border-gray-200 bg-white" placeholder="Escreva uma mensagem..." autocomplete="off" /><button id="socialSendButton" class="px-5 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold" aria-label="Enviar mensagem"><i class="fas fa-paper-plane"></i></button></form>
+            <p class="text-[11px] text-gray-500 mt-2">Máximo de 1.000 caracteres. Não envie dados pessoais sensíveis.</p>
+          </div>
+        </div>
+        <div id="socialAdminReports" class="hidden glass rounded-3xl p-5 md:p-7 border border-violet-200">
+          <div class="mb-5"><span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-violet-700"><i class="fas fa-shield-halved"></i> Área restrita</span><h2 class="text-2xl font-extrabold mt-1">Denúncias recebidas</h2><p class="text-sm text-gray-500 mt-1">Esta tela lista somente denúncias e as mensagens anexadas a cada registro. Chats sem denúncia não são consultáveis aqui.</p></div>
+          <div class="grid grid-cols-1 lg:grid-cols-[.8fr_1.2fr] gap-5">
+            <div><div class="flex items-center justify-between mb-3"><h3 class="font-extrabold">Fila de denúncias</h3><button id="socialAdminRefresh" class="text-sm font-bold text-violet-700"><i class="fas fa-rotate mr-1"></i>Atualizar</button></div><div id="socialReportList" class="space-y-2"></div><p id="socialReportsEmpty" class="hidden text-sm text-gray-500">Nenhuma denúncia registrada.</p></div>
+            <article id="socialReportDetail" class="rounded-2xl border border-gray-200 bg-white p-4 min-h-[240px]"><p class="text-sm text-gray-500">Selecione uma denúncia para ver o motivo e as mensagens incluídas.</p></article>
+          </div>
+        </div>
+      </section>
+
       <div id="adminSection" class="hidden mt-10">
+        <section id="adminOwnProfilesBlock" class="mb-6 rounded-3xl border border-violet-200 bg-gradient-to-br from-violet-50 via-white to-emerald-50 p-5 md:p-6 shadow-lg shadow-violet-900/5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <span class="inline-flex items-center gap-2 rounded-full bg-violet-100 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-violet-800"><i class="fas fa-shield-halved"></i> Área restrita da administração</span>
+              <h2 class="mt-2 text-xl md:text-2xl font-extrabold"><i class="fas fa-crown text-amber-500 mr-2"></i>Perfis cadastrados pela administração</h2>
+              <p class="text-sm text-gray-500 mt-1">Separados dos cadastros enviados por usuários. Este bloco é visível somente para administradores.</p>
+            </div>
+            <span class="inline-flex items-center gap-2 self-start sm:self-auto rounded-full border border-violet-200 bg-white px-3 py-2 text-xs font-extrabold text-violet-800"><i class="fas fa-address-card"></i><span id="adminOwnCount">0 perfis</span></span>
+          </div>
+          <div id="adminOwnEmpty" class="hidden rounded-2xl border border-dashed border-violet-200 bg-white/70 p-5 text-center text-sm text-gray-500">Ainda não há perfis cadastrados pela conta administradora.</div>
+          <div id="adminOwnGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
         <div class="glass rounded-3xl p-5 md:p-6 shadow-xl">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
             <div>
-              <h2 class="text-xl md:text-2xl font-extrabold"><i class="fas fa-clipboard-check text-[#25d366] mr-2"></i>Painel de Cadastros — Análise</h2>
-              <p class="text-sm text-gray-500 mt-1">Todo cadastro novo entra aqui como <strong>pendente</strong>. Aprove ou rejeite — o aprovado aparece na tela inicial.</p>
+              <h2 class="text-xl md:text-2xl font-extrabold"><i class="fas fa-clipboard-check text-[#25d366] mr-2"></i>Cadastros enviados por usuários</h2>
+              <p class="text-sm text-gray-500 mt-1">Esta fila mostra os perfis e grupos enviados por outras contas, separados dos cadastros da administração. Aprove ou rejeite os pendentes.</p>
             </div>
             <button type="button" id="btnAprovarTodos" class="px-5 py-3 btn-wa rounded-full text-white font-bold text-sm flex items-center justify-center gap-2 shrink-0"><i class="fas fa-check-double"></i> Aprovar todos pendentes</button>
           </div>
@@ -260,30 +557,75 @@
   </div>
 </div>
 
-<div id="authModal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4">
-  <div class="glass rounded-3xl w-full max-w-md p-6 md:p-8 shadow-2xl toast-animate">
-    <div class="flex justify-between items-center mb-1">
-      <h2 id="authModalTitle" class="text-2xl font-extrabold">Entrar</h2>
-      <button id="authModalClose" class="text-gray-400 hover:text-gray-900 transition text-2xl leading-none">&times;</button>
+<div id="storiesModal" class="fixed inset-0 z-[70] modal-backdrop hidden items-center justify-center p-2 sm:p-5">
+  <div class="glass rounded-3xl w-full max-w-6xl max-h-[96vh] overflow-hidden shadow-2xl flex flex-col toast-animate">
+    <header class="flex items-center justify-between gap-3 px-5 py-4 border-b border-gray-200 bg-gradient-to-r from-fuchsia-50 via-white to-rose-50">
+      <div><span class="text-[10px] font-extrabold uppercase tracking-[.18em] text-fuchsia-600">TS CONNECT · STORIES</span><h2 class="text-xl sm:text-2xl font-black">Stories da comunidade</h2></div>
+      <button type="button" id="storiesClose" aria-label="Fechar Stories" class="w-10 h-10 rounded-full border border-gray-200 bg-white text-gray-500 hover:text-gray-900"><i class="fas fa-xmark"></i></button>
+    </header>
+    <div class="grid grid-cols-1 lg:grid-cols-[.82fr_1.18fr] min-h-0 flex-1 overflow-y-auto">
+      <aside class="p-4 sm:p-5 border-b lg:border-b-0 lg:border-r border-gray-200 space-y-4">
+        <div id="storiesComposer" class="hidden rounded-2xl border border-fuchsia-100 bg-fuchsia-50/60 p-4">
+          <div class="flex items-center justify-between gap-2 mb-2"><h3 class="font-extrabold"><i class="fas fa-plus-circle text-fuchsia-600 mr-1"></i>Publicar Story</h3><span class="text-[10px] text-gray-500">visível por 24 horas</span></div>
+          <form id="storyCreateForm" class="space-y-2">
+            <textarea id="storyContent" maxlength="500" rows="3" class="w-full rounded-xl border border-gray-200 bg-white p-3 text-sm" placeholder="O que você quer compartilhar? Texto ou legenda (máx. 500 caracteres)."></textarea>
+            <label class="block text-xs font-bold text-gray-600">Foto ou vídeo (opcional)
+              <input id="storyMediaInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" class="block w-full mt-1 text-xs" />
+            </label>
+            <p id="storyMediaHint" class="text-[10px] text-gray-500">Você pode publicar só texto ou anexar uma foto/vídeo de até 20 MB.</p>
+            <div id="storyUploadPreview" class="hidden rounded-xl border border-fuchsia-200 bg-white p-2"><p class="text-[10px] font-extrabold uppercase tracking-wide text-fuchsia-700 mb-2">Prévia antes de publicar</p><div id="storyUploadPreviewMedia" class="max-h-64 overflow-hidden rounded-lg"></div></div>
+            <button id="storyPublishButton" class="w-full py-2.5 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-sm font-extrabold"><i class="fas fa-paper-plane mr-2"></i>Publicar por 24 horas</button>
+          </form>
+        </div>
+        <div id="storyLoginPublish" class="hidden rounded-2xl border border-dashed border-fuchsia-200 p-4 text-center"><p class="text-sm text-gray-600 mb-2">Entre na sua conta para publicar um Story.</p><button type="button" id="storyLoginPublishButton" class="px-4 py-2 rounded-full bg-fuchsia-600 text-white text-xs font-bold">Entrar / Criar conta</button></div>
+        <div class="flex items-center justify-between"><h3 class="font-extrabold">Ativos agora</h3><button type="button" id="storiesRefresh" class="text-xs font-bold text-fuchsia-700"><i class="fas fa-rotate mr-1"></i>Atualizar</button></div>
+        <div id="storiesModalList" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2"></div>
+        <p id="storiesModalEmpty" class="hidden text-sm text-gray-500 text-center py-5">Sem Stories nas últimas 24 horas.</p>
+      </aside>
+      <section class="p-4 sm:p-5 min-h-[420px] flex flex-col">
+        <div id="storyViewer" class="flex-1 min-h-[260px] rounded-2xl border border-gray-200 bg-gray-50 flex flex-col items-center justify-center p-5 text-center">
+          <i class="fas fa-circle-play text-4xl text-fuchsia-300"></i><p class="text-sm text-gray-500 mt-3">Escolha um Story para assistir.</p>
+        </div>
+        <div id="storyCommentArea" class="mt-4">
+          <div class="flex items-center justify-between mb-2"><h3 class="font-extrabold"><i class="fas fa-comments text-fuchsia-600 mr-1"></i>Comentários</h3><span id="storyCommentCount" class="text-xs text-gray-500">0</span></div>
+          <div id="storyComments" class="space-y-2 max-h-36 overflow-y-auto mb-3"></div>
+          <form id="storyCommentForm" class="hidden flex gap-2"><input id="storyCommentInput" maxlength="300" class="flex-1 min-w-0 rounded-full border border-gray-200 bg-white px-4 py-2.5 text-sm" placeholder="Escreva um comentário..." autocomplete="off" /><button class="px-4 rounded-full bg-fuchsia-600 text-white font-bold" aria-label="Enviar comentário"><i class="fas fa-paper-plane"></i></button></form>
+          <div id="storyCommentLogin" class="hidden rounded-xl bg-gray-100 p-3 text-center"><p class="text-xs text-gray-600">Você pode assistir sem cadastro; para comentar, entre ou crie sua conta.</p><button type="button" id="storyCommentLoginButton" class="mt-2 text-xs font-extrabold text-fuchsia-700 hover:underline">Entrar / Criar conta para comentar</button></div>
+        </div>
+      </section>
     </div>
-    <p id="authModalSub" class="text-sm text-gray-500 mb-6">Acesse para gerenciar seus contatos.</p>
-    <form id="authForm">
-      <div id="authError" class="bg-red-50 border border-red-200 text-red-600 text-sm rounded-xl px-4 py-3 mb-4 hidden"></div>
-      <div id="fieldNome" class="mb-4 hidden">
-        <label class="block text-gray-500 text-xs font-bold uppercase tracking-wider mb-1.5">Nome</label>
-        <input type="text" id="authNome" placeholder="Seu nome" class="w-full px-5 py-3.5 bg-gray-50 border border-gray-300 rounded-full focus:outline-none focus:border-[#25d366] focus:ring-4 focus:ring-[#25d366]/20 transition" />
-      </div>
-      <div class="mb-4">
-        <label class="block text-gray-500 text-xs font-bold uppercase tracking-wider mb-1.5">E-mail</label>
-        <input type="email" id="authEmail" placeholder="seu@email.com" required class="w-full px-5 py-3.5 bg-gray-50 border border-gray-300 rounded-full focus:outline-none focus:border-[#25d366] focus:ring-4 focus:ring-[#25d366]/20 transition" />
-      </div>
-      <div class="mb-6">
-        <label class="block text-gray-500 text-xs font-bold uppercase tracking-wider mb-1.5">Senha</label>
-        <input type="password" id="authPassword" placeholder="••••••••" required minlength="6" class="w-full px-5 py-3.5 bg-gray-50 border border-gray-300 rounded-full focus:outline-none focus:border-[#25d366] focus:ring-4 focus:ring-[#25d366]/20 transition" />
-      </div>
-      <button type="submit" id="authSubmitBtn" class="w-full py-3.5 btn-wa rounded-full text-white font-bold shadow-lg shadow-[#25d366]/30 flex items-center justify-center gap-2 disabled:opacity-60"><i class="fas fa-sign-in-alt"></i> Entrar</button>
-      <div id="authToggleRow" class="mt-4 text-center text-sm text-gray-500"><span id="authToggleText">Não tem conta?</span><button type="button" id="authToggleMode" class="text-[#1a9e52] hover:underline font-semibold ml-1.5">Cadastre-se</button></div>
-    </form>
+  </div>
+</div>
+
+<div id="authModal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4">
+  <div class="auth-card w-full max-w-md toast-animate">
+    <div class="auth-modal-band">
+      <div class="auth-modal-brand"><span class="auth-modal-brand-icon"><i class="fab fa-whatsapp"></i></span><span><strong>TS CONNECT</strong><small>SEU ESPAÇO NA COMUNIDADE</small></span></div>
+      <button type="button" id="authModalClose" aria-label="Fechar janela" class="auth-close"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="auth-panel-content">
+      <span id="authModalKicker" class="auth-kicker">ACESSO DO CLIENTE</span>
+      <h2 id="authModalTitle" class="auth-title">Entrar</h2>
+      <p id="authModalSub" class="auth-subtitle">Acesse para gerenciar seus contatos.</p>
+      <form id="authForm" class="auth-form">
+        <div id="authError" class="auth-error bg-red-50 border border-red-200 text-red-600 text-sm rounded-xl px-4 py-3 mb-4 hidden"></div>
+        <div id="fieldNome" class="auth-field mb-4 hidden">
+          <label for="authNome">Seu nome</label>
+          <div class="auth-input-wrap"><i class="fas fa-user auth-input-icon"></i><input type="text" id="authNome" placeholder="Como podemos te chamar?" class="auth-input" autocomplete="name" /></div>
+        </div>
+        <div class="auth-field mb-4">
+          <label for="authEmail">E-mail</label>
+          <div class="auth-input-wrap"><i class="fas fa-envelope auth-input-icon"></i><input type="email" id="authEmail" placeholder="seu@email.com" required class="auth-input" autocomplete="email" /></div>
+        </div>
+        <div class="auth-field mb-5">
+          <label for="authPassword">Senha</label>
+          <div class="auth-input-wrap"><i class="fas fa-lock auth-input-icon"></i><input type="password" id="authPassword" placeholder="Mínimo de 6 caracteres" required minlength="6" class="auth-input" autocomplete="current-password" /></div>
+        </div>
+        <button type="submit" id="authSubmitBtn" class="auth-submit disabled:opacity-60"><i class="fas fa-sign-in-alt"></i> Entrar</button>
+        <div id="authToggleRow" class="auth-toggle-row"><span id="authToggleText">Não tem conta?</span><button type="button" id="authToggleMode">Cadastre-se</button></div>
+      </form>
+      <div class="auth-safe-note"><i class="fas fa-shield-halved"></i> Seus dados são usados para acessar sua conta TS Connect.</div>
+    </div>
   </div>
 </div>
 
@@ -303,6 +645,48 @@
     </a>
     <p id="approvalEmailNote" class="mt-3 text-center text-xs text-gray-500"></p>
     <p class="mt-3 text-center text-xs text-gray-500">O WhatsApp abrirá com a mensagem pronta. Confira e toque em enviar; a liberação depende da avaliação da equipe.</p>
+  </div>
+</div>
+
+<div id="infoModal" class="fixed inset-0 z-[70] modal-backdrop hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+  <div class="glass rounded-3xl w-full max-w-3xl p-5 md:p-8 shadow-2xl toast-animate max-h-[92vh] overflow-y-auto">
+    <div class="flex items-start justify-between gap-4 mb-5">
+      <div><span class="text-xs font-bold uppercase tracking-widest text-[#159447]">TS Connect</span><h2 id="infoModalTitle" class="mt-1 text-2xl md:text-3xl font-extrabold">Informações da plataforma</h2></div>
+      <button id="infoModalClose" type="button" class="text-gray-400 hover:text-gray-900 transition text-2xl leading-none" aria-label="Fechar">&times;</button>
+    </div>
+    <div class="flex flex-wrap gap-2 mb-5" role="tablist" aria-label="Informações">
+      <button type="button" data-info-tab="about" class="info-tab px-4 py-2 rounded-full text-sm font-bold bg-[#25d366] text-white" role="tab" aria-selected="true">Sobre</button>
+      <button type="button" data-info-tab="terms" class="info-tab px-4 py-2 rounded-full text-sm font-bold bg-gray-100 text-gray-600" role="tab" aria-selected="false">Termos de uso</button>
+      <button type="button" data-info-tab="privacy" class="info-tab px-4 py-2 rounded-full text-sm font-bold bg-gray-100 text-gray-600" role="tab" aria-selected="false">Privacidade</button>
+      <button type="button" data-info-tab="disclaimer" class="info-tab px-4 py-2 rounded-full text-sm font-bold bg-gray-100 text-gray-600" role="tab" aria-selected="false">Independência e segurança</button>
+    </div>
+    <section id="infoAbout" class="info-section space-y-3 text-sm leading-relaxed text-gray-600">
+      <h3 class="text-lg font-extrabold text-gray-900">O que é o TS Connect</h3>
+      <p>O TS Connect é uma plataforma independente para organizar e divulgar contatos e grupos. Usuários cadastrados podem enviar informações para avaliação; a administração analisa os cadastros antes de sua exibição pública.</p>
+      <p>O conteúdo de cada perfil — como nome, foto, telefone ou link, Instagram, nome de usuário do TikTok, descrição, categoria, idade e tags — é informado por quem o cadastra. Só inclua informações que você tem autorização para publicar.</p>
+      <p>O TS Connect não representa os perfis ou grupos divulgados e não confirma, por si só, a identidade ou as declarações de cada anunciante.</p>
+    </section>
+    <section id="infoTerms" class="info-section hidden space-y-3 text-sm leading-relaxed text-gray-600">
+      <h3 class="text-lg font-extrabold text-gray-900">Termos de uso</h3>
+      <p>Ao criar uma conta ou utilizar o TS Connect, você concorda em usar a plataforma de forma lícita e respeitosa, manter seus dados de acesso protegidos e fornecer informações corretas.</p>
+      <p>Você é responsável pelo conteúdo que envia e declara ter autorização para publicar fotos, dados de contato, links e informações de outras pessoas. Não publique conteúdo ilegal, enganoso, discriminatório, abusivo, que viole direitos de terceiros ou exponha dados pessoais sem autorização.</p>
+      <p>Não é permitido usar a plataforma para fraude, spam, assédio, personificação de terceiros ou divulgação de conteúdo sexual envolvendo menores. A administração pode revisar, recusar, ocultar ou remover conteúdo que viole estas regras ou ofereça risco à comunidade.</p>
+      <p>Um cadastro ou perfil pode depender de aprovação. A exibição de uma publicação não significa endosso, garantia de identidade, segurança, qualidade ou resultado pelo TS Connect. Recursos e links externos podem mudar ou ficar indisponíveis.</p>
+    </section>
+    <section id="infoPrivacy" class="info-section hidden space-y-3 text-sm leading-relaxed text-gray-600">
+      <h3 class="text-lg font-extrabold text-gray-900">Privacidade e dados</h3>
+      <p>Para operar a conta, o TS Connect utiliza informações como nome, e-mail e dados de perfil fornecidos pelo usuário. Se você publicar um contato ou grupo, os dados que decidir incluir — por exemplo, nome, telefone/link, foto, Instagram, usuário do TikTok, idade, descrição, categoria e tags — podem aparecer publicamente após aprovação. O e-mail de login não é exibido na listagem pública.</p>
+      <p>As contas, os perfis e as fotos são processados pelos serviços Supabase configurados para o site. O navegador pode guardar localmente sua preferência de tema e um identificador aleatório usado para evitar contar mais de uma visualização do mesmo perfil no mesmo dia. As curtidas ficam associadas à conta autenticada. Ao abrir WhatsApp ou outro link externo, o tratamento de dados passa a seguir as regras do respectivo serviço.</p>
+      <p>Evite inserir dados sensíveis ou informações de terceiros sem autorização. Para pedir correção ou remoção de uma publicação ou esclarecer o uso de dados, fale com a administração pelo canal de contato indicado no cadastro/avaliação do TS Connect.</p>
+      <p>Esta descrição resume o funcionamento atual do código do site; o responsável pela plataforma deve revisar e completar os dados de identificação, contato e demais informações antes de adotar este texto como política definitiva.</p>
+    </section>
+    <section id="infoDisclaimer" class="info-section hidden space-y-3 text-sm leading-relaxed text-gray-600">
+      <h3 class="text-lg font-extrabold text-gray-900">Independência, links externos e segurança</h3>
+      <p>O TS Connect é independente e não é afiliado, patrocinado, aprovado ou operado pelo WhatsApp ou pela Meta. Também não é afiliado aos contatos, grupos ou perfis publicados. Marcas e nomes de terceiros pertencem aos seus respectivos titulares.</p>
+      <p>O site pode abrir o WhatsApp e outros destinos externos, mas não controla a disponibilidade, as políticas, as conversas ou as práticas de privacidade desses serviços. Verifique com quem está falando e o conteúdo recebido antes de compartilhar dados, clicar em links ou realizar pagamentos.</p>
+      <p>Se encontrar informação suspeita, desatualizada ou publicada sem autorização, interrompa a interação e avise a administração do TS Connect pelo canal oficial de contato.</p>
+    </section>
+    <div class="mt-6 pt-4 border-t border-gray-200 flex justify-end"><button type="button" id="infoModalDone" class="px-5 py-2.5 rounded-full bg-gray-900 text-white font-bold text-sm hover:bg-gray-800">Fechar</button></div>
   </div>
 </div>
 
@@ -342,6 +726,22 @@
           <label class="block text-gray-500 text-xs font-bold uppercase tracking-wider mb-1.5">Categoria</label>
           <select id="inputCategoria" class="w-full px-4 py-3.5 bg-gray-50 border border-gray-300 rounded-full focus:outline-none focus:border-[#25d366]"></select>
         </div>
+      </div>
+      <div class="mb-4 rounded-2xl border border-gray-200 bg-gray-50/70 p-4">
+        <div class="flex items-center gap-2 mb-3"><i class="fas fa-share-nodes text-[#25d366]"></i><span class="text-xs font-extrabold uppercase tracking-wider text-gray-600">Redes sociais <span class="normal-case font-semibold text-gray-400">(opcional)</span></span></div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="inputInstagram" class="block text-gray-500 text-xs font-bold uppercase tracking-wider mb-1.5"><i class="fab fa-instagram text-pink-600 mr-1"></i>Link do Instagram</label>
+            <input type="text" id="inputInstagram" inputmode="url" placeholder="instagram.com/seuusuario" autocomplete="url" class="w-full px-4 py-3 bg-white border border-gray-300 rounded-2xl focus:outline-none focus:border-pink-500 focus:ring-4 focus:ring-pink-500/10 transition" />
+            <p class="text-[10px] text-gray-400 mt-1">Cole o link do seu perfil.</p>
+          </div>
+          <div>
+            <label for="inputTikTok" class="block text-gray-500 text-xs font-bold uppercase tracking-wider mb-1.5"><i class="fab fa-tiktok text-gray-900 mr-1"></i>Nome do TikTok</label>
+            <input type="text" id="inputTikTok" placeholder="@seuusuario" maxlength="80" autocomplete="off" class="w-full px-4 py-3 bg-white border border-gray-300 rounded-2xl focus:outline-none focus:border-gray-900 focus:ring-4 focus:ring-gray-900/10 transition" />
+            <p class="text-[10px] text-gray-400 mt-1">Digite o @ ou cole o link do perfil.</p>
+          </div>
+        </div>
+        <p class="text-[10px] text-gray-400 mt-3">Os selos aparecem no cartão público depois que o perfil for aprovado.</p>
       </div>
       <div class="mb-4">
         <label class="block text-gray-500 text-xs font-bold uppercase tracking-wider mb-1.5">Tags <span class="normal-case font-semibold text-gray-400">(opcional — digite e aperte Enter ou vírgula)</span></label>
@@ -478,8 +878,11 @@
       <h3 id="detailNome" class="text-2xl font-extrabold mt-3 leading-tight"></h3>
       <p id="detailTelefone" class="text-sm text-gray-500 mt-1"></p>
       <div id="detailBadges" class="flex flex-wrap justify-center gap-1.5 mt-3"></div>
+      <div id="detailCommunityActions" class="w-full"></div>
+      <div id="detailSocialLinks" class="hidden w-full"></div>
       <p id="detailDescricao" class="text-sm text-gray-600 mt-4 leading-relaxed bg-gray-50 border border-gray-200 rounded-2xl px-4 py-3 w-full"></p>
       <p id="detailData" class="text-[11px] text-gray-400 mt-3"></p>
+      <div id="detailMetrics" class="hidden w-full"></div>
       <button type="button" id="detailDono" class="hidden mt-3 text-sm font-bold text-emerald-700 hover:text-emerald-800 hover:underline items-center gap-2"><i class="fas fa-user-circle"></i> <span id="detailDonoLabel">Ver perfil desta pessoa</span></button>
       <div id="detailAdminReview" class="hidden w-full mt-4 grid grid-cols-2 gap-2">
         <button id="detailApprove" class="py-3 bg-[#25d366] hover:bg-[#1ebe57] rounded-full text-white font-bold flex items-center justify-center gap-2 transition disabled:opacity-60"><i class="fas fa-check"></i> Aprovar</button>
@@ -546,6 +949,14 @@
   var portalEsperado = null;
   var editOwnerId = null;
   var donosMap = {};
+  var profileMetrics = Object.create(null);
+  var curtidasEmAndamento = Object.create(null);
+  var SOCIAL_PUBLIC_ID = "00000000-0000-4000-8000-000000000001";
+  var socialPeople = [], socialFriendships = [], socialBlocks = [], socialReports = [], socialAdminInbox = [];
+  var socialConversationId = SOCIAL_PUBLIC_ID, socialConversationKind = "public", socialRealtime = null, socialSelectedReport = null;
+  var socialPeopleById = Object.create(null);
+  var activeStories = [], activeStoryId = null, storyRealtime = null, pendingStoryAuth = null;
+  var pendingProfileAction = null;
 
   var $ = function (id) { return document.getElementById(id); };
   var landingPage = $("landingPage"), dashboardPage = $("dashboardPage");
@@ -577,6 +988,43 @@
     return '<div class="flex flex-wrap justify-center gap-1.5 mt-2.5">' + tags.map(function (t) {
       return '<button type="button" data-action="tag" data-tag="' + esc(t) + '" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-gray-100 border border-gray-200 text-gray-600 hover:bg-gray-900 hover:text-white hover:border-gray-900 transition">#' + esc(t) + '</button>';
     }).join("") + '</div>';
+  }
+  function normalizarInstagram(valor) {
+    var raw = String(valor || "").trim();
+    if (!raw) return "";
+    if (raw.charAt(0) === "@") raw = "https://www.instagram.com/" + raw.slice(1) + "/";
+    else if (!/^https?:\/\//i.test(raw)) raw = "https://" + raw.replace(/^\/+/, "");
+    try {
+      var url = new URL(raw);
+      var host = url.hostname.toLowerCase();
+      if ((host !== "instagram.com" && host !== "www.instagram.com") || !url.pathname || url.pathname === "/") return "";
+      url.protocol = "https:"; url.search = ""; url.hash = "";
+      return url.toString();
+    } catch (e) { return ""; }
+  }
+  function normalizarTikTok(valor) {
+    var raw = String(valor || "").trim();
+    if (!raw) return "";
+    if (/tiktok\.com/i.test(raw)) {
+      try {
+        var url = new URL(/^https?:\/\//i.test(raw) ? raw : "https://" + raw.replace(/^\/+/, ""));
+        var host = url.hostname.toLowerCase();
+        if (host !== "tiktok.com" && host !== "www.tiktok.com" && host !== "m.tiktok.com") return "";
+        var match = url.pathname.match(/^\/@([^/]+)/);
+        raw = match ? match[1] : "";
+      } catch (e) { return ""; }
+    }
+    raw = raw.replace(/^@+/, "").trim();
+    return /^[A-Za-z0-9._]{2,24}$/.test(raw) ? raw : "";
+  }
+  function socialLinksHTML(c) {
+    var instagram = normalizarInstagram(c && c.instagram_url);
+    var tiktok = normalizarTikTok(c && c.tiktok_username);
+    if (!instagram && !tiktok) return "";
+    return '<div class="social-links flex flex-wrap justify-center gap-2 w-full mt-3">' +
+      (instagram ? '<a href="' + esc(instagram) + '" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram" class="social-badge social-instagram"><i class="fab fa-instagram"></i><span>Instagram</span><i class="fas fa-arrow-up-right-from-square text-[9px] opacity-60"></i></a>' : '') +
+      (tiktok ? '<a href="https://www.tiktok.com/@' + encodeURIComponent(tiktok) + '" target="_blank" rel="noopener noreferrer" aria-label="Abrir TikTok de ' + esc(tiktok) + '" class="social-badge social-tiktok"><i class="fab fa-tiktok"></i><span>TikTok</span><strong>@' + esc(tiktok) + '</strong><i class="fas fa-arrow-up-right-from-square text-[9px] opacity-60"></i></a>' : '') +
+      '</div>';
   }
   function textoBusca(c) {
     return (c.nome + " " + (c.descricao || "") + " " + c.telefone + " " + c.categoria + " " + (c.idade || "") + " " + tagsDoContato(c).join(" ")).toLowerCase();
@@ -658,6 +1106,54 @@
     if (c.foto_url) return '<img src="' + esc(c.foto_url) + '" alt="' + esc(c.nome) + '" referrerpolicy="no-referrer" onerror="this.onerror=null;this.outerHTML=\'<span class=&quot;avatar-fallback ' + size + ' rounded-full bg-gradient-to-br ' + colorFor(c.nome) + ' flex items-center justify-center text-white font-extrabold ring-4 ring-white shadow-xl&quot;>' + esc(initials(c.nome)) + '</span>\';" class="' + size.split(" ")[0] + ' ' + size.split(" ")[1] + ' rounded-full object-cover ring-4 ring-white shadow-xl" />';
     return '<span class="avatar-fallback ' + size + ' rounded-full bg-gradient-to-br ' + colorFor(c.nome) + ' flex items-center justify-center text-white font-extrabold ring-4 ring-white shadow-xl">' + esc(initials(c.nome)) + '</span>';
   }
+  function metricFor(c) {
+    return profileMetrics[String(c.id)] || { likes_count: 0, views_count: 0, weekly_likes: 0, liked_by_me: false };
+  }
+  function engagementHTML(c) {
+    var m = metricFor(c);
+    var isOwner = !!(currentUser && c.user_id === currentUser.id);
+    var alreadyLikedToday = !!m.liked_by_me;
+    var blocked = isOwner || alreadyLikedToday;
+    var title = isOwner ? "Você não pode curtir seu próprio perfil" : (alreadyLikedToday ? "Você já curtiu este perfil hoje" : "Uma curtida por perfil por aparelho a cada dia");
+    return '<div class="profile-engagement">' +
+      '<span class="profile-view-count" title="Visualizações únicas — no máximo uma por navegador ao dia"><span class="profile-view-icon"><i class="fas fa-eye"></i></span><span>' + Number(m.views_count || 0).toLocaleString("pt-BR") + ' visualizações</span></span>' +
+      '<button type="button" data-action="like" data-id="' + esc(c.id) + '" ' + (blocked ? 'disabled ' : '') + 'aria-pressed="' + (alreadyLikedToday ? 'true' : 'false') + '" title="' + esc(title) + '" class="profile-like-btn">' +
+      '<span class="profile-like-heart"><i class="fas fa-heart"></i></span><span>' + (alreadyLikedToday ? 'Curtido hoje' : 'Curtir perfil') + '</span><span class="profile-like-count">' + Number(m.likes_count || 0).toLocaleString("pt-BR") + '</span></button>' +
+      '</div>';
+  }
+  function atualizarMetricasDetalhe(c) {
+    var el = $("detailMetrics");
+    var publico = !!(c && c.status === "aprovado" && c.tipo !== "grupo");
+    el.classList.toggle("hidden", !publico);
+    el.innerHTML = publico ? engagementHTML(c) : "";
+  }
+  function renderWeeklyRanking() {
+    var host = $("weeklyRanking"), empty = $("weeklyRankingEmpty");
+    if (!host || !empty) return;
+    var ranking = previewContatos.filter(function (c) { return c.tipo !== "grupo" && c.status === "aprovado"; }).map(function (c) {
+      var m = metricFor(c); return { contact: c, weekly: Number(m.weekly_likes || 0), total: Number(m.likes_count || 0), views: Number(m.views_count || 0) };
+    }).filter(function (r) { return r.weekly > 0; }).sort(function (a, b) {
+      return b.weekly - a.weekly || b.total - a.total || String(a.contact.nome || "").localeCompare(String(b.contact.nome || ""), "pt-BR");
+    }).slice(0, 3);
+    host.innerHTML = ranking.map(function (r, index) {
+      var c = r.contact;
+      return '<article class="glass rounded-3xl p-5 text-center flex flex-col items-center gap-2">' +
+        '<span class="px-3 py-1 rounded-full text-xs font-extrabold ' + (index === 0 ? 'bg-amber-100 text-amber-800' : 'bg-gray-100 text-gray-600') + '">#' + (index + 1) + (index === 0 ? ' • Líder' : '') + '</span>' +
+        '<button type="button" data-action="detail" data-id="' + esc(c.id) + '" class="avatar-btn rounded-full" title="Ver perfil">' + avatarHTML(c, "w-20 h-20 text-2xl") + '</button>' +
+        '<button type="button" data-action="detail" data-id="' + esc(c.id) + '" class="font-extrabold text-lg hover:text-emerald-600 transition">' + esc(c.nome) + '</button>' +
+        '<span class="text-sm font-bold text-rose-600"><i class="fas fa-heart mr-1"></i>' + r.weekly.toLocaleString("pt-BR") + ' nesta semana</span>' +
+        '<span class="text-xs text-gray-500">' + r.total.toLocaleString("pt-BR") + ' curtidas no total · ' + r.views.toLocaleString("pt-BR") + ' visualizações</span>' +
+      '</article>';
+    }).join("");
+    empty.classList.toggle("hidden", ranking.length > 0);
+  }
+  function communityActionsHTML(c) {
+    if (!c || c.status !== "aprovado" || c.tipo === "grupo" || !c.user_id || (currentUser && currentUser.id === c.user_id)) return "";
+    return '<div class="w-full grid grid-cols-2 gap-2 mt-3">' +
+      '<button type="button" data-action="friend-profile" data-id="'+esc(c.id)+'" class="px-3 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 text-xs font-extrabold hover:bg-emerald-100"><i class="fas fa-user-plus mr-1"></i>Adicionar amigo</button>' +
+      '<button type="button" data-action="chat-profile" data-id="'+esc(c.id)+'" class="px-3 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold hover:bg-emerald-700"><i class="fas fa-comment-dots mr-1"></i>Chamar no chat</button>' +
+      '</div>';
+  }
   function cardHTML(c, opts) {
     opts = opts || {};
     var hex = catHex(c.categoria);
@@ -684,6 +1180,9 @@
         (c.categoria === "Conteúdo +18" ? '<span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-red-600 text-white shadow">🔞 +18</span>' : '') +
         '</div>' +
         tagsHTML(c) +
+        socialLinksHTML(c) +
+        (c.tipo !== "grupo" && c.status === "aprovado" ? engagementHTML(c) : '') +
+        communityActionsHTML(c) +
         '<div class="flex gap-2 w-full mt-4">' +
           '<button data-action="whats" data-id="' + esc(c.id) + '" class="flex-1 py-2.5 btn-wa rounded-full text-white text-sm font-semibold flex items-center justify-center gap-1.5"><i class="fab fa-whatsapp"></i> ' + (c.tipo === "grupo" ? "Entrar" : "WhatsApp") + '</button>' +
           '<button data-action="copy" data-id="' + esc(c.id) + '" title="Copiar número/link" class="px-3 py-2.5 bg-gray-50 hover:bg-gray-100 border border-gray-200 text-gray-700 rounded-full transition"><i class="fas fa-copy text-sm"></i></button>' +
@@ -694,6 +1193,9 @@
     '</div>';
   }
 
+  function adminSpotlightCardHTML(c) {
+    return '<article class="admin-spotlight-item"><span class="admin-spotlight-ribbon"><i class="fas fa-star"></i> PERFIL ADMIN</span>' + cardHTML(c, { preview: true }) + '</article>';
+  }
   var previewTab = "contatos";
   var previewContatos = [];
   var prevCatFilter = "Todas";
@@ -728,9 +1230,14 @@
   function renderPreview() {
     renderPreviewTabs();
     renderPrevCats();
+    var destaquesAdmin = previewContatos.filter(function (c) { return c.status === "aprovado" && c.tipo !== "grupo" && c.destaque_admin === true; });
+    var spotlightVisivel = previewTab === "contatos" && destaquesAdmin.length > 0;
+    $("adminSpotlightSection").classList.toggle("hidden", !spotlightVisivel);
+    $("adminSpotlightGrid").innerHTML = spotlightVisivel ? destaquesAdmin.map(adminSpotlightCardHTML).join("") : "";
     var q = prevSearch.trim().toLowerCase();
     var list = previewContatos.filter(function (c) {
       if (!isGruposTab(c)) return false;
+      if (previewTab === "contatos" && c.tipo !== "grupo" && c.destaque_admin === true) return false;
       if (prevSoMais18 && c.categoria !== "Conteúdo +18") return false;
       if (prevCatFilter !== "Todas" && c.categoria !== prevCatFilter) return false;
       if (prevTagFilter && !temTag(c, prevTagFilter)) return false;
@@ -739,17 +1246,70 @@
     });
     function isGruposTab(c) { return previewTab === "grupos" ? c.tipo === "grupo" : c.tipo !== "grupo"; }
     $("previewGrid").innerHTML = list.map(function (c) { return cardHTML(c, { preview: true }); }).join("");
+    renderWeeklyRanking();
     var rc = $("prevResultCount");
     if (rc) {
       if (list.length > 0) { rc.textContent = list.length + (list.length === 1 ? " resultado" : " resultados"); rc.classList.remove("hidden"); }
       else rc.classList.add("hidden");
     }
     var empty = $("previewEmpty");
-    if (list.length === 0) {
+    if (list.length === 0 && !spotlightVisivel) {
       empty.classList.remove("hidden");
       var temFiltro = prevCatFilter !== "Todas" || prevSoMais18 || !!q;
       $("previewEmptyText").textContent = temFiltro ? "Nenhum perfil encontrado com esse filtro. Tente limpar a busca." : (previewTab === "grupos" ? "Nenhum grupo divulgado ainda. Cadastre o primeiro!" : "Nenhum contato divulgado ainda. Cadastre o primeiro!");
     } else empty.classList.add("hidden");
+  }
+  async function carregarMetricas(ids) {
+    var unicos = Array.from(new Set((ids || []).map(String)));
+    if (!supabaseClient || !unicos.length) return;
+    var res = await supabaseClient.rpc("get_profile_metrics", { p_contact_ids: unicos, p_visitor_key: obterVisitorKey() });
+    if (res.error) { console.warn("Métricas de perfil indisponíveis. Execute o SQL complementar:", res.error.message); return; }
+    (res.data || []).forEach(function (m) {
+      profileMetrics[String(m.contact_id)] = { likes_count: Number(m.likes_count || 0), views_count: Number(m.views_count || 0), weekly_likes: Number(m.weekly_likes || 0), liked_by_me: !!m.liked_by_me };
+    });
+  }
+  function obterVisitorKey() {
+    var key = "";
+    try { key = localStorage.getItem("tsconnect-visitor-key") || ""; } catch (e) {}
+    if (key) return key;
+    if (window.crypto && typeof window.crypto.randomUUID === "function") key = window.crypto.randomUUID();
+    else key = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16); });
+    try { localStorage.setItem("tsconnect-visitor-key", key); } catch (e) {}
+    return key;
+  }
+  async function registrarVisualizacao(c) {
+    if (!supabaseClient || !c || c.status !== "aprovado" || c.tipo === "grupo") return;
+    if (currentUser && (currentUser.isAdmin || currentUser.id === c.user_id)) return;
+    var res = await supabaseClient.from("profile_views").insert([{ contact_id: c.id, visitor_key: obterVisitorKey() }]);
+    if (res.error) { if (res.error.code !== "23505") console.warn("Não foi possível registrar a visualização:", res.error.message); return; }
+    await carregarMetricas([c.id]);
+    renderPreview(); renderAll();
+    if (selectedId === c.id) atualizarMetricasDetalhe(c);
+  }
+  async function alternarCurtida(c) {
+    if (!c || c.status !== "aprovado" || c.tipo === "grupo") return;
+    if (!supabaseClient) return showToast("Não foi possível conectar ao Supabase para salvar a curtida.", true);
+    if (currentUser && c.user_id === currentUser.id) return showToast("Você não pode curtir seu próprio perfil.", true);
+    var id = String(c.id);
+    if (curtidasEmAndamento[id]) return;
+    if (metricFor(c).liked_by_me) return showToast("Você já curtiu este perfil hoje. Volte amanhã.");
+    curtidasEmAndamento[id] = true;
+    try {
+      var resultado = await supabaseClient.from("profile_daily_likes").insert([{ contact_id: c.id, visitor_key: obterVisitorKey() }]);
+      if (resultado.error) {
+        if (resultado.error.code === "23505") {
+          await carregarMetricas([c.id]); renderPreview(); renderAll();
+          if (selectedId === c.id) atualizarMetricasDetalhe(c);
+          return showToast("Você já curtiu este perfil hoje. Volte amanhã.");
+        }
+        console.warn("Erro ao registrar curtida diária:", resultado.error.message);
+        return showToast("Não foi possível salvar a curtida. Verifique se a migração SQL diária foi executada.", true);
+      }
+      await carregarMetricas([c.id]);
+      renderPreview(); renderAll();
+      if (selectedId === c.id) atualizarMetricasDetalhe(c);
+      showToast("Perfil curtido! Você pode curtir este perfil novamente amanhã.");
+    } finally { delete curtidasEmAndamento[id]; }
   }
   async function carregarPreview() {
     if (!supabaseClient) { previewContatos = []; renderPreview(); return; }
@@ -757,6 +1317,8 @@
     if (res.error) { previewContatos = []; renderPreview(); return; }
     // Pagina inicial: nunca carrega e-mails dos donos (profiles) para visitante/cliente
     previewContatos = (res.data || []).map(function (c) { var copia = Object.assign({}, c); delete copia.email; return copia; });
+    profileMetrics = Object.create(null);
+    await carregarMetricas(previewContatos.filter(function (c) { return c.tipo !== "grupo"; }).map(function (c) { return c.id; }));
     renderPreview();
   }
   $("prevTabContatos").addEventListener("click", function () { previewTab = "contatos"; renderPreview(); });
@@ -804,16 +1366,35 @@
     "Outros":      { tema:"#64748b", tema2:"#475569", claro:"#f1f5f9", escuro:false }
   };
   var TEMA_PADRAO = TEMA_CATEGORIA["Geral"];
+  var modoTemaPreto = false;
+  try { modoTemaPreto = localStorage.getItem("tsconnect-tema-preto") === "1"; } catch (e) {}
+  function atualizarTemaUI() {
+    document.body.classList.toggle("tema-escuro", modoTemaPreto);
+    document.querySelectorAll(".theme-toggle").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", modoTemaPreto ? "true" : "false");
+      btn.title = modoTemaPreto ? "Mudar para tema claro" : "Ativar tema preto";
+      btn.innerHTML = modoTemaPreto ? '<i class="fas fa-sun"></i><span class="hidden sm:inline">Tema claro</span>' : '<i class="fas fa-moon"></i><span class="hidden sm:inline">Tema preto</span>';
+    });
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", modoTemaPreto ? "#050505" : (getComputedStyle(document.documentElement).getPropertyValue("--tema").trim() || "#25d366"));
+  }
   function aplicarTemaCategoria(cat) {
     var t = TEMA_CATEGORIA[cat] || TEMA_PADRAO;
     var root = document.documentElement;
     root.style.setProperty("--tema", t.tema);
     root.style.setProperty("--tema2", t.tema2);
     root.style.setProperty("--tema-claro", t.claro);
-    document.body.classList.toggle("tema-escuro", !!t.escuro);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", t.tema);
+    if (meta) meta.setAttribute("content", modoTemaPreto ? "#050505" : t.tema);
   }
+  document.querySelectorAll(".theme-toggle").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      modoTemaPreto = !modoTemaPreto;
+      try { localStorage.setItem("tsconnect-tema-preto", modoTemaPreto ? "1" : "0"); } catch (e) {}
+      atualizarTemaUI();
+    });
+  });
+  atualizarTemaUI();
   function sincronizarFiltroPerfil() {
     aplicarTemaCategoria(filtroSoMais18 ? "Conteúdo +18" : catFilter);
     var sel = $("perfilFiltro");
@@ -827,12 +1408,14 @@
   function renderTabs() {
     var isGrupos = menuTab === "grupos";
     var isCad = menuTab === "cadastros";
+    var isSocial = menuTab === "social";
     $("tabContatos").className = "flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 sm:px-8 py-3 rounded-t-2xl text-sm sm:text-base font-extrabold transition " + (!isGrupos && !isCad ? "bg-[#25d366] text-white shadow-lg shadow-[#25d366]/25" : "bg-gray-100 text-gray-600 hover:bg-gray-200");
     $("tabGrupos").className = "flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 sm:px-8 py-3 rounded-t-2xl text-sm sm:text-base font-extrabold transition " + (isGrupos ? "bg-violet-600 text-white shadow-lg shadow-violet-500/30" : "bg-gray-100 text-gray-600 hover:bg-gray-200");
+    $("tabSocial").className = "flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 sm:px-8 py-3 rounded-t-2xl text-sm sm:text-base font-extrabold transition " + (isSocial ? "bg-emerald-600 text-white shadow-lg shadow-emerald-500/30" : "bg-gray-100 text-gray-600 hover:bg-gray-200");
     $("tabCadastros").className = (isAdminAtual() ? "flex " : "hidden ") + "flex-1 sm:flex-none items-center justify-center gap-2 px-5 sm:px-8 py-3 rounded-t-2xl text-sm sm:text-base font-extrabold transition " + (isCad ? "bg-gray-900 text-white shadow-lg" : "bg-gray-100 text-gray-600 hover:bg-gray-200");
     $("countContatos").textContent = contatos.filter(function (c) { return c.tipo !== "grupo"; }).length;
     $("countGrupos").textContent = contatos.filter(function (c) { return c.tipo === "grupo"; }).length;
-    $("countCadastros").textContent = contatos.filter(function (c) { return (c.status || "pendente") === "pendente"; }).length;
+    $("countCadastros").textContent = contatos.filter(function (c) { return c.user_id !== currentUser.id && (c.status || "pendente") === "pendente"; }).length;
     $("btnNovoLabel").textContent = isGrupos ? "Adicionar grupo" : "Adicionar contato";
     $("btnNovoContato").style.display = isCad ? "none" : "";
   }
@@ -863,15 +1446,21 @@
     var adm = isAdminAtual();
     $("adminSection").classList.toggle("hidden", !adm);
     if (!adm) return;
-    var pend = contatos.filter(function (c) { return (c.status || "pendente") === "pendente"; });
+    var recebidos = contatos.filter(function (c) { return c.user_id !== currentUser.id; });
+    var proprios = contatos.filter(function (c) { return c.user_id === currentUser.id; });
+    $("adminOwnCount").textContent = proprios.length + (proprios.length === 1 ? " perfil" : " perfis");
+    $("adminOwnGrid").innerHTML = proprios.map(adminCardHTML).join("");
+    $("adminOwnEmpty").classList.toggle("hidden", proprios.length > 0);
+    var pend = recebidos.filter(function (c) { return (c.status || "pendente") === "pendente"; });
     $("statPendentes").textContent = pend.length;
-    $("statAprovados").textContent = contatos.filter(function (c) { return c.status === "aprovado"; }).length;
-    $("statRejeitados").textContent = contatos.filter(function (c) { return c.status === "rejeitado"; }).length;
+    $("statAprovados").textContent = recebidos.filter(function (c) { return c.status === "aprovado"; }).length;
+    $("statRejeitados").textContent = recebidos.filter(function (c) { return c.status === "rejeitado"; }).length;
     document.querySelectorAll(".cad-filter").forEach(function (b) {
       var ativo = b.getAttribute("data-cadfilter") === cadFilter;
       b.className = "cad-filter px-4 py-2 rounded-full text-sm font-bold transition " + (ativo ? "bg-gray-900 text-white shadow" : "bg-white border border-gray-300 text-gray-600 hover:bg-gray-50");
     });
     var lista = contatos.filter(function (c) {
+      if (c.user_id === currentUser.id) return false;
       if (cadFilter === "todos") return true;
       return (c.status || "pendente") === cadFilter;
     });
@@ -883,11 +1472,17 @@
   function renderAll() {
     atualizarAdminUI();
     renderTabs(); renderCats(); renderAdminSection();
+    var emSocial = menuTab === "social";
+    ["dashboardHeading","dashboardStats","inputBusca","btnLimparBusca","perfilFiltro","filtroSoMais18","btnLimparFiltros","catFilters","loadingBox","emptyBox","resultCount","contactGrid"].forEach(function(id){ var el=$(id); if(el) el.style.display=emSocial?"none":""; });
+    $("socialPage").classList.toggle("hidden", !emSocial);
+    $("adminSection").classList.toggle("hidden", emSocial || !isAdminAtual());
+    $("socialUserLayout").classList.toggle("hidden", !emSocial);
+    $("socialAdminReports").classList.toggle("hidden", !(emSocial && isAdminAtual()));
     var emCadastros = isAdminAtual() && menuTab === "cadastros";
-    $("contactGrid").style.display = emCadastros ? "none" : "";
-    $("emptyBox").style.display = emCadastros ? "none" : "";
-    $("resultCount").style.display = emCadastros ? "none" : "";
-    if (isAdminAtual()) { var bs = $("btnNovoContato"); if (bs) bs.style.display = emCadastros ? "none" : ""; }
+    $("contactGrid").style.display = (emCadastros || emSocial) ? "none" : "";
+    $("emptyBox").style.display = (emCadastros || emSocial) ? "none" : "";
+    $("resultCount").style.display = (emCadastros || emSocial) ? "none" : "";
+    if (isAdminAtual()) { var bs = $("btnNovoContato"); if (bs) bs.style.display = (emCadastros || emSocial) ? "none" : ""; }
     $("statTotal").textContent = contatos.length;
     $("statWA").textContent = contatos.filter(function (c) { return c.telefone.replace(/\D/g, "").length >= 10 || /^https?:\/\//i.test(c.telefone); }).length;
     $("statGrupos").textContent = contatos.filter(function (c) { return c.tipo === "grupo"; }).length;
@@ -914,7 +1509,7 @@
       count.innerHTML = list.length + (list.length === 1 ? " item" : " itens") + ' encontrado' + (list.length !== 1 ? "s" : "") + ' em <strong class="text-gray-700">' + (menuTab === "grupos" ? "Grupos" : "Contatos") + '</strong>';
     }
   }
-  function setTab(tab) { menuTab = tab; catFilter = "Todas"; renderAll(); }
+  function setTab(tab) { menuTab = tab; catFilter = "Todas"; renderAll(); if (tab === "social") carregarSocial(); }
 
   function showLanding() { landingPage.classList.remove("hidden"); landingPage.classList.add("flex"); dashboardPage.classList.add("hidden"); dashboardPage.classList.remove("flex"); }
   var cadFilter = "pendente";
@@ -958,6 +1553,7 @@
       else { badge.textContent = "CLIENTE"; badge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200"; $("dashTitle").textContent = "Olá, " + String(currentUser.name || "").split(" ")[0] + " 👋"; }
     }
     atualizarAdminUI();
+    carregarPreview();
     carregarContatos();
   }
 
@@ -1008,10 +1604,15 @@
     portalEsperado = null;
     var mudou = !currentUser || currentUser.id !== usr.id || currentUser.role !== usr.role;
     currentUser = usr;
+    storiesUpdateAuthUI();
+    storiesResumeAfterAuth();
     if (mudou) {
+      socialConversationId = SOCIAL_PUBLIC_ID; socialConversationKind = "public"; socialSelectedReport = null;
+      if (socialRealtime && supabaseClient) { supabaseClient.removeChannel(socialRealtime); socialRealtime = null; }
       if (usr.isAdmin) { menuTab = "cadastros"; cadFilter = "pendente"; }
       else menuTab = "contatos";
       showDashboard();
+      if (pendingProfileAction && !usr.isAdmin) setTimeout(function(){var pending=pendingProfileAction;pendingProfileAction=null;executarAcaoSocialPerfil(pending.kind,pending.userId);},450);
       if (usr.isAdmin) setTimeout(function () { window.scrollTo({ top: 0 }); var a = $("adminSection"); if (a) a.scrollIntoView({ behavior: "smooth", block: "start" }); }, 120);
     }
   }
@@ -1023,8 +1624,9 @@
     authMode = authRole === "admin" ? "login" : (mode || "login"); clearAuthError();
     var login = authMode === "login";
     var admin = authRole === "admin";
-    $("authModalTitle").textContent = admin ? "Área do Admin" : (login ? "Entrar — Cliente" : "Criar conta — Cliente");
-    $("authModalSub").textContent = admin ? "Acesso restrito da administração." : (login ? "Acesse para gerenciar seus contatos." : "Leva menos de 1 minuto.");
+    $("authModalKicker").textContent = admin ? "ACESSO RESTRITO" : (login ? "BEM-VINDO DE VOLTA" : "CRIE SUA CONTA GRATUITA");
+    $("authModalTitle").textContent = admin ? "Área do Admin" : (login ? "Entrar na sua conta" : "Criar sua conta");
+    $("authModalSub").textContent = admin ? "Acesso restrito da administração." : (login ? "Acesse para gerenciar seus contatos e grupos." : "Crie sua conta; depois envie seu pedido de liberação e avaliação pelo WhatsApp.");
     $("authSubmitBtn").innerHTML = admin ? '<i class="fas fa-shield-alt"></i> Entrar como Admin' : (login ? '<i class="fas fa-sign-in-alt"></i> Entrar' : '<i class="fas fa-user-plus"></i> Cadastrar');
     $("authToggleRow").classList.toggle("hidden", admin);
     $("authToggleText").textContent = login ? "Não tem conta?" : "Já tem conta?";
@@ -1042,6 +1644,23 @@
   $("authModal").addEventListener("click", function (e) { if (e.target === $("authModal")) closeModal($("authModal")); });
   $("approvalModalClose").addEventListener("click", function () { closeModal($("approvalModal")); });
   $("approvalModal").addEventListener("click", function (e) { if (e.target === $("approvalModal")) closeModal($("approvalModal")); });
+  function abrirInfo(secao) {
+    var ids = { about:"infoAbout", terms:"infoTerms", privacy:"infoPrivacy", disclaimer:"infoDisclaimer" };
+    var alvo = ids[secao] ? secao : "about";
+    document.querySelectorAll(".info-section").forEach(function (el) { el.classList.toggle("hidden", el.id !== ids[alvo]); });
+    document.querySelectorAll("[data-info-tab]").forEach(function (btn) {
+      var ativo = btn.getAttribute("data-info-tab") === alvo;
+      btn.setAttribute("aria-selected", ativo ? "true" : "false");
+      btn.className = "info-tab px-4 py-2 rounded-full text-sm font-bold transition " + (ativo ? "bg-[#25d366] text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200");
+    });
+    if ($("clientMenu")) $("clientMenu").open = false;
+    openModal($("infoModal"));
+  }
+  document.querySelectorAll("[data-info-tab]").forEach(function (btn) { btn.addEventListener("click", function () { abrirInfo(btn.getAttribute("data-info-tab")); }); });
+  document.querySelectorAll("[data-open-info]").forEach(function (btn) { btn.addEventListener("click", function (e) { e.preventDefault(); abrirInfo(btn.getAttribute("data-open-info")); }); });
+  $("infoModalClose").addEventListener("click", function () { closeModal($("infoModal")); });
+  $("infoModalDone").addEventListener("click", function () { closeModal($("infoModal")); });
+  $("infoModal").addEventListener("click", function (e) { if (e.target === $("infoModal")) closeModal($("infoModal")); });
   $("authToggleMode").addEventListener("click", function () { abrirAuth(authMode === "login" ? "register" : "login", "cliente"); });
 
   $("authForm").addEventListener("submit", async function (e) {
@@ -1085,10 +1704,17 @@
     }
   });
 
+  $("btnVoltarPerfis").addEventListener("click", function () {
+    showLanding();
+    carregarPreview();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
   $("btnLogout").addEventListener("click", async function () {
+    if(socialRealtime){supabaseClient.removeChannel(socialRealtime);socialRealtime=null;}
     if (supabaseClient) await supabaseClient.auth.signOut();
     currentUser = null; portalEsperado = null; donosMap = {}; contatos = []; menuTab = "contatos"; cadFilter = "pendente"; catFilter = "Todas"; search = ""; $("inputBusca").value = "";
-    showLanding(); showToast("Desconectado.");
+    carregarPreview(); showLanding(); showToast("Desconectado.");
   });
 
   $("tabCadastros").addEventListener("click", function () { if (isAdminAtual()) setTab("cadastros"); });
@@ -1098,7 +1724,7 @@
   $("btnAprovarTodos").addEventListener("click", async function () {
     if (!isAdminAtual() || !supabaseClient) return;
     var btn = $("btnAprovarTodos"); btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Aprovando...';
-    var res = await supabaseClient.from("contatos").update({ status: "aprovado" }).eq("status", "pendente");
+    var res = await supabaseClient.from("contatos").update({ status: "aprovado" }).eq("status", "pendente").neq("user_id", currentUser.id);
     btn.disabled = false; btn.innerHTML = '<i class="fas fa-check-double"></i> Aprovar todos pendentes';
     if (res.error) return showToast("Erro ao aprovar: " + res.error.message, true);
     showToast("Pendentes aprovados! 🎉");
@@ -1157,6 +1783,7 @@
   function abrirModalNovo(tipoPadrao) {
     $("editId").value = ""; editOwnerId = currentUser ? currentUser.id : null; $("contatoModalTitle").textContent = tipoPadrao === "grupo" ? "Novo grupo" : "Novo contato";
     $("inputNome").value = ""; $("inputTelefone").value = ""; $("inputIdade").value = ""; $("inputDescricao").value = "";
+    $("inputInstagram").value = ""; $("inputTikTok").value = "";
     $("inputCategoria").value = "Geral";
     limparTagsForm();
     limparFotoTemp(); atualizarPreview();
@@ -1168,6 +1795,7 @@
     $("editId").value = c.id; editOwnerId = c.user_id || (currentUser ? currentUser.id : null); $("contatoModalTitle").textContent = "Editar contato";
     $("inputNome").value = c.nome || ""; $("inputTelefone").value = c.telefone || "";
     $("inputIdade").value = c.idade || ""; $("inputDescricao").value = c.descricao || "";
+    $("inputInstagram").value = c.instagram_url || ""; $("inputTikTok").value = c.tiktok_username || "";
     $("inputCategoria").value = c.categoria || "Geral";
     formTags = tagsDoContato(c); $("inputTag").value = ""; renderTagChips();
     limparFotoTemp(); fotoAtualURL = c.foto_url || null; fotoPreviewURL = fotoAtualURL; atualizarPreview();
@@ -1212,19 +1840,28 @@
     if (!currentUser) return showToast("Faça login primeiro.", true);
     if (!supabaseClient) return showToast("Supabase não configurado.", true);
     var nome = $("inputNome").value.trim(), telefone = $("inputTelefone").value.trim();
+    var instagramRaw = $("inputInstagram").value.trim(), tiktokRaw = $("inputTikTok").value.trim();
+    var instagramUrl = normalizarInstagram(instagramRaw), tiktokUsername = normalizarTikTok(tiktokRaw);
     if (!nome || !telefone) return showToast("Preencha nome e telefone/link.", true);
     if (formTipo === "contato" && telefone.replace(/\D/g, "").length < 10) return showToast("Informe um número válido com DDD.", true);
+    if (instagramRaw && !instagramUrl) return showToast("Informe um link válido do Instagram (instagram.com/seuusuario).", true);
+    if (tiktokRaw && !tiktokUsername) return showToast("Informe um @ de TikTok válido ou cole o link do perfil.", true);
     var btn = $("contatoSubmit"); btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Salvando...';
     try {
       var fotoUrl = fotoAtualURL;
       if (fotoFile) fotoUrl = await uploadFoto(fotoFile);
       else if (!fotoPreviewURL) fotoUrl = null;
       if ($("inputTag").value.trim()) { adicionarTag($("inputTag").value); $("inputTag").value = ""; }
+      var contatoExistente = contatos.filter(function (x) { return x.id === $("editId").value; })[0] || null;
+      var donoDoPerfil = editOwnerId || currentUser.id;
+      var destaqueAdmin = !!(currentUser.isAdmin && donoDoPerfil === currentUser.id && formTipo !== "grupo");
       var payload = {
-        user_id: editOwnerId || currentUser.id, nome: nome, telefone: telefone, tipo: formTipo, tags: formTags.slice(),
-        status: currentUser.isAdmin ? (contatos.filter(function (x) { return x.id === $("editId").value; })[0] || {}).status || 'pendente' : 'pendente',
+        user_id: donoDoPerfil, nome: nome, telefone: telefone, tipo: formTipo, tags: formTags.slice(),
+        status: currentUser.isAdmin ? (contatoExistente ? (contatoExistente.status || 'pendente') : 'aprovado') : 'pendente',
         categoria: $("inputCategoria").value, descricao: $("inputDescricao").value.trim() || null,
-        idade: $("inputIdade").value.trim() || null, foto_url: fotoUrl
+        idade: $("inputIdade").value.trim() || null, foto_url: fotoUrl,
+        instagram_url: instagramUrl || null, tiktok_username: tiktokUsername || null,
+        destaque_admin: destaqueAdmin
       };
       var editId = $("editId").value;
       if (editId) {
@@ -1318,6 +1955,9 @@
     openModal($("perfilModal"));
   }
   $("btnPainelCliente").addEventListener("click", abrirMeuPerfil);
+  $("clientMenuProfile").addEventListener("click", function () { $("clientMenu").open = false; abrirMeuPerfil(); });
+  $("clientMenuContacts").addEventListener("click", function () { $("clientMenu").open = false; setTab("contatos"); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  $("clientMenuGroups").addEventListener("click", function () { $("clientMenu").open = false; setTab("grupos"); window.scrollTo({ top: 0, behavior: "smooth" }); });
   $("perfilFotoInput").addEventListener("change", async function (e) {
     var file = e.target.files[0];
     if (!file || !currentUser || !supabaseClient) return;
@@ -1424,11 +2064,15 @@
       (c.status === 'pendente' ? '<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-700">⏳ Pendente</span>' : '') +
       (c.status === 'rejeitado' ? '<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-red-100 border border-red-300 text-red-600">Rejeitado</span>' : '') +
       (c.status === 'aprovado' ? '<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-700">Aprovado</span>' : '');
+    $("detailCommunityActions").innerHTML = communityActionsHTML(c);
+    $("detailSocialLinks").innerHTML = socialLinksHTML(c);
+    $("detailSocialLinks").classList.toggle("hidden", !c.instagram_url && !c.tiktok_username);
     var desc = $("detailDescricao");
     if (c.descricao) { desc.textContent = c.descricao; desc.className = "text-sm text-gray-600 mt-4 leading-relaxed bg-gray-50 border border-gray-200 rounded-2xl px-4 py-3 w-full"; }
     else { desc.textContent = "Sem descrição cadastrada."; desc.className = "text-sm text-gray-400 mt-4 italic"; }
     var data = c.created_at ? new Date(c.created_at).toLocaleDateString("pt-BR") : "";
     $("detailData").textContent = data ? "Cadastrado em " + data : "";
+    atualizarMetricasDetalhe(c);
     var vimEl = $("detailVimPelaTS");
     if (vimEl) { vimEl.textContent = textoVimPelaTS(nomeDaPessoa(c)); vimEl.classList.remove("hidden"); }
     $("detailWhatsLabel").textContent = c.tipo === "grupo" ? "Entrar no grupo" : "Chamar no WhatsApp";
@@ -1446,6 +2090,7 @@
     $("detailAdminReview").classList.toggle("hidden", !showReview);
     $("detailAdminReview").classList.toggle("grid", showReview);
     openModal($("detailModal"));
+    registrarVisualizacao(c);
   }
   $("detailClose").addEventListener("click", function () { closeModal($("detailModal")); });
   $("detailModal").addEventListener("click", function (e) { if (e.target === $("detailModal")) closeModal($("detailModal")); });
@@ -1501,6 +2146,9 @@
     var c = findContact(btn.getAttribute("data-id"));
     if (!c) return;
     var action = btn.getAttribute("data-action");
+    if (action === "like") { alternarCurtida(c); return; }
+    if (action === "friend-profile") { executarAcaoSocialPerfil("friend", c.user_id); return; }
+    if (action === "chat-profile") { executarAcaoSocialPerfil("chat", c.user_id); return; }
     if (action === "tag") {
       var tagClicada = btn.getAttribute("data-tag") || "";
       if (currentUser) { tagFilter = tagClicada; sincronizarFiltroPerfil(); renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); }
@@ -1517,8 +2165,381 @@
     else if (action === "reject") mudarStatus('rejeitado', c.id);
   });
 
+  function storyAvatarHTML(story, large) {
+    var cls=large?"w-12 h-12":"w-10 h-10";
+    return '<span class="story-ring inline-flex '+cls+' shrink-0">'+(story.author_avatar_url?'<img src="'+esc(story.author_avatar_url)+'" class="w-full h-full rounded-full object-cover border-2 border-white" alt="" />':'<span class="w-full h-full rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-black border-2 border-white">'+esc(initials(story.author_name||"?"))+'</span>')+'</span>';
+  }
+  function storyRemaining(story) {
+    var ms=Math.max(0,new Date(story.expires_at).getTime()-Date.now()),h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000);
+    return h>0?h+"h "+m+"m":m+" min";
+  }
+  function storiesUpdateAuthUI() {
+    var logged=!!currentUser;
+    if($("storiesComposer"))$("storiesComposer").classList.toggle("hidden",!logged);
+    if($("storyLoginPublish"))$("storyLoginPublish").classList.toggle("hidden",logged);
+    if($("storyCommentForm"))$("storyCommentForm").classList.toggle("hidden",!logged);
+    if($("storyCommentLogin"))$("storyCommentLogin").classList.toggle("hidden",logged);
+  }
+  function storyCardHTML(story, compact) {
+    var media=story.media_url?'<img src="'+esc(story.media_url)+'" class="w-full h-24 object-cover rounded-xl mb-2" alt="Prévia do Story" loading="lazy" />':'<span class="story-thumb w-full h-24 rounded-xl mb-2 flex items-center justify-center"><i class="fas fa-quote-left text-2xl opacity-70"></i></span>';
+    return '<button type="button" data-story-open="'+esc(story.id)+'" class="story-list-card text-left rounded-2xl border border-gray-200 bg-white p-2.5 overflow-hidden">'+media+'<span class="flex items-center gap-2">'+storyAvatarHTML(story,false)+'<span class="min-w-0"><strong class="block text-xs truncate">'+esc(story.author_name)+'</strong><small class="block text-[10px] text-gray-500">'+esc(storyRemaining(story))+' restante</small></span></span>'+(compact?'':'<span class="block text-[11px] text-gray-600 mt-2 line-clamp-2">'+esc(story.content||'Story')+'</span>')+'</button>';
+  }
+  async function storiesLoad(showErrors) {
+    if(!supabaseClient){if(showErrors)showToast("Stories precisam da conexão Supabase.",true);return;}
+    var r=await supabaseClient.from("social_stories").select("id,user_id,author_name,author_avatar_url,media_type,media_url,media_path,content,created_at,expires_at").gt("expires_at",new Date().toISOString()).order("created_at",{ascending:false}).limit(100);
+    if(r.error){if(showErrors)showToast("Não foi possível carregar Stories. Execute a migração SQL.",true);return;}
+    activeStories=r.data||[];
+    $("publicStoriesList").innerHTML=activeStories.slice(0,6).map(function(x){return storyCardHTML(x,true);}).join("");
+    $("publicStoriesEmpty").classList.toggle("hidden",activeStories.length>0);
+    $("storiesModalList").innerHTML=activeStories.map(function(x){return storyCardHTML(x,false);}).join("");
+    $("storiesModalEmpty").classList.toggle("hidden",activeStories.length>0);
+    if(activeStoryId && !activeStories.some(function(x){return x.id===activeStoryId;}))activeStoryId=null;
+    if(!activeStoryId && activeStories.length)activeStoryId=activeStories[0].id;
+    if(activeStoryId)storySelect(activeStoryId);else storyClearViewer();
+  }
+  function storyClearViewer(){
+    $("storyViewer").innerHTML='<i class="fas fa-circle-play text-4xl text-fuchsia-300"></i><p class="text-sm text-gray-500 mt-3">Escolha um Story para assistir.</p>';
+    $("storyComments").innerHTML='<p class="text-xs text-gray-400">Os comentários aparecerão aqui.</p>';$("storyCommentCount").textContent="0";
+    if($("storyCommentForm"))$("storyCommentForm").classList.add("hidden");if($("storyCommentLogin"))$("storyCommentLogin").classList.add("hidden");
+  }
+  async function storySelect(id){
+    var story=activeStories.find(function(x){return x.id===id;});if(!story)return;
+    activeStoryId=id;storiesUpdateAuthUI();
+    var media=story.media_type==="video"?'<video src="'+esc(story.media_url)+'" class="story-viewer-media" controls autoplay muted playsinline></video>':(story.media_type==="image"?'<img src="'+esc(story.media_url)+'" class="story-viewer-media" alt="Story de '+esc(story.author_name)+'" />':'<div class="story-thumb w-full min-h-[240px] rounded-2xl flex items-center justify-center p-8"><p class="text-2xl sm:text-4xl font-black whitespace-pre-wrap">'+esc(story.content)+'</p></div>');
+    var caption=story.media_type==="text"?"":(story.content?'<p class="text-sm text-gray-700 mt-3 whitespace-pre-wrap">'+esc(story.content)+'</p>':"");
+    var own=!!(currentUser&&currentUser.id===story.user_id)?'<button type="button" data-story-delete="'+esc(story.id)+'" class="text-xs font-bold text-red-600 hover:underline"><i class="fas fa-trash mr-1"></i>Excluir Story</button>':"";
+    $("storyViewer").className="rounded-2xl border border-gray-200 bg-white p-3 sm:p-4 flex flex-col items-stretch text-left";
+    $("storyViewer").innerHTML='<div class="flex items-center gap-3 mb-3">'+storyAvatarHTML(story,true)+'<div class="flex-1 min-w-0"><strong class="block truncate">'+esc(story.author_name)+'</strong><span class="text-[11px] text-gray-500">'+new Date(story.created_at).toLocaleString("pt-BR")+' · expira em '+esc(storyRemaining(story))+'</span><span id="storyViewCount" class="inline-flex items-center gap-1 mt-1 text-[11px] font-bold text-fuchsia-700"><i class="fas fa-eye"></i> Carregando visualizações...</span></div>'+own+'</div>'+media+caption;
+    document.querySelectorAll("[data-story-open]").forEach(function(b){b.classList.toggle("ring-2",b.getAttribute("data-story-open")===id);b.classList.toggle("ring-fuchsia-500",b.getAttribute("data-story-open")===id);});
+    $("storyCommentForm").classList.toggle("hidden",!currentUser);$("storyCommentLogin").classList.toggle("hidden",!!currentUser);
+    await Promise.all([storyLoadComments(id),storyTrackAndCount(id)]);
+  }
+  function storyVisitorKey(){
+    var key="ts_story_visitor_key";
+    try{var value=localStorage.getItem(key);if(!value){value=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"v-"+Date.now()+"-"+Math.random().toString(36).slice(2);localStorage.setItem(key,value);}return value;}
+    catch(e){return "v-"+Date.now()+"-"+Math.random().toString(36).slice(2);}
+  }
+  async function storyTrackAndCount(id){
+    var target=$("storyViewCount");if(!target)return;
+    target.innerHTML='<i class="fas fa-eye"></i> Visualizações: ...';
+    var recorded=await supabaseClient.rpc("social_record_story_view",{p_story_id:id,p_visitor_key:storyVisitorKey()});
+    if(recorded.error){target.innerHTML='<i class="fas fa-eye"></i> Visualizações indisponíveis';return;}
+    var count=await supabaseClient.rpc("social_get_story_view_count",{p_story_id:id});
+    if(count.error){target.innerHTML='<i class="fas fa-eye"></i> Visualizações indisponíveis';return;}
+    var n=Number(count.data||0);target.innerHTML='<i class="fas fa-eye"></i> '+n+' '+(n===1?"visualização":"visualizações");
+  }
+  async function storyLoadComments(id){
+    if(!id)return;
+    var r=await supabaseClient.from("social_story_comments").select("id,user_id,commenter_name,commenter_avatar_url,body,created_at").eq("story_id",id).order("created_at",{ascending:true}).limit(100);
+    if(r.error){$("storyComments").innerHTML='<p class="text-xs text-gray-500">Não foi possível carregar comentários.</p>';return;}
+    var rows=r.data||[];$("storyCommentCount").textContent=rows.length+(rows.length===1?" comentário":" comentários");
+    $("storyComments").innerHTML=rows.length?rows.map(function(c){return '<div class="flex items-start gap-2 rounded-xl bg-gray-50 border border-gray-100 p-2"><span class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-[9px] font-black overflow-hidden shrink-0">'+(c.commenter_avatar_url?'<img src="'+esc(c.commenter_avatar_url)+'" class="w-full h-full object-cover" alt="" />':esc(initials(c.commenter_name)))+'</span><div class="min-w-0 flex-1"><div class="flex items-center justify-between gap-2"><strong class="text-[11px]">'+esc(c.commenter_name)+'</strong><span class="flex items-center gap-2"><time class="text-[9px] text-gray-400">'+new Date(c.created_at).toLocaleString("pt-BR",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"})+'</time>'+(currentUser&&c.user_id!==currentUser.id?'<button type="button" data-story-chat="'+esc(c.user_id)+'" class="text-[10px] font-bold text-emerald-700 hover:underline">Conversar</button>':'')+'</span></div><p class="text-xs text-gray-700 whitespace-pre-wrap">'+esc(c.body)+'</p></div></div>';}).join(""):'<p class="text-xs text-gray-400">Ainda não há comentários. Seja o primeiro!</p>';
+    $("storyComments").scrollTop=$("storyComments").scrollHeight;
+  }
+  function storiesResumeAfterAuth(){
+    if(!currentUser||!pendingStoryAuth)return;
+    var target=pendingStoryAuth;pendingStoryAuth=null;
+    setTimeout(function(){storyOpen();setTimeout(function(){if(target!=="__compose__")storySelect(target);else $("storyContent").focus();},350);},250);
+  }
+  function storyOpen(){
+    $("storiesModal").classList.remove("hidden");$("storiesModal").classList.add("flex");storiesUpdateAuthUI();storiesLoad(true);
+    if(storyRealtime)supabaseClient.removeChannel(storyRealtime);
+    if(supabaseClient)storyRealtime=supabaseClient.channel("ts-stories-live").on("postgres_changes",{event:"INSERT",schema:"public",table:"social_stories"},function(){storiesLoad(false);}).on("postgres_changes",{event:"INSERT",schema:"public",table:"social_story_comments"},function(p){if(p.new&&p.new.story_id===activeStoryId)storyLoadComments(activeStoryId);}).subscribe();
+  }
+  function storyClose(){
+    $("storiesModal").classList.add("hidden");$("storiesModal").classList.remove("flex");
+    if(storyRealtime&&supabaseClient){supabaseClient.removeChannel(storyRealtime);storyRealtime=null;}
+  }
+  async function storyPublish(e){
+    e.preventDefault();if(!currentUser)return abrirAuth("login","cliente");
+    var body=$("storyContent").value.trim(),file=$("storyMediaInput").files[0]||null;
+    if(!body&&!file)return showToast("Escreva algo ou selecione uma foto/vídeo.",true);
+    if(body.length>500)return showToast("O texto do Story pode ter até 500 caracteres.",true);
+    var mediaType="text",mediaUrl=null,mediaPath=null,btn=$("storyPublishButton");
+    if(file){
+      var allowed=["image/jpeg","image/png","image/webp","image/gif","video/mp4","video/webm","video/quicktime"];
+      if(allowed.indexOf(file.type)<0)return showToast("Formato não aceito. Use foto ou vídeo compatível.",true);
+      if(file.size>20*1024*1024)return showToast("O arquivo pode ter no máximo 20 MB.",true);
+      mediaType=file.type.indexOf("video/")===0?"video":"image";
+    }
+    btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin mr-2"></i>Publicando...';
+    try{
+      if(file){var ext=(file.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"");mediaPath=currentUser.id+"/"+Date.now()+"."+ext;
+        var up=await supabaseClient.storage.from("social-story-media").upload(mediaPath,file,{cacheControl:"3600",upsert:false,contentType:file.type});if(up.error)throw up.error;
+        mediaUrl=supabaseClient.storage.from("social-story-media").getPublicUrl(mediaPath).data.publicUrl;
+      }
+      var row={user_id:currentUser.id,author_name:currentUser.name||currentUser.email.split("@")[0],author_avatar_url:currentUser.avatarUrl||null,media_type:mediaType,media_url:mediaUrl,media_path:mediaPath,content:body};
+      var saved=await supabaseClient.from("social_stories").insert(row);
+      if(saved.error){if(mediaPath)await supabaseClient.storage.from("social-story-media").remove([mediaPath]);throw saved.error;}
+      $("storyContent").value="";$("storyMediaInput").value="";showToast("Story publicado! Ele ficará visível por 24 horas.");await storiesLoad(false);
+    }catch(err){showToast("Não foi possível publicar: "+(err.message||err),true);}
+    finally{btn.disabled=false;btn.innerHTML='<i class="fas fa-paper-plane mr-2"></i>Publicar por 24 horas';}
+  }
+  async function storyDelete(id){
+    var story=activeStories.find(function(x){return x.id===id;});if(!story||!currentUser||story.user_id!==currentUser.id)return;
+    if(!window.confirm("Excluir este Story agora?"))return;
+    var del=await supabaseClient.from("social_stories").delete().eq("id",id);
+    if(del.error)return showToast("Não foi possível excluir: "+del.error.message,true);
+    if(story.media_path)await supabaseClient.storage.from("social-story-media").remove([story.media_path]);
+    activeStoryId=null;showToast("Story excluído.");await storiesLoad(false);
+  }
+  async function storySubmitComment(e){
+    e.preventDefault();if(!currentUser){abrirAuth("login","cliente");return;}
+    if(!activeStoryId)return showToast("Escolha um Story antes de comentar.",true);
+    var body=$("storyCommentInput").value.trim();if(!body)return;
+    var res=await supabaseClient.from("social_story_comments").insert({story_id:activeStoryId,user_id:currentUser.id,commenter_name:currentUser.name||currentUser.email.split("@")[0],commenter_avatar_url:currentUser.avatarUrl||null,body:body});
+    if(res.error)return showToast("Comentário não enviado: "+res.error.message,true);
+    $("storyCommentInput").value="";await storyLoadComments(activeStoryId);
+  }
+  $("btnStoriesLanding").addEventListener("click",storyOpen);
+  $("btnHeroStories").addEventListener("click",storyOpen);
+  $("btnAllStories").addEventListener("click",storyOpen);
+  $("clientMenuStories").addEventListener("click",function(){$("clientMenu").open=false;storyOpen();});
+  $("storiesClose").addEventListener("click",storyClose);
+  $("storiesModal").addEventListener("click",function(e){if(e.target===$("storiesModal"))storyClose();});
+  $("storiesRefresh").addEventListener("click",function(){storiesLoad(true);});
+  $("storyCreateForm").addEventListener("submit",storyPublish);
+  $("storyCommentForm").addEventListener("submit",storySubmitComment);
+  $("storyLoginPublishButton").addEventListener("click",function(){pendingStoryAuth="__compose__";storyClose();abrirAuth("login","cliente");});
+  $("storyCommentLoginButton").addEventListener("click",function(){pendingStoryAuth=activeStoryId;storyClose();abrirAuth("login","cliente");});
+  $("storiesModalList").addEventListener("click",function(e){var b=e.target.closest("[data-story-open]");if(b)storySelect(b.getAttribute("data-story-open"));});
+  $("publicStoriesList").addEventListener("click",function(e){var b=e.target.closest("[data-story-open]");if(b){storyOpen();storySelect(b.getAttribute("data-story-open"));}});
+  $("storyViewer").addEventListener("click",function(e){var b=e.target.closest("[data-story-delete]");if(b)storyDelete(b.getAttribute("data-story-delete"));});
+  $("storyComments").addEventListener("click",async function(e){
+    var b=e.target.closest("[data-story-chat]");if(!b)return;
+    if(!currentUser){pendingStoryAuth=activeStoryId;storyClose();abrirAuth("login","cliente");return;}
+    var other=b.getAttribute("data-story-chat"),friend=socialFriendship(other);
+    if(!friend||friend.status!=="accepted"){
+      if(!friend){var req=await supabaseClient.from("social_friendships").insert({requester_id:currentUser.id,addressee_id:other,status:"pending"});if(req.error&&req.error.code!=="23505")return showToast("Não foi possível enviar pedido: "+req.error.message,true);}
+      return showToast("Para conversar, envie/aceite primeiro o pedido de amizade na Comunidade.");
+    }
+    storyClose();setTab("social");await carregarSocial();await socialOpenDM(other);
+  });
+  var storyPreviewObjectUrl=null;
+  $("storyMediaInput").addEventListener("change",function(){
+    var f=this.files[0],box=$("storyUploadPreview"),media=$("storyUploadPreviewMedia");
+    $("storyMediaHint").textContent=f?f.name+" · "+(f.size/1024/1024).toFixed(1)+" MB":"Você pode publicar só texto ou anexar uma foto/vídeo de até 20 MB.";
+    if(storyPreviewObjectUrl){URL.revokeObjectURL(storyPreviewObjectUrl);storyPreviewObjectUrl=null;}
+    if(!f){box.classList.add("hidden");media.innerHTML="";return;}
+    if(!f.type.startsWith("image/")&&!f.type.startsWith("video/")){box.classList.add("hidden");media.innerHTML="";return;}
+    storyPreviewObjectUrl=URL.createObjectURL(f);
+    media.innerHTML=f.type.startsWith("video/")?'<video src="'+esc(storyPreviewObjectUrl)+'" class="w-full max-h-60 rounded-lg object-contain bg-black" controls muted playsinline></video>':'<img src="'+esc(storyPreviewObjectUrl)+'" alt="Prévia da mídia do Story" class="w-full max-h-60 rounded-lg object-contain" />';
+    box.classList.remove("hidden");
+  });
+
+  function socialAvatarHTML(person, size) {
+    var cls = size || "social-avatar";
+    return '<span class="' + cls + '">' + (person && person.avatar_url ? '<img src="' + esc(person.avatar_url) + '" class="w-full h-full object-cover" alt="" />' : esc(initials((person && person.display_name) || "?"))) + '</span>';
+  }
+  function socialPerson(id) { return socialPeopleById[id] || { id:id, display_name:"Usuário", avatar_url:null }; }
+  function socialBlocked(id) { return socialBlocks.some(function (b) { return b.blocker_id === id && b.blocked_id === currentUser.id; }); }
+  function socialIBlocked(id) { return socialBlocks.some(function (b) { return b.blocker_id === currentUser.id && b.blocked_id === id; }); }
+  function socialFriendship(id) { return socialFriendships.find(function (f) { return f.requester_id === id && f.addressee_id === currentUser.id || f.requester_id === currentUser.id && f.addressee_id === id; }); }
+  function socialRenderPeople() {
+    var q = ($("socialPeopleSearch").value || "").trim().toLowerCase();
+    var list = socialPeople.filter(function(p){ return p.id !== currentUser.id && !socialIBlocked(p.id) && !socialBlocked(p.id) && (!q || p.display_name.toLowerCase().includes(q)); });
+    $("socialPeopleCount").textContent = list.length + (list.length === 1 ? " pessoa" : " pessoas");
+    $("socialPeopleList").innerHTML = list.map(function(p){
+      var f=socialFriendship(p.id), state=f ? (f.status === "accepted" ? "Amigos" : (f.requester_id === currentUser.id ? "Pedido enviado" : "Pedido recebido")) : "Adicionar";
+      var action = currentUser.isAdmin ? '<button data-social="dm" data-user="'+esc(p.id)+'" class="px-3 py-2 rounded-full bg-sky-600 text-white text-xs font-bold"><i class="fas fa-comment-dots mr-1"></i>PV privado</button>' : (f ? (f.status === "accepted" ? '<button data-social="dm" data-user="'+esc(p.id)+'" class="px-3 py-2 rounded-full bg-emerald-600 text-white text-xs font-bold"><i class="fas fa-comment mr-1"></i>Chat</button>' : '<span class="text-xs font-bold text-gray-500">'+esc(state)+'</span>') : '<button data-social="friend" data-user="'+esc(p.id)+'" class="px-3 py-2 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold"><i class="fas fa-user-plus mr-1"></i>Adicionar</button>');
+      return '<div class="social-person">'+socialAvatarHTML(p)+'<div class="flex-1 min-w-0"><strong class="block truncate">'+esc(p.display_name)+'</strong><span class="text-xs text-gray-500">'+esc(state)+'</span></div>'+action+'<button data-social="block" data-user="'+esc(p.id)+'" title="Bloquear" class="w-9 h-9 rounded-full text-gray-500 hover:bg-red-50 hover:text-red-600"><i class="fas fa-ban"></i></button></div>';
+    }).join("");
+    $("socialPeopleEmpty").classList.toggle("hidden", list.length > 0);
+  }
+  function socialRenderLists() {
+    var inbound=socialFriendships.filter(function(f){return f.status==="pending" && f.addressee_id===currentUser.id;});
+    $("socialRequestsList").innerHTML=inbound.map(function(f){var p=socialPerson(f.requester_id);return '<div class="social-person">'+socialAvatarHTML(p)+'<strong class="flex-1 truncate">'+esc(p.display_name)+'</strong><button data-social="accept" data-id="'+esc(f.id)+'" class="px-3 py-2 rounded-full bg-emerald-600 text-white text-xs font-bold">Aceitar</button><button data-social="decline" data-id="'+esc(f.id)+'" class="px-3 py-2 rounded-full bg-gray-100 text-gray-600 text-xs font-bold">Recusar</button></div>';}).join("");
+    $("socialRequestsEmpty").classList.toggle("hidden",inbound.length>0);
+    var friends=socialFriendships.filter(function(f){return f.status==="accepted";}).map(function(f){return f.requester_id===currentUser.id?f.addressee_id:f.requester_id;}).filter(function(id){return !socialIBlocked(id)&&!socialBlocked(id);});
+    $("socialFriendsList").innerHTML=friends.map(function(id){var p=socialPerson(id);return '<div class="social-person">'+socialAvatarHTML(p)+'<strong class="flex-1 truncate">'+esc(p.display_name)+'</strong><button data-social="dm" data-user="'+esc(id)+'" class="px-3 py-2 rounded-full bg-emerald-600 text-white text-xs font-bold"><i class="fas fa-comment mr-1"></i>Conversar</button><button data-social="block" data-user="'+esc(id)+'" title="Bloquear" class="w-9 h-9 rounded-full text-gray-500 hover:bg-red-50 hover:text-red-600"><i class="fas fa-ban"></i></button></div>';}).join("");
+    $("socialFriendsEmpty").classList.toggle("hidden",friends.length>0);
+    var blocked=socialBlocks.filter(function(b){return b.blocker_id===currentUser.id;});
+    $("socialBlocksList").innerHTML=blocked.map(function(b){var p=socialPerson(b.blocked_id);return '<div class="social-person">'+socialAvatarHTML(p)+'<strong class="flex-1 truncate">'+esc(p.display_name)+'</strong><button data-social="unblock" data-user="'+esc(p.id)+'" class="px-3 py-2 rounded-full bg-gray-100 text-gray-700 text-xs font-bold">Desbloquear</button></div>';}).join("");
+    $("socialBlocksEmpty").classList.toggle("hidden",blocked.length>0);
+    socialRenderPeople();
+  }
+  async function socialLoadMessages() {
+    if (!currentUser || !socialConversationId) return;
+    var res=await supabaseClient.rpc("social_list_messages",{p_conversation_id:socialConversationId});
+    if(res.error){showToast("Não foi possível carregar as mensagens. Execute a migração SQL.",true);return;}
+    var rows=res.data||[];
+    $("socialMessages").innerHTML=rows.length?rows.map(function(m){var mine=m.sender_id===currentUser.id,known=socialPerson(m.sender_id);var p=mine?{display_name:currentUser.name,avatar_url:currentUser.avatarUrl}:{display_name:m.sender_name||known.display_name,avatar_url:m.sender_avatar_url||known.avatar_url};return '<div class="social-bubble '+(mine?"mine":"")+'"><div class="flex items-center gap-2 mb-1">'+socialAvatarHTML(p,"w-6 h-6 rounded-full overflow-hidden bg-emerald-100 text-emerald-700 text-[9px] font-extrabold flex items-center justify-center shrink-0")+'<strong class="text-[11px]">'+esc(p.display_name||"Usuário")+'</strong><time class="text-[10px] text-gray-400">'+new Date(m.created_at).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+'</time></div><p class="text-sm whitespace-pre-wrap">'+esc(m.body)+'</p></div>';}).join(""):'<p class="text-sm text-gray-400 m-auto">Ainda não há mensagens. Diga oi para começar!</p>';
+    var box=$("socialMessages");box.scrollTop=box.scrollHeight;
+  }
+  async function socialSelectPublic() {
+    socialConversationId=SOCIAL_PUBLIC_ID;socialConversationKind="public";
+    $("socialChatTitle").textContent="Chat público";$("socialChatSubtitle").textContent="Aberto para todos os usuários conectados.";$("socialReportButton").classList.remove("hidden");
+    await socialLoadMessages();
+  }
+  async function socialOpenDM(userId) {
+    var p=socialPerson(userId);
+    if(currentUser&&currentUser.isAdmin){
+      var prepared=await supabaseClient.rpc("social_prepare_admin_dm",{p_other:userId});
+      if(prepared.error)return showToast(prepared.error.message||"Não foi possível preparar o chat privado.",true);
+    }
+    var r=await supabaseClient.rpc("social_open_dm",{p_other:userId});
+    if(r.error)return showToast(r.error.message||"Não foi possível abrir o chat privado.",true);
+    socialConversationId=r.data;socialConversationKind="private";
+    $("socialChatTitle").textContent=p.display_name;$("socialChatSubtitle").textContent="Chat privado entre amigos. Só participantes têm acesso.";$("socialReportButton").classList.remove("hidden");
+    await socialLoadMessages();
+  }
+  async function socialLoadAdminInbox() {
+    if(!currentUser||!currentUser.isAdmin)return;
+    var r=await supabaseClient.rpc("social_admin_support_inbox");
+    if(r.error){showToast("Não foi possível carregar os atendimentos. Execute o SQL atualizado: "+r.error.message,true);return;}
+    socialAdminInbox=r.data||[];
+    $("socialAdminInboxList").innerHTML=socialAdminInbox.map(function(c){
+      var active=c.conversation_id===socialConversationId;
+      var snippet=(c.latest_message||"Ainda sem mensagens").replace(/\s+/g," ").slice(0,90);
+      return '<button type="button" data-social="admin-open-support" data-user="'+esc(c.client_id)+'" class="w-full text-left p-3 rounded-2xl border '+(active?"border-sky-400 bg-sky-50":"border-gray-200 hover:border-sky-300 hover:bg-sky-50")+'"><span class="flex items-center gap-2">'+socialAvatarHTML({display_name:c.display_name,avatar_url:c.avatar_url},"w-10 h-10 rounded-full overflow-hidden bg-sky-100 text-sky-700 text-xs font-extrabold flex items-center justify-center shrink-0")+'<span class="min-w-0 flex-1"><strong class="block truncate text-sm">'+esc(c.display_name||"Cliente")+'</strong><span class="block truncate text-xs text-gray-500">'+esc(snippet)+'</span></span><time class="text-[10px] text-gray-400 shrink-0">'+(c.latest_at?new Date(c.latest_at).toLocaleDateString("pt-BR"):"Novo")+'</time></span></button>';
+    }).join("");
+    $("socialAdminInboxEmpty").classList.toggle("hidden",socialAdminInbox.length>0);
+  }
+  async function socialOpenAdminSupport(userId) {
+    var prepared=await supabaseClient.rpc("social_prepare_admin_dm",{p_other:userId});
+    if(prepared.error)return showToast("Não foi possível abrir o atendimento: "+prepared.error.message,true);
+    var opened=await supabaseClient.rpc("social_open_dm",{p_other:userId});
+    if(opened.error)return showToast("Não foi possível abrir a conversa: "+opened.error.message,true);
+    socialConversationId=opened.data;socialConversationKind="private";
+    var client=socialAdminInbox.find(function(c){return c.client_id===userId;});
+    var name=client?client.display_name:socialPerson(userId).display_name;
+    $("socialChatTitle").textContent="Atendimento · "+(name||"Cliente");
+    $("socialChatSubtitle").textContent="Conversa privada individual com este cliente. As denúncias ficam separadas.";
+    $("socialReportButton").classList.remove("hidden");
+    await socialLoadMessages();await socialLoadAdminInbox();
+  }
+  async function carregarSocial() {
+    if(!currentUser||!supabaseClient)return;
+    var people=await supabaseClient.rpc("social_list_people");
+    if(people.error){showToast("A lista social precisa da migração SQL: "+people.error.message,true);return;}
+    socialPeople=people.data||[];socialPeopleById=Object.create(null);socialPeople.forEach(function(p){socialPeopleById[p.id]=p;});
+    $("socialContactAdmin").classList.toggle("hidden",!!currentUser.isAdmin);
+    var a=await supabaseClient.from("social_friendships").select("id,requester_id,addressee_id,status,created_at").or("requester_id.eq."+currentUser.id+",addressee_id.eq."+currentUser.id);
+    if(a.error){showToast("Erro ao carregar amizades: "+a.error.message,true);return;}socialFriendships=a.data||[];
+    var b=await supabaseClient.from("social_blocks").select("blocker_id,blocked_id").or("blocker_id.eq."+currentUser.id+",blocked_id.eq."+currentUser.id);
+    if(b.error){showToast("Erro ao carregar bloqueios: "+b.error.message,true);return;}socialBlocks=b.data||[];
+    $("socialFriendsHeading").innerHTML=currentUser.isAdmin?'<i class="fas fa-user-group text-sky-600 mr-2"></i>Outros contatos':'<i class="fas fa-heart text-rose-500 mr-2"></i>Meus amigos';
+    $("socialAdminInbox").classList.toggle("hidden",!currentUser.isAdmin);
+    socialRenderLists();
+    if(currentUser.isAdmin)await socialLoadAdminInbox();
+    if(socialRealtime)supabaseClient.removeChannel(socialRealtime);
+    socialRealtime=supabaseClient.channel("ts-social-live-"+currentUser.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"social_messages"},function(payload){if(payload.new&&payload.new.conversation_id===socialConversationId)socialLoadMessages();if(currentUser&&currentUser.isAdmin)socialLoadAdminInbox();}).subscribe();
+    if(!socialConversationId||socialConversationKind==="public")await socialSelectPublic();else await socialLoadMessages();
+    if(currentUser.isAdmin)await socialLoadReports();
+  }
+  async function socialLoadReports() {
+    if(!currentUser||!currentUser.isAdmin)return;
+    var r=await supabaseClient.from("social_reports").select("id,conversation_id,reporter_id,reason,transcript,created_at,status").order("created_at",{ascending:false});
+    if(r.error){showToast("Não foi possível carregar denúncias: "+r.error.message,true);return;}
+    socialReports=r.data||[];
+    $("socialReportList").innerHTML=socialReports.map(function(x,i){return '<button data-social="report-detail" data-index="'+i+'" class="w-full text-left p-3 rounded-2xl border border-gray-200 hover:border-violet-300 hover:bg-violet-50"><span class="flex items-center justify-between gap-2"><strong class="text-sm">'+esc(socialPerson(x.reporter_id).display_name||"Usuário")+'</strong><span class="text-[10px] px-2 py-1 rounded-full '+(x.status==="open"?"bg-amber-100 text-amber-800":"bg-gray-100 text-gray-600")+'">'+esc(x.status)+'</span></span><span class="block text-xs text-gray-500 mt-1">'+new Date(x.created_at).toLocaleString("pt-BR")+' · '+((x.transcript||[]).length)+' mensagens anexadas</span></button>';}).join("");
+    $("socialReportsEmpty").classList.toggle("hidden",socialReports.length>0);
+    if(socialSelectedReport){var ix=socialReports.findIndex(function(x){return x.id===socialSelectedReport;});if(ix>=0)socialRenderReport(ix);}
+  }
+  function socialRenderReport(index) {
+    var r=socialReports[index];if(!r)return;socialSelectedReport=r.id;
+    var transcript=Array.isArray(r.transcript)?r.transcript:[];
+    var msgs=transcript.length?transcript.map(function(m){return '<div class="p-3 rounded-xl border border-gray-100 bg-gray-50"><div class="flex justify-between gap-3"><strong class="text-xs">'+esc(m.display_name||"Usuário")+'</strong><time class="text-[10px] text-gray-400">'+(m.created_at?new Date(m.created_at).toLocaleString("pt-BR"):"")+'</time></div><p class="text-sm mt-1 whitespace-pre-wrap">'+esc(m.body||"")+'</p></div>';}).join(""):'<p class="text-sm text-gray-500">Nenhuma mensagem foi anexada no momento da denúncia.</p>';
+    $("socialReportDetail").innerHTML='<div class="flex flex-wrap justify-between gap-3"><div><span class="text-xs font-extrabold uppercase tracking-wider text-violet-700">Denúncia · '+esc(r.status)+'</span><h3 class="text-lg font-extrabold mt-1">Relato de '+esc(socialPerson(r.reporter_id).display_name||"usuário")+'</h3><p class="text-xs text-gray-500">'+new Date(r.created_at).toLocaleString("pt-BR")+'</p></div><div class="flex gap-2"><button data-social="mark-report" data-id="'+esc(r.id)+'" data-status="reviewed" class="px-3 py-2 rounded-full bg-violet-50 text-violet-700 text-xs font-bold">Marcar analisada</button><button data-social="mark-report" data-id="'+esc(r.id)+'" data-status="closed" class="px-3 py-2 rounded-full bg-gray-100 text-gray-700 text-xs font-bold">Encerrar</button></div></div><div class="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-100"><strong class="text-xs uppercase tracking-wide text-amber-800">Motivo</strong><p class="text-sm mt-1">'+esc(r.reason)+'</p></div><h4 class="font-extrabold mt-5 mb-2">Mensagens incluídas ('+transcript.length+')</h4><div class="space-y-2 max-h-[480px] overflow-auto">'+msgs+'</div>';
+  }
+  async function socialSubmitReport() {
+    if(!socialConversationId)return;
+    var reason=window.prompt("Conte ao suporte o motivo da denúncia (3 a 500 caracteres). As últimas mensagens serão anexadas automaticamente.");
+    if(reason===null)return;
+    var res=await supabaseClient.rpc("social_report_conversation",{p_conversation_id:socialConversationId,p_reason:reason.trim()});
+    if(res.error)return showToast("Falha ao enviar denúncia: "+res.error.message,true);
+    showToast("Denúncia enviada ao suporte com as mensagens disponíveis.");
+  }
+  async function executarAcaoSocialPerfil(kind,userId) {
+    if(!userId)return;
+    if(!currentUser){pendingProfileAction={kind:kind,userId:userId};abrirAuth("login","cliente");return;}
+    if(currentUser.id===userId)return showToast("Esse é o seu próprio perfil.",true);
+    await carregarSocial();
+    var friendship=socialFriendship(userId);
+    if(kind==="friend"){
+      if(friendship&&friendship.status==="accepted")return showToast("Vocês já são amigos.");
+      if(friendship&&friendship.status==="pending"){
+        if(friendship.addressee_id===currentUser.id){
+          var accepted=await supabaseClient.from("social_friendships").update({status:"accepted"}).eq("id",friendship.id);
+          if(accepted.error)return showToast("Não foi possível aceitar: "+accepted.error.message,true);
+          await carregarSocial();return showToast("Pedido aceito! Vocês já podem conversar no chat privado.");
+        }
+        return showToast("O pedido de amizade já foi enviado.");
+      }
+      var sent=await supabaseClient.from("social_friendships").insert({requester_id:currentUser.id,addressee_id:userId,status:"pending"});
+      if(sent.error)return showToast(sent.error.code==="23505"?"Já existe um pedido de amizade com essa pessoa.":sent.error.message,true);
+      await carregarSocial();return showToast("Pedido de amizade enviado.");
+    }
+    if(friendship&&friendship.status==="accepted"){
+      closeModal($("detailModal"));setTab("social");await carregarSocial();await socialOpenDM(userId);return;
+    }
+    if(!friendship){
+      var request=await supabaseClient.from("social_friendships").insert({requester_id:currentUser.id,addressee_id:userId,status:"pending"});
+      if(request.error&&request.error.code!=="23505")return showToast("Não foi possível enviar o pedido: "+request.error.message,true);
+      await carregarSocial();
+    }
+    setTab("social");await carregarSocial();
+    showToast("O chat é privado e ficará disponível quando o pedido de amizade for aceito. Você pode bloquear ou denunciar pela conversa.");
+  }
+  async function socialHandleAction(btn) {
+    var action=btn.getAttribute("data-social"),userId=btn.getAttribute("data-user"),id=btn.getAttribute("data-id");
+    if(action==="friend"){
+      var res=await supabaseClient.from("social_friendships").insert({requester_id:currentUser.id,addressee_id:userId,status:"pending"});
+      if(res.error)return showToast(res.error.code==="23505"?"Já existe um pedido ou amizade com essa pessoa.":res.error.message,true);
+      showToast("Pedido de amizade enviado.");await carregarSocial();
+    }else if(action==="accept"||action==="decline"){
+      var res=await supabaseClient.from("social_friendships").update({status:action==="accept"?"accepted":"declined"}).eq("id",id);
+      if(res.error)return showToast(res.error.message,true);await carregarSocial();
+    }else if(action==="dm")await socialOpenDM(userId);
+    else if(action==="admin-open-support")await socialOpenAdminSupport(userId);
+    else if(action==="block"){
+      if(!window.confirm("Bloquear esta pessoa? Ela não poderá conversar com você."))return;
+      var res=await supabaseClient.from("social_blocks").insert({blocker_id:currentUser.id,blocked_id:userId});
+      if(res.error&&res.error.code!=="23505")return showToast(res.error.message,true);await carregarSocial();showToast("Usuário bloqueado.");
+    }else if(action==="unblock"){
+      var res=await supabaseClient.from("social_blocks").delete().eq("blocker_id",currentUser.id).eq("blocked_id",userId);
+      if(res.error)return showToast(res.error.message,true);await carregarSocial();
+    }else if(action==="report-detail")socialRenderReport(Number(btn.getAttribute("data-index")));
+    else if(action==="mark-report"){
+      var res=await supabaseClient.rpc("social_mark_report",{p_report_id:id,p_status:btn.getAttribute("data-status")});
+      if(res.error)return showToast(res.error.message,true);showToast("Status da denúncia atualizado.");await socialLoadReports();
+    }
+  }
+  $("tabSocial").addEventListener("click",function(){setTab("social");});
+  $("socialRefresh").addEventListener("click",carregarSocial);
+  $("socialAdminInboxRefresh").addEventListener("click",socialLoadAdminInbox);
+  $("socialAdminRefresh").addEventListener("click",socialLoadReports);
+  $("socialPeopleSearch").addEventListener("input",socialRenderPeople);
+  async function socialContactAdmin(){
+    if(!currentUser){abrirAuth("login","cliente");return;}
+    if(currentUser.isAdmin)return;
+    var started=await supabaseClient.rpc("social_prepare_admin_chat");
+    if(started.error)return showToast("Não foi possível iniciar o atendimento: "+started.error.message,true);
+    var opened=await supabaseClient.rpc("social_open_dm",{p_other:started.data});
+    if(opened.error)return showToast("Não foi possível abrir o chat privado: "+opened.error.message,true);
+    socialConversationId=opened.data;socialConversationKind="private";
+    setTab("social");await carregarSocial();
+    $("socialChatTitle").textContent="Atendimento privado com a Administração";
+    $("socialChatSubtitle").textContent="Conversa privada de suporte. Denúncias ficam em uma área separada.";
+    $("socialReportButton").classList.remove("hidden");
+    await socialLoadMessages();
+  }
+  $("socialContactAdmin").addEventListener("click",socialContactAdmin);
+  $("socialPublicChat").addEventListener("click",socialSelectPublic);
+  $("socialReportButton").addEventListener("click",socialSubmitReport);
+  $("socialPage").addEventListener("click",function(e){var b=e.target.closest("[data-social]");if(b)socialHandleAction(b);});
+  $("socialMessageForm").addEventListener("submit",async function(e){
+    e.preventDefault();var body=$("socialMessageInput").value.trim();if(!body||!currentUser||!socialConversationId)return;
+    $("socialSendButton").disabled=true;
+    var r=await supabaseClient.rpc("social_send_message",{p_conversation_id:socialConversationId,p_body:body});
+    $("socialSendButton").disabled=false;
+    if(r.error)return showToast("Mensagem não enviada: "+r.error.message,true);
+    $("socialMessageInput").value="";await socialLoadMessages();
+  });
+
   $("inputCategoria").innerHTML = CATEGORIAS.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join("");
   carregarPreview();
+  storiesLoad(false);
 
   if (supabaseClient) {
     supabaseClient.auth.getSession().then(function (res) {
@@ -1528,7 +2549,7 @@
     supabaseClient.auth.onAuthStateChange(function (_event, session) {
       var u = session ? session.user : null;
       if (u) aplicarSessao(u);
-      else currentUser = null;
+      else { currentUser = null; storiesUpdateAuthUI(); }
     });
   } else {
     showLanding();
@@ -1537,4 +2558,4 @@
 </script>
 
 </body>
-</
+</html>
