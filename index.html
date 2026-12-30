@@ -120,6 +120,12 @@
   body.tema-escuro .social-badge{background:#191a1c;border-color:#3f4146;color:#e4e4e7}
   body.tema-escuro .social-instagram{background:#25151e;border-color:#6b304f;color:#f9a8d4}
   body.tema-escuro .social-tiktok{background:#151618;border-color:#52525b;color:#f4f4f5}
+  .social-instagram.is-active{background:#fce7f3;border-color:#ec4899;color:#be185d}
+  .social-tiktok.is-active{background:#111827;border-color:#111827;color:#fff}
+  .social-tiktok.is-active .fa-tiktok{text-shadow:1px 1px 0 #fe2c55,-1px -1px 0 #25f4ee}
+  .social-badge.is-inactive{background:#f3f4f6;border-color:#d1d5db;color:#9ca3af;cursor:default}
+  .social-badge.is-inactive:hover{transform:none;box-shadow:none}
+  body.tema-escuro .social-badge.is-inactive{background:#202124;border-color:#3f4146;color:#777b83}
   .glass { background:#ffffff; border:1px solid #e5e7eb; box-shadow:0 1px 3px rgba(0,0,0,.05); }
   .glass-card { background:#ffffff; border:1px solid #e5e7eb; box-shadow:0 1px 3px rgba(0,0,0,.05); transition:all .3s ease; }
   .glass-card:hover { border-color:var(--tema); transform:translateY(-4px); box-shadow:0 16px 32px rgba(0,0,0,.10); }
@@ -1049,10 +1055,9 @@
   function socialLinksHTML(c) {
     var instagram = normalizarInstagram(c && c.instagram_url);
     var tiktok = normalizarTikTok(c && c.tiktok_username);
-    if (!instagram && !tiktok) return "";
     return '<div class="social-links flex flex-wrap justify-center gap-2 w-full mt-3">' +
-      (instagram ? '<a href="' + esc(instagram) + '" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram" class="social-badge social-instagram"><i class="fab fa-instagram"></i><span>Instagram</span><i class="fas fa-arrow-up-right-from-square text-[9px] opacity-60"></i></a>' : '') +
-      (tiktok ? '<a href="https://www.tiktok.com/@' + encodeURIComponent(tiktok) + '" target="_blank" rel="noopener noreferrer" aria-label="Abrir TikTok de ' + esc(tiktok) + '" class="social-badge social-tiktok"><i class="fab fa-tiktok"></i><span>TikTok</span><strong>@' + esc(tiktok) + '</strong><i class="fas fa-arrow-up-right-from-square text-[9px] opacity-60"></i></a>' : '') +
+      (instagram ? '<a href="' + esc(instagram) + '" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram" title="Abrir Instagram" class="social-badge social-instagram is-active"><i class="fab fa-instagram"></i><span>Instagram</span><i class="fas fa-arrow-up-right-from-square text-[9px] opacity-60"></i></a>' : '<span aria-disabled="true" title="Instagram não cadastrado" class="social-badge social-instagram is-inactive"><i class="fab fa-instagram"></i><span>Instagram</span></span>') +
+      (tiktok ? '<a href="https://www.tiktok.com/@' + encodeURIComponent(tiktok) + '" target="_blank" rel="noopener noreferrer" aria-label="Abrir TikTok de ' + esc(tiktok) + '" title="Abrir TikTok" class="social-badge social-tiktok is-active"><i class="fab fa-tiktok"></i><span>TikTok</span><strong>@' + esc(tiktok) + '</strong><i class="fas fa-arrow-up-right-from-square text-[9px] opacity-60"></i></a>' : '<span aria-disabled="true" title="TikTok não cadastrado" class="social-badge social-tiktok is-inactive"><i class="fab fa-tiktok"></i><span>TikTok</span></span>') +
       '</div>';
   }
   function textoBusca(c) {
@@ -2587,4 +2592,4 @@
 </script>
 
 </body>
-</html>
+</htm
