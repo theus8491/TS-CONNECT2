@@ -79,10 +79,32 @@
   .story-ring{padding:3px;border-radius:50%;background:linear-gradient(135deg,#fb7185,#a855f7,#f59e0b);}
   .story-thumb{background:linear-gradient(145deg,#062c1a,#16a34a);color:#fff;min-height:116px;}
   .story-viewer-media{width:100%;max-height:min(54vh,540px);object-fit:contain;border-radius:1rem;background:#090909;}
-  .story-reaction-bar{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:.85rem;padding:.65rem;border:1px solid #f5d0fe;border-radius:1rem;background:linear-gradient(120deg,#fdf4ff,#fff1f2)}
-  .story-reaction-btn{min-width:56px;padding:.4rem .65rem;border:1px solid #f1e5f4;border-radius:999px;background:#fff;font-size:1.15rem;transition:transform .15s,background .15s,border .15s}
-  .story-reaction-btn:hover{transform:translateY(-2px) scale(1.06)}
-  .story-reaction-btn.is-selected{border-color:#d946ef;background:#fae8ff;box-shadow:0 0 0 2px rgba(217,70,239,.14)}
+  .story-reaction-bar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.7rem;margin-top:.9rem;padding:.85rem .25rem .15rem;border-top:1px solid #f1e8f3;background:transparent}
+  .story-reaction-prompt{margin-right:.15rem;color:#71717a;font-size:.7rem;font-weight:800;letter-spacing:.03em}
+  .story-custom-reaction{display:inline-flex;align-items:center;gap:.35rem;margin-left:.25rem}
+  .story-custom-reaction input{width:3.5rem;height:2.5rem;border:1px solid #e4e4e7;border-radius:.8rem;background:#fff;text-align:center;font-size:1.2rem;outline:none}
+  .story-custom-reaction input:focus{border-color:#c084fc;box-shadow:0 0 0 3px rgba(192,132,252,.18)}
+  .story-custom-reaction button{height:2.5rem;padding:0 .7rem;border:1px solid #eadcf0;border-radius:.8rem;background:#faf5ff;color:#7e22ce;font-size:.72rem;font-weight:800}
+  .story-custom-reaction button:hover{background:#f3e8ff}
+  .story-reaction-btn{position:relative;width:50px;height:50px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #e9e9ef;border-radius:50%;background:linear-gradient(145deg,#fff,#f7f7fa);box-shadow:0 2px 6px rgba(24,24,27,.06);cursor:pointer;transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
+  .story-reaction-emoji{font-size:1.45rem;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.08));transition:transform .18s ease}
+  .story-reaction-count{position:absolute;right:-4px;bottom:-3px;min-width:19px;height:19px;padding:0 4px;display:inline-flex;align-items:center;justify-content:center;border:2px solid #fff;border-radius:999px;background:#e4e4e7;color:#52525b;font-size:.62rem;font-weight:900;line-height:1}
+  .story-reaction-btn:hover{transform:translateY(-3px);border-color:#d8b4fe;box-shadow:0 7px 15px rgba(88,28,135,.12)}
+  .story-reaction-btn:hover .story-reaction-emoji{transform:scale(1.18) rotate(-5deg)}
+  .story-reaction-btn.is-selected{border-color:#c084fc;background:linear-gradient(145deg,#fae8ff,#f5d0fe);box-shadow:0 0 0 3px rgba(217,70,239,.12),0 5px 12px rgba(147,51,234,.13)}
+  .story-reaction-btn.is-selected .story-reaction-count{background:#a21caf;color:#fff}
+  .story-reaction-btn.is-selected .story-reaction-emoji{animation:storyReactionPop .38s cubic-bezier(.2,.8,.25,1.35)}
+  .story-reaction-btn:focus-visible{outline:3px solid #d8b4fe;outline-offset:3px}
+  @keyframes storyReactionPop{0%{transform:scale(.72)}65%{transform:scale(1.28) rotate(-8deg)}100%{transform:scale(1)}}
+  body.tema-escuro .story-reaction-bar{border-color:#303236}
+  body.tema-escuro .story-reaction-prompt{color:#a1a1aa}
+  body.tema-escuro .story-custom-reaction input{background:#1b1c1f;border-color:#3f4146;color:#fafafa}
+  body.tema-escuro .story-custom-reaction button{background:#281333;border-color:#57326b;color:#e9d5ff}
+  body.tema-escuro .story-reaction-btn{background:linear-gradient(145deg,#222326,#17181a);border-color:#3f4146}
+  body.tema-escuro .story-reaction-count{border-color:#18191b;background:#3f4146;color:#e4e4e7}
+  body.tema-escuro .story-reaction-btn.is-selected{background:linear-gradient(145deg,#3b1746,#281333);border-color:#c084fc}
+  body.tema-escuro .story-reaction-btn.is-selected .story-reaction-count{background:#c026d3;color:#fff}
+  @media(prefers-reduced-motion:reduce){.story-reaction-btn,.story-reaction-emoji{transition:none!important}.story-reaction-btn.is-selected .story-reaction-emoji{animation:none!important}}
   .podium-frame{position:relative;display:inline-flex;padding:5px;border-radius:999px;background:conic-gradient(from 20deg,#fbbf24,#fff1a8,#d97706,#fef3c7,#fbbf24);box-shadow:0 0 0 3px rgba(245,158,11,.18),0 10px 22px rgba(146,64,14,.2)}
   .podium-frame.rank-1{background:linear-gradient(145deg,#ffb4c2 0%,#fb7185 32%,#e11d48 68%,#fecdd3 100%);box-shadow:0 0 0 4px rgba(244,63,94,.16),0 0 18px rgba(225,29,72,.25),0 10px 22px rgba(159,18,57,.2)}
   .podium-frame.rank-1:before,.podium-frame.rank-1:after{position:absolute;z-index:2;color:#e11d48;font-family:Arial,sans-serif;font-weight:900;line-height:1;text-shadow:0 2px 5px rgba(255,255,255,.9),0 3px 8px rgba(159,18,57,.28);pointer-events:none}
@@ -288,6 +310,7 @@
         </nav>
         <div class="landing-actions">
           <button type="button" id="btnStoriesLanding" class="btn-auth-login" title="Ver Stories"><i class="fas fa-circle-play text-fuchsia-500"></i><span>Stories</span></button>
+          <button type="button" id="btnChatLanding" class="btn-auth-login" title="Abrir chat da comunidade"><i class="fas fa-comments text-emerald-600"></i><span>Chat</span></button>
           <button type="button" class="theme-toggle" aria-pressed="false" title="Ativar tema preto"><i class="fas fa-moon"></i><span>Tema preto</span></button>
           <div class="landing-auth-actions" aria-label="Acesso à conta">
             <button type="button" id="btnAbrirLoginCliente" class="btn-auth-login"><span class="auth-action-icon"><i class="fas fa-right-to-bracket"></i></span><span>Entrar</span></button>
@@ -338,7 +361,22 @@
         <p class="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-gray-500 sm:text-base">Explore os Stories, descubra grupos e encontre novas conexões.</p>
       </header>
 
-      <section id="publicStoriesShelf" class="w-full max-w-5xl mt-5 glass rounded-3xl p-5 md:p-7 border border-fuchsia-100 shadow-lg">
+      <section id="landingChat" class="w-full max-w-5xl mt-8 overflow-hidden rounded-3xl border border-emerald-200 bg-white shadow-xl shadow-emerald-900/5">
+        <div class="flex flex-col gap-3 border-b border-emerald-100 bg-gradient-to-r from-emerald-50 via-white to-teal-50 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div><span class="text-[10px] font-extrabold uppercase tracking-[.2em] text-emerald-700"><i class="fas fa-circle text-[7px] mr-1"></i> TS CONNECT · AO VIVO</span><h2 class="mt-1 text-xl font-black text-gray-900 sm:text-2xl">Conversa da comunidade</h2><p class="mt-1 text-sm text-gray-500">Veja o que estão falando e participe sem sair desta página.</p></div>
+          <span class="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-200 bg-white px-3 py-2 text-xs font-bold text-emerald-800"><i class="fas fa-users"></i> Chat público</span>
+        </div>
+        <div id="landingChatMember" class="p-4 sm:p-6">
+          <div class="mb-3 flex items-center justify-between gap-3"><p class="text-xs text-gray-500"><i class="fas fa-circle text-[8px] text-emerald-500 mr-1"></i>Mensagens recentes</p><button type="button" id="landingChatRefresh" class="rounded-full px-3 py-1.5 text-xs font-bold text-emerald-700 hover:bg-emerald-50"><i class="fas fa-rotate mr-1"></i>Atualizar</button></div>
+          <div id="landingChatMessages" class="social-chat-scroll h-[min(42vh,380px)] min-h-[220px]" aria-live="polite"><p class="m-auto text-sm text-gray-400">Carregando conversa...</p></div>
+          <div id="landingChatGuest" class="mt-4 flex flex-col items-center justify-between gap-3 rounded-2xl border border-emerald-100 bg-emerald-50/70 p-4 text-center sm:flex-row sm:text-left"><div><h3 class="text-sm font-extrabold text-gray-900">Quer participar da conversa?</h3><p class="mt-1 text-xs text-gray-600">Entre na sua conta para enviar mensagens ao chat.</p></div><button type="button" id="landingChatLogin" class="inline-flex shrink-0 items-center gap-2 rounded-full bg-emerald-600 px-5 py-2.5 text-xs font-extrabold text-white shadow hover:bg-emerald-700"><i class="fas fa-right-to-bracket"></i> Entrar para conversar</button></div>
+          <form id="landingChatForm" class="hidden mt-3 flex gap-2"><input id="landingChatInput" maxlength="1000" class="min-w-0 flex-1 rounded-full border border-gray-200 bg-gray-50 px-4 py-3 text-sm focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-500/10" placeholder="Escreva uma mensagem..." autocomplete="off" /><button id="landingChatSend" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-emerald-600 px-5 py-3 text-sm font-extrabold text-white hover:bg-emerald-700" aria-label="Enviar mensagem"><i class="fas fa-paper-plane"></i><span class="hidden sm:inline">Enviar</span></button></form>
+          <p id="landingChatError" class="mt-2 hidden text-xs text-red-600"></p>
+          <p class="mt-2 text-[11px] text-gray-400">Conversa pública visível para usuários conectados. Não envie dados pessoais sensíveis.</p>
+        </div>
+      </section>
+
+      <section id="publicStoriesShelf" class="w-full max-w-5xl mt-8 glass rounded-3xl p-5 md:p-7 border border-fuchsia-100 shadow-lg">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div><span class="text-xs font-extrabold uppercase tracking-widest text-fuchsia-600"><i class="fas fa-circle-play mr-1"></i> Histórias da comunidade</span><h2 class="text-2xl font-extrabold mt-1">Stories do TS Connect</h2><p class="text-sm text-gray-500 mt-1">Qualquer visitante pode assistir. Entre para publicar e comentar.</p></div>
           <button type="button" id="btnAllStories" class="px-5 py-3 rounded-full bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-sm font-extrabold"><i class="fas fa-images mr-2"></i>Ver todos</button>
@@ -392,9 +430,17 @@
             <div><span class="text-xs font-extrabold uppercase tracking-widest text-[#159447]"><i class="fas fa-chart-line mr-1"></i> Destaques da comunidade</span><h2 class="mt-1 text-2xl md:text-3xl font-extrabold">Top 3 curtidos da semana</h2></div>
             <p class="text-xs text-gray-500">Atualizado pelas curtidas desta semana (horário de Brasília).</p>
           </div>
+          <div class="mb-4 flex items-start gap-3 rounded-2xl border border-rose-200 bg-gradient-to-r from-rose-50 via-white to-amber-50 p-3.5 sm:p-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-600"><i class="fas fa-heart"></i></span>
+            <p class="text-xs leading-relaxed text-gray-700 sm:text-sm"><strong class="text-rose-700">Quer esquentar a disputa?</strong> Na lista de perfis abaixo, toque em <strong>“Curtir perfil”</strong> no coração do seu favorito. Cada aparelho pode curtir o mesmo perfil uma vez por dia, e as curtidas da semana movimentam o Top 3. Bora apoiar e torcer!</p>
+          </div>
           <div id="weeklyRanking" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
           <div id="weeklyRankingEmpty" class="glass rounded-2xl p-5 text-center text-sm text-gray-500">As curtidas da semana ainda vão escolher os destaques.</div>
         </section>
+        <div class="mb-6 mt-8 border-t border-emerald-100 pt-6 text-center">
+          <h2 class="text-2xl font-black tracking-tight text-gray-900 sm:text-3xl">Perfis enviados pela comunidade</h2>
+          <p class="mt-2 text-xs font-semibold uppercase tracking-widest text-gray-500">Perfis da comunidade TS Connect</p>
+        </div>
         <div id="previewGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
         <div id="previewEmpty" class="hidden glass rounded-3xl p-10 text-center">
           <span class="w-14 h-14 mx-auto rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center text-gray-400 mb-3"><i class="fas fa-address-book text-xl"></i></span>
@@ -1067,6 +1113,7 @@
   var socialConversationId = SOCIAL_PUBLIC_ID, socialConversationKind = "public", socialRealtime = null, socialSelectedReport = null;
   var socialPeopleById = Object.create(null);
   var activeStories = [], activeStoryId = null, storyRealtime = null, pendingStoryAuth = null;
+  var pendingOpenChatAfterAuth = false, landingChatRealtime = null, landingChatLoading = false, landingChatPollTimer = null;
   var pendingProfileAction = null;
 
   var $ = function (id) { return document.getElementById(id); };
@@ -1723,16 +1770,26 @@
     portalEsperado = null;
     var mudou = !currentUser || currentUser.id !== usr.id || currentUser.role !== usr.role;
     currentUser = usr;
+    var openedStoryAfterAuth = !!pendingStoryAuth;
+    landingChatStart();
     storiesUpdateAuthUI();
     storiesResumeAfterAuth();
     if (mudou) {
       socialConversationId = SOCIAL_PUBLIC_ID; socialConversationKind = "public"; socialSelectedReport = null;
       if (socialRealtime && supabaseClient) { supabaseClient.removeChannel(socialRealtime); socialRealtime = null; }
-      if (usr.isAdmin) { menuTab = "cadastros"; cadFilter = "pendente"; }
-      else menuTab = "contatos";
-      showDashboard();
+      var openedLandingChat = pendingOpenChatAfterAuth;
+      if (openedLandingChat) {
+        pendingOpenChatAfterAuth = false;showLanding();landingChatStart();
+        setTimeout(function(){var chat=$("landingChat");if(chat)chat.scrollIntoView({behavior:"smooth",block:"center"});},180);
+      } else if (openedStoryAfterAuth) {
+        showLanding();
+      } else {
+        if (usr.isAdmin) { menuTab = "cadastros"; cadFilter = "pendente"; }
+        else menuTab = "contatos";
+        showDashboard();
+      }
       if (pendingProfileAction && !usr.isAdmin) setTimeout(function(){var pending=pendingProfileAction;pendingProfileAction=null;executarAcaoSocialPerfil(pending.kind,pending.userId);},450);
-      if (usr.isAdmin) setTimeout(function () { window.scrollTo({ top: 0 }); var a = $("adminSection"); if (a) a.scrollIntoView({ behavior: "smooth", block: "start" }); }, 120);
+      if (usr.isAdmin && !openedLandingChat && !openedStoryAfterAuth) setTimeout(function () { window.scrollTo({ top: 0 }); var a = $("adminSection"); if (a) a.scrollIntoView({ behavior: "smooth", block: "start" }); }, 120);
     }
   }
 
@@ -2343,7 +2400,7 @@
     if($("storyCommentLogin"))$("storyCommentLogin").classList.toggle("hidden",logged);
   }
   function storyCardHTML(story, compact) {
-    var media=story.media_url?'<img src="'+esc(story.media_url)+'" class="w-full h-24 object-cover rounded-xl mb-2" alt="Prévia do Story" loading="lazy" />':'<span class="story-thumb w-full h-24 rounded-xl mb-2 flex items-center justify-center"><i class="fas fa-quote-left text-2xl opacity-70"></i></span>';
+    var media=story.media_url?(story.media_type==="video"?'<span class="relative block w-full h-24 rounded-xl mb-2 overflow-hidden bg-black"><video src="'+esc(story.media_url)+'" class="w-full h-full object-cover" muted playsinline preload="metadata" aria-label="Prévia do vídeo do Story"></video><span class="absolute inset-0 flex items-center justify-center bg-black/10 text-white text-2xl"><i class="fas fa-circle-play drop-shadow"></i></span></span>':'<img src="'+esc(story.media_url)+'" class="w-full h-24 object-cover rounded-xl mb-2" alt="Prévia do Story" loading="lazy" />'):'<span class="story-thumb w-full h-24 rounded-xl mb-2 flex items-center justify-center"><i class="fas fa-quote-left text-2xl opacity-70"></i></span>';
     return '<button type="button" data-story-open="'+esc(story.id)+'" class="story-list-card text-left rounded-2xl border border-gray-200 bg-white p-2.5 overflow-hidden">'+media+'<span class="flex items-center gap-2">'+storyAvatarHTML(story,false)+'<span class="min-w-0"><strong class="block text-xs truncate">'+esc(story.author_name)+'</strong><small class="block text-[10px] text-gray-500">'+esc(storyRemaining(story))+' restante</small></span></span>'+(compact?'':'<span class="block text-[11px] text-gray-600 mt-2 line-clamp-2">'+esc(story.content||'Story')+'</span>')+'</button>';
   }
   async function storiesLoad(showErrors) {
@@ -2369,7 +2426,8 @@
     activeStoryId=id;storiesUpdateAuthUI();
     var media=story.media_type==="video"?'<video src="'+esc(story.media_url)+'" class="story-viewer-media" controls autoplay muted playsinline></video>':(story.media_type==="image"?'<img src="'+esc(story.media_url)+'" class="story-viewer-media story-viewer-image" alt="Foto do Story de '+esc(story.author_name)+' — toque para ampliar" title="Toque para ampliar a foto" role="button" tabindex="0" />':'<div class="story-thumb w-full min-h-[240px] rounded-2xl flex items-center justify-center p-8"><p class="text-2xl sm:text-4xl font-black whitespace-pre-wrap">'+esc(story.content)+'</p></div>');
     var caption=story.media_type==="text"?"":(story.content?'<p class="text-sm text-gray-700 mt-3 whitespace-pre-wrap">'+esc(story.content)+'</p>':"");
-    var own=!!(currentUser&&currentUser.id===story.user_id)?'<button type="button" data-story-delete="'+esc(story.id)+'" class="text-xs font-bold text-red-600 hover:underline"><i class="fas fa-trash mr-1"></i>Excluir Story</button>':"";
+    var canDelete=!!(currentUser&&(currentUser.id===story.user_id||currentUser.isAdmin));
+    var own=canDelete?'<button type="button" data-story-delete="'+esc(story.id)+'" class="text-xs font-bold text-red-600 hover:underline"><i class="fas fa-trash mr-1"></i>'+(currentUser.isAdmin&&currentUser.id!==story.user_id?"Remover (Admin)":"Excluir Story")+'</button>':"";
     $("storyViewer").className="rounded-2xl border border-gray-200 bg-white p-3 sm:p-4 flex flex-col items-stretch text-left";
     $("storyViewer").innerHTML='<div class="flex items-center gap-3 mb-3">'+storyAvatarHTML(story,true)+'<div class="flex-1 min-w-0"><strong class="block truncate">'+esc(story.author_name)+'</strong><span class="text-[11px] text-gray-500">'+new Date(story.created_at).toLocaleString("pt-BR")+' · expira em '+esc(storyRemaining(story))+'</span><span id="storyViewCount" class="inline-flex items-center gap-1 mt-1 text-[11px] font-bold text-fuchsia-700"><i class="fas fa-eye"></i> Carregando visualizações...</span></div>'+own+'</div>'+media+caption+'<div id="storyReactions" class="story-reaction-bar" aria-label="Reações ao Story"><span class="text-xs text-gray-500">Carregando reações...</span></div>';
     document.querySelectorAll("[data-story-open]").forEach(function(b){b.classList.toggle("ring-2",b.getAttribute("data-story-open")===id);b.classList.toggle("ring-fuchsia-500",b.getAttribute("data-story-open")===id);});
@@ -2391,15 +2449,24 @@
     var n=Number(count.data||0);target.innerHTML='<i class="fas fa-eye"></i> '+n+' '+(n===1?"visualização":"visualizações");
   }
   var STORY_REACTIONS=["❤️","😂","😍","👏","🔥"];
+  function storyNormalizeEmoji(value){
+    var emoji=String(value||"").trim().normalize("NFC");
+    if(!emoji||emoji.length>16||!/[\p{Extended_Pictographic}\p{Regional_Indicator}]/u.test(emoji))return "";
+    if(typeof Intl!="undefined"&&Intl.Segmenter){var parts=Array.from(new Intl.Segmenter(undefined,{granularity:"grapheme"}).segment(emoji));if(parts.length!==1)return "";}
+    else if(Array.from(emoji).length>8)return "";
+    return emoji;
+  }
   async function storyLoadReactions(id){
     var host=$("storyReactions"); if(!host||!id)return;
     var r=await supabaseClient.rpc("social_story_reaction_summary",{p_story_id:id});
     if(r.error){host.innerHTML='<span class="text-[11px] text-gray-500">Reações indisponíveis — execute o SQL atualizado.</span>';return;}
     var rows=r.data||[];
-    host.innerHTML=STORY_REACTIONS.map(function(emoji){var row=rows.find(function(x){return x.emoji===emoji;})||{};var selected=!!row.selected_by_me;return '<button type="button" data-story-reaction="'+emoji+'" aria-pressed="'+selected+'" title="Reagir com '+emoji+'" class="story-reaction-btn '+(selected?'is-selected':'')+'">'+emoji+' <span class="text-[10px] font-bold text-gray-500">'+Number(row.reaction_count||0)+'</span></button>';}).join("");
+    var displayed=STORY_REACTIONS.slice();rows.forEach(function(row){var emoji=storyNormalizeEmoji(row.emoji);if(emoji&&displayed.indexOf(emoji)<0)displayed.push(emoji);});
+    host.innerHTML='<span class="story-reaction-prompt">Reaja</span>'+displayed.map(function(emoji){var row=rows.find(function(x){return x.emoji===emoji;})||{};var selected=!!row.selected_by_me;var count=Number(row.reaction_count||0);return '<button type="button" data-story-reaction="'+esc(emoji)+'" aria-label="Reagir com '+esc(emoji)+(count?' — '+count+' reações':'')+'" aria-pressed="'+selected+'" title="Reagir com '+esc(emoji)+'" class="story-reaction-btn '+(selected?'is-selected':'')+'"><span class="story-reaction-emoji" aria-hidden="true">'+esc(emoji)+'</span><span class="story-reaction-count"'+(count?'':' hidden')+'>'+count+'</span></button>';}).join("")+'<span class="story-custom-reaction"><input id="storyCustomEmojiInput" type="text" inputmode="text" maxlength="16" aria-label="Digite um emoji personalizado" placeholder="😊" title="Digite um emoji do teclado" /><button type="button" data-story-custom-react>Usar</button></span>';
   }
   async function storyReact(emoji){
-    if(!activeStoryId||STORY_REACTIONS.indexOf(emoji)<0)return;
+    emoji=storyNormalizeEmoji(emoji);
+    if(!activeStoryId||!emoji)return;
     if(!currentUser){pendingStoryAuth=activeStoryId;storyClose();abrirAuth("login","cliente");return;}
     var old=await supabaseClient.from("social_story_reactions").select("emoji").eq("story_id",activeStoryId).eq("user_id",currentUser.id).maybeSingle();
     if(old.error)return showToast("Não foi possível carregar sua reação: "+old.error.message,true);
@@ -2475,8 +2542,8 @@
     finally{btn.disabled=false;btn.innerHTML='<i class="fas fa-paper-plane mr-2"></i>Publicar por 24 horas';}
   }
   async function storyDelete(id){
-    var story=activeStories.find(function(x){return x.id===id;});if(!story||!currentUser||story.user_id!==currentUser.id)return;
-    if(!window.confirm("Excluir este Story agora?"))return;
+    var story=activeStories.find(function(x){return x.id===id;});if(!story||!currentUser||(story.user_id!==currentUser.id&&!currentUser.isAdmin))return showToast("Você não tem permissão para remover este Story.",true);
+    if(!window.confirm(currentUser.isAdmin&&story.user_id!==currentUser.id?"Como Admin, deseja remover o Story de "+story.author_name+"?":"Excluir este Story agora?"))return;
     var del=await supabaseClient.from("social_stories").delete().eq("id",id);
     if(del.error)return showToast("Não foi possível excluir: "+del.error.message,true);
     if(story.media_path)await supabaseClient.storage.from("social-story-media").remove([story.media_path]);
@@ -2491,6 +2558,14 @@
     $("storyCommentInput").value="";await storyLoadComments(activeStoryId);
   }
   $("btnStoriesLanding").addEventListener("click",storyOpen);
+  function focusLandingChat(){var chat=$("landingChat");if(chat)chat.scrollIntoView({behavior:"smooth",block:"center"});}
+  $("btnChatLanding").addEventListener("click",function(){
+    if(currentUser){landingChatStart();focusLandingChat();return;}
+    focusLandingChat();pendingOpenChatAfterAuth=true;abrirAuth("login","cliente");
+  });
+  $("landingChatLogin").addEventListener("click",function(){pendingOpenChatAfterAuth=true;abrirAuth("login","cliente");});
+  $("landingChatRefresh").addEventListener("click",landingChatLoad);
+  $("landingChatForm").addEventListener("submit",landingChatSend);
   $("btnHeroStories").addEventListener("click",storyOpen);
   $("btnAllStories").addEventListener("click",storyOpen);
   $("clientMenuStories").addEventListener("click",function(){$("clientMenu").open=false;storyOpen();});
@@ -2503,7 +2578,7 @@
   $("storyCommentLoginButton").addEventListener("click",function(){pendingStoryAuth=activeStoryId;storyClose();abrirAuth("login","cliente");});
   $("storiesModalList").addEventListener("click",function(e){var b=e.target.closest("[data-story-open]");if(b)storySelect(b.getAttribute("data-story-open"));});
   $("publicStoriesList").addEventListener("click",function(e){var b=e.target.closest("[data-story-open]");if(b){storyOpen();storySelect(b.getAttribute("data-story-open"));}});
-  $("storyViewer").addEventListener("click",function(e){var rb=e.target.closest("[data-story-reaction]");if(rb){storyReact(rb.getAttribute("data-story-reaction"));return;}var b=e.target.closest("[data-story-delete]");if(b)storyDelete(b.getAttribute("data-story-delete"));});
+  $("storyViewer").addEventListener("click",function(e){var custom=e.target.closest("[data-story-custom-react]");if(custom){var input=$("storyCustomEmojiInput"),emoji=storyNormalizeEmoji(input&&input.value);if(!emoji)return showToast("Digite um único emoji do teclado.",true);storyReact(emoji);return;}var rb=e.target.closest("[data-story-reaction]");if(rb){storyReact(rb.getAttribute("data-story-reaction"));return;}var b=e.target.closest("[data-story-delete]");if(b)storyDelete(b.getAttribute("data-story-delete"));});
   $("storyComments").addEventListener("click",async function(e){
     var b=e.target.closest("[data-story-chat]");if(!b)return;
     if(!currentUser){pendingStoryAuth=activeStoryId;storyClose();abrirAuth("login","cliente");return;}
@@ -2520,11 +2595,49 @@
     $("storyMediaHint").textContent=f?f.name+" · "+(f.size/1024/1024).toFixed(1)+" MB":"Você pode publicar só texto ou anexar uma foto/vídeo de até 20 MB.";
     if(storyPreviewObjectUrl){URL.revokeObjectURL(storyPreviewObjectUrl);storyPreviewObjectUrl=null;}
     if(!f){box.classList.add("hidden");media.innerHTML="";return;}
-    if(!f.type.startsWith("image/")&&!f.type.startsWith("video/")){box.classList.add("hidden");media.innerHTML="";return;}
+    var isVideo=f.type.startsWith("video/")||/\.(mp4|webm|mov)$/i.test(f.name);
+    if(!f.type.startsWith("image/")&&!isVideo){box.classList.add("hidden");media.innerHTML="";return;}
     storyPreviewObjectUrl=URL.createObjectURL(f);
-    media.innerHTML=f.type.startsWith("video/")?'<video src="'+esc(storyPreviewObjectUrl)+'" class="w-full max-h-60 rounded-lg object-contain bg-black" controls muted playsinline></video>':'<img src="'+esc(storyPreviewObjectUrl)+'" alt="Prévia da mídia do Story" class="w-full max-h-60 rounded-lg object-contain" />';
+    if(!isVideo){media.innerHTML='<img src="'+esc(storyPreviewObjectUrl)+'" alt="Prévia da foto do Story" class="mx-auto max-h-64 rounded-lg object-contain" />';box.classList.remove("hidden");return;}
+    var url=storyPreviewObjectUrl;
+    media.innerHTML='<div class="relative mx-auto max-h-64 overflow-hidden rounded-lg bg-black"><video id="storyLocalPreviewVideo" src="'+esc(url)+'" class="mx-auto max-h-64 w-full rounded-lg object-contain" controls muted playsinline preload="auto"></video><img id="storyLocalPreviewFrame" class="hidden mx-auto max-h-64 w-full rounded-lg object-contain" alt="Miniatura do vídeo selecionado" /><p id="storyLocalPreviewError" class="hidden p-3 text-xs text-white">Não foi possível gerar a miniatura. Use Reproduzir para verificar o vídeo.</p></div><p class="mt-1 text-[10px] text-gray-500"><i class="fas fa-circle-play mr-1"></i>Prévia do vídeo selecionado</p>';
     box.classList.remove("hidden");
+    var v=$("storyLocalPreviewVideo");
+    v.addEventListener("loadeddata",function(){if(v.readyState>=2){try{var c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0,c.width,c.height);var frame=$("storyLocalPreviewFrame");frame.src=c.toDataURL("image/jpeg",.82);frame.classList.remove("hidden");}catch(e){}}},{once:true});
+    v.addEventListener("error",function(){var err=$("storyLocalPreviewError");if(err)err.classList.remove("hidden");},{once:true});
   });
+
+  function landingChatUpdateAuth(){
+    var member=!!currentUser;$ ("landingChatGuest").classList.toggle("hidden",member);$("landingChatForm").classList.toggle("hidden",!member);
+  }
+  async function landingChatLoad(){
+    if(!supabaseClient)return;
+    if(landingChatLoading)return;landingChatLoading=true;
+    var host=$("landingChatMessages"),err=$("landingChatError");if(err){err.classList.add("hidden");err.textContent="";}
+    try{
+      var res=await supabaseClient.rpc("social_public_chat_preview");
+      if(res.error)throw res.error;
+      var rows=res.data||[];
+      host.innerHTML=rows.length?rows.map(function(m){var mine=!!currentUser&&m.sender_id===currentUser.id;var name=mine?(currentUser.name||"Você"):(m.sender_name||"Usuário");var avatarUrl=mine?(currentUser.avatarUrl||m.sender_avatar_url):m.sender_avatar_url;var avatar=avatarUrl?'<img src="'+esc(avatarUrl)+'" class="h-full w-full object-cover" alt="Foto de '+esc(name)+'" loading="lazy" />':esc(initials(name));return '<article class="social-bubble '+(mine?"mine":"")+'"><div class="mb-1 flex items-center gap-2"> <span class="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-emerald-100 text-[9px] font-extrabold text-emerald-700">'+avatar+'</span><strong class="text-[11px]">'+esc(name)+'</strong><time class="text-[10px] text-gray-400">'+new Date(m.created_at).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+'</time></div><p class="whitespace-pre-wrap break-words text-sm">'+esc(m.body)+'</p></article>';}).join(""):'<p class="m-auto text-sm text-gray-400">Ainda não há mensagens. Diga oi para começar!</p>';
+      host.scrollTop=host.scrollHeight;
+    }catch(e){host.innerHTML='<div class="m-auto max-w-md px-4 text-center"><p class="text-sm font-semibold text-gray-600">A prévia do chat ainda não está disponível.</p><p class="mt-1 text-xs text-gray-400">Ative a leitura pública do chat executando o SQL atualizado no Supabase.</p></div>';if(err){err.classList.add("hidden");err.textContent="";}}
+    finally{landingChatLoading=false;}
+  }
+  async function landingChatSend(e){
+    e.preventDefault();if(!currentUser){pendingOpenChatAfterAuth=true;abrirAuth("login","cliente");return;}
+    var input=$("landingChatInput"),body=input.value.trim();if(!body)return;
+    var btn=$("landingChatSend");btn.disabled=true;
+    try{var r=await supabaseClient.rpc("social_send_message",{p_conversation_id:SOCIAL_PUBLIC_ID,p_body:body});if(r.error)throw r.error;input.value="";await landingChatLoad();}
+    catch(err){var el=$("landingChatError");el.textContent=err.message||"Não foi possível enviar a mensagem.";el.classList.remove("hidden");}
+    finally{btn.disabled=false;input.focus();}
+  }
+  function landingChatStart(){
+    landingChatUpdateAuth();landingChatLoad();
+    if(landingChatPollTimer){clearInterval(landingChatPollTimer);landingChatPollTimer=null;}
+    if(landingChatRealtime&&supabaseClient){supabaseClient.removeChannel(landingChatRealtime);landingChatRealtime=null;}
+    if(!currentUser){landingChatPollTimer=setInterval(landingChatLoad,15000);return;}
+    if(supabaseClient)landingChatRealtime=supabaseClient.channel("ts-landing-chat-"+currentUser.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"social_messages",filter:"conversation_id=eq."+SOCIAL_PUBLIC_ID},function(){landingChatLoad();}).subscribe();
+  }
 
   function socialAvatarHTML(person, size) {
     var cls = size || "social-avatar";
@@ -2742,6 +2855,7 @@
   $("inputCategoria").innerHTML = CATEGORIAS.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join("");
   carregarPreview();
   storiesLoad(false);
+  landingChatStart();
 
   if (supabaseClient) {
     supabaseClient.auth.getSession().then(function (res) {
@@ -2751,7 +2865,7 @@
     supabaseClient.auth.onAuthStateChange(function (_event, session) {
       var u = session ? session.user : null;
       if (u) aplicarSessao(u);
-      else { currentUser = null; storiesUpdateAuthUI(); }
+      else { currentUser = null; storiesUpdateAuthUI(); landingChatStart(); }
     });
   } else {
     showLanding();
